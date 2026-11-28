@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أثر — صوت الإعلان</title>
+<style>
+:root{--g:#28522F;--p:#FFF8E7;--ink:#2B2620;--m:#6b7a73;--r:#b3382c;--line:#e3d9bd;--gold:#C9974C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--p);color:var(--ink);font:18px/1.7 "Noto Naskh Arabic","Amiri",system-ui,sans-serif;padding:16px;max-width:720px;margin-inline:auto}
+h1{color:var(--g);font-size:25px;margin:.2em 0 .4em}
+ol{padding-inline-start:22px;margin:0 0 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+label{display:block;font-weight:700;margin:10px 0 4px}
+input,select,button,textarea{font:inherit;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);width:100%}
+button{background:var(--g);color:#fff;border:0;font-weight:700;cursor:pointer;min-height:48px}
+button.s{background:#fff;color:var(--g);border:1px solid var(--g)}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 150px}
+.bar{height:10px;background:#eee4c8;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--g)}
+.sm{font-size:15px;color:var(--m)}.err{color:var(--r);font-weight:700}
+.ln{border-top:1px solid var(--line);padding:10px 0}
+.ln .hd{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.ln .id{font:700 15px/1 system-ui,sans-serif;background:var(--g);color:#fff;border-radius:8px;padding:4px 8px}
+.ln .dur{font:600 14px system-ui,sans-serif;color:var(--gold);direction:ltr;unicode-bidi:isolate}
+.ln .tx{font-size:19px;margin:4px 0 6px}
+.ln .bt{display:flex;gap:6px;flex-wrap:wrap}
+.ln button{width:auto;flex:1 1 70px;min-height:42px;padding:6px 10px}
+.ln.ok{background:#f0f8f3}.ln.bad{background:#fdeeee}.ln.off{opacity:.55}
+.good{background:var(--g)}.badb{background:var(--r)}
+.ln textarea{font-size:17px;padding:10px}
+details summary{cursor:pointer;color:var(--m)}
+</style></head><body>
+<h1>صوت الإعلان — التعليق</h1>
+<ol>
+<li>الصق مفتاح ElevenLabs (يُحفظ في هذا المتصفح فقط) واضغط «ولّد الكل».</li>
+<li>ابدأ بـ V01 وV08 وV10 للتأكد من الإيقاع وترقيق/تفخيم لفظ الجلالة.</li>
+<li>استمع ▶ ثم ✓ صح أو ✗ خطأ؛ المدة المقاسة تظهر بجانب كل مقطع.</li>
+<li>«نزّل zip» يُخرج ملفات V01.mp3… و<span dir="ltr">ad-voice-index.json</span> بالمدد.</li>
+</ol>
+<div class="card">
+<label for="k">مفتاح ElevenLabs</label>
+<input id="k" type="password" dir="ltr" autocomplete="off" placeholder="sk_…">
+<details open><summary>إعدادات الصوت</summary>
+<label for="vid">معرّف الصوت (voice_id)</label><input id="vid" dir="ltr">
+<label for="mo">النموذج</label><select id="mo"><option value="eleven_v3">eleven_v3</option><option value="eleven_multilingual_v2">eleven_multilingual_v2</option><option value="eleven_turbo_v2_5">eleven_turbo_v2_5</option></select>
+<label for="st">الثبات (stability)</label><select id="st"><option value="1">١٫٠ ثابت (ملف الجمل)</option><option value="0.5">٠٫٥ طبيعي</option><option value="0">٠٫٠ حر</option></select>
+<label for="al">لفظ الجلالة (للجمل التي فيها لفظ الجلالة)</label><select id="al"><option value="file">حسب ملف الجمل (V08 ترقيق · V10 تفخيم)</option><option value="1">ألف خنجرية للكل</option><option value="0">الأصل للكل</option></select>
+<label for="rules">قواعد استبدال (سطر لكل قاعدة: كلمة=&gt;بديل)</label><textarea id="rules" rows="3" dir="rtl"></textarea>
+<label><input id="v16" type="checkbox" style="width:auto"> فعّل V16 (جملة المعلمة — معطّلة افتراضيًا)</label>
+</details>
+<div class="sm" id="est"></div>
+</div>
+<div class="row"><button id="all">ولّد الكل (غير المولَّد)</button><button id="redo" class="s">أعد توليد الخاطئة</button></div>
+<div class="card"><div class="bar"><i id="pb"></i></div><div id="big" class="sm" style="margin-top:6px"></div><div id="msg" class="err"></div></div>
+<div class="row"><button id="dl" class="s" disabled>نزّل zip</button><button id="imp" class="s">استرجع من zip نزّلته</button><input id="impf" type="file" accept=".zip" hidden></div>
+<div class="sm">ما يُولَّد محفوظ في هذا المتصفح (IndexedDB). المفتاح محفوظ محليًا فقط ولا يخرج إلا إلى ElevenLabs.</div>
+<div id="list" class="card"></div>
+<script>
+const LINES=[{"id": "V01", "text": "لِكُلِّ طِفْلٍ بِدَايَةٌ مَعَ الْقُرْآنْ.", "allah": null, "version": "60", "est_sec": 2.6, "shot": "SH02"}, {"id": "V02", "text": "هَذَا هُوَ أَثَرْ.", "allah": null, "version": "60", "est_sec": 1.4, "shot": "SH03"}, {"id": "V03", "text": "يَلْمِسُ طِفْلُكِ بَابًا، فَيَبْدَأُ يَوْمَهُ مَعَ الْقُرْآنْ.", "allah": null, "version": "60", "est_sec": 3.2, "shot": "SH04"}, {"id": "V04", "text": "فِي جُزْءِ عَمَّ سَبْعٌ وَثَلَاثُونَ سُورَةً؛ يَسْمَعُ الْآيَةَ، ثُمَّ يُكَرِّرُهَا.", "allah": null, "version": "60", "est_sec": 4.4, "shot": "SH05"}, {"id": "V05", "text": "وَمَعَ الْقَاعِدَةِ النُّورَانِيَّةِ يَتَعَلَّمُ الْحُرُوفَ، وَيَعُدُّ، وَيَلْعَبْ.", "allah": null, "version": "60", "est_sec": 4.2, "shot": "SH06"}, {"id": "V06", "text": "وَفِي الْمَكْتَبَةِ مِئَةٌ وَعِشْرُونَ كِتَابًا وَقِصَصْ.", "allah": null, "version": "60", "est_sec": 3.0, "shot": "SH07"}, {"id": "V07", "text": "وَتُرَافِقُهُ الْأَذْكَارُ فِي يَوْمِهِ: إِذَا اسْتَيْقَظَ، وَإِذَا نَامْ.", "allah": null, "version": "60", "est_sec": 3.2, "shot": "SH08"}, {"id": "V08", "text": "وَقَبْلَ الْأَكْلِ يَقُولُ: بِسْمِ اللَّهِ، وَبَعْدَهُ: الْحَمْدُ لِلَّهِ.", "allah": 0, "version": "60", "est_sec": 4.0, "shot": "SH09"}, {"id": "V09", "text": "وَفِي الْوَادِي دَرْسٌ فِي كُلِّ مَكَانٍ: الْبَيْتِ، وَالطَّرِيقِ، وَالْمَسْجِدْ.", "allah": null, "version": "60", "est_sec": 4.4, "shot": "SH10"}, {"id": "V10", "text": "مَا شَاءَ اللَّهُ!", "allah": 1, "version": "60", "est_sec": 1.4, "shot": "SH11"}, {"id": "V11", "text": "وَكُلَّمَا أَتَمَّ شَيْئًا كَسَبَ نُجُومًا، وَارْتَفَعَتْ رُتْبَتُهْ.", "allah": null, "version": "60", "est_sec": 3.2, "shot": "SH12"}, {"id": "V12", "text": "وَلَكِ لَوْحَةٌ خَاصَّةٌ بِرَمْزٍ سِرِّيٍّ، تَضْبُطِينَ فِيهَا الْوَقْتَ وَالتَّكْرَارْ.", "allah": null, "version": "60", "est_sec": 3.8, "shot": "SH13"}, {"id": "V13", "text": "هَادِئٌ، بِلَا أَنَاشِيدَ وَلَا مُوسِيقَى.", "allah": null, "version": "60", "est_sec": 2.2, "shot": "SH14"}, {"id": "V14", "text": "لِأَنَّ مَا يَتَعَلَّمُهُ الطِّفْلُ فِي صِغَرِهِ يَتْرُكُ أَثَرْ.", "allah": null, "version": "60", "est_sec": 3.6, "shot": "SH15"}, {"id": "V15", "text": "أَثَرْ… ابْدَئِي مَعَ طِفْلِكِ الْيَوْمْ.", "allah": null, "version": "60", "est_sec": 2.4, "shot": "SH16"}, {"id": "V16", "text": "وَلِلْمُعَلِّمَةِ مَادَّةٌ صَوْتِيَّةٌ مُرَتَّبَةٌ تُعِينُهَا فِي الْحَلْقَةْ.", "allah": null, "version": "60-اختياري-معطّل", "est_sec": 3.4, "shot": "—"}, {"id": "S01", "text": "أَثَرْ… أَوَّلُ رِحْلَةٍ لِطِفْلِكِ مَعَ الْقُرْآنْ.", "allah": null, "version": "15", "est_sec": 3.2, "shot": "T02"}, {"id": "S02", "text": "يَسْمَعُ الْآيَةَ وَيُكَرِّرُهَا، وَيَتَعَلَّمُ الْحُرُوفَ وَيَلْعَبْ.", "allah": null, "version": "15", "est_sec": 4.0, "shot": "T03"}, {"id": "S03", "text": "وَمَا يَتَعَلَّمُهُ… يَتْرُكُ أَثَرْ.", "allah": null, "version": "15", "est_sec": 2.6, "shot": "T04"}, {"id": "S04", "text": "ابْدَئِي الْيَوْمْ.", "allah": null, "version": "15", "est_sec": 1.2, "shot": "T05"}];
+const CFG={"voice_id_default": "piDrSn4peGGeBqa6jlfx", "model": "eleven_v3", "stability": 1.0, "similarity_boost": 0.8, "style": 0, "use_speaker_boost": true, "output_format": "mp3_44100_128"};
+const $=id=>document.getElementById(id);
+const L=LINES.map(l=>({id:l.id,text:l.text,allah:l.allah,blob:null,bytes:null,sent:null,dur:null,mark:null,custom:null,al:null,note:""}));
+const D="[\\u064B-\\u065F\\u0670]*",LET="\\u0621-\\u064A\\u0671";
+const ALLAH=new RegExp("(^|[^"+LET+"\\u064B-\\u065F\\u0670])([وفبت]"+D+")?((?:ا|ٱ)"+D+")?(ل"+D+")(ل"+D+")(ه)("+D+")(م"+D+")?(?![" + LET + "])","g");
+function allahVar(t,v){v=+v;if(!v)return t;return t.replace(ALLAH,(m,pre,px,al,l1,l2,h,hd,mim)=>{
+ px=px||"";al=al||"";mim=mim||"";const bare=x=>x.replace(new RegExp(D,"g"),"");
+ const hm=(hd||"").replace(/[ّٰ]/g,"")||"ُ";
+ const core=(a,L1)=>a+L1+"لَّٰ"+"ه"+hm+mim;
+ const A=bare(al),L=al?bare(l1):l1;
+ return pre+px+core(A,L)})}
+function applyRules(t){for(const ln of $("rules").value.split(/\r?\n/)){const i=ln.indexOf("=>");if(i<1)continue;const a=ln.slice(0,i).trim(),b=ln.slice(i+2).trim();if(a&&b)t=t.split(a).join(b)}return t}
+/* allah: null = لا لفظ جلالة؛ 0 = الأصل (ترقيق)؛ 1 = ألف خنجرية (تفخيم) */
+const alOf=i=>{if(L[i].al!=null)return L[i].al;const g=$("al").value;if(g==="file")return L[i].allah||0;return +g};
+const defOf=i=>allahVar(applyRules(L[i].text),L[i].allah==null?0:alOf(i));
+const sentOf=i=>L[i].custom!=null?L[i].custom:defOf(i);
+const enabled=i=>L[i].id!=="V16"||$("v16").checked;
+class Fatal extends Error{}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function tts(text){
+ const k=$("k").value.trim(),v=$("vid").value.trim();
+ if(!k)throw new Fatal("الصق المفتاح أولًا");if(!v)throw new Fatal("معرّف الصوت فارغ");
+ const body={text,model_id:$("mo").value,voice_settings:{stability:+$("st").value,similarity_boost:CFG.similarity_boost,style:CFG.style,use_speaker_boost:CFG.use_speaker_boost}};
+ for(let a=0;a<6;a++){
+  let r;
+  try{r=await fetch("https://api.elevenlabs.io/v1/text-to-speech/"+v+"?output_format="+CFG.output_format,{method:"POST",headers:{"xi-api-key":k,"Content-Type":"application/json",Accept:"audio/mpeg"},body:JSON.stringify(body)})}
+  catch(e){if(a<3){await sleep(1500*(a+1));continue}throw e}
+  if(r.ok)return r.blob();
+  const tx=(await r.text()).slice(0,300);
+  if(/quota/i.test(tx))throw new Fatal("نفد الرصيد. ما تم توليده محفوظ؛ زد الرصيد ثم تابع.");
+  if(r.status===401)throw new Fatal("المفتاح غير صالح.");
+  if(r.status===429){await sleep(Math.min(30000,1500*2**a));continue}
+  if(r.status>=500&&a<3){await sleep(2000);continue}
+  throw new Error(r.status+" "+tx.slice(0,100));
+ }
+ throw new Error("ازدحام متكرر؛ أعد المحاولة بعد قليل");
+}
+/* قياس المدة: decodeAudioData ثم بديل بحسب معدل البت (128kbps) */
+let AC=null;
+async function measure(bytes){
+ try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const ab=bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength);const b=await AC.decodeAudioData(ab);return Math.round(b.duration*1000)}
+ catch(e){return Math.round(bytes.length*8/128)}
+}
+let DB=null;
+const pq=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function openDB(){try{DB=await new Promise((res,rej)=>{const r=indexedDB.open("athar-gen-ad",1);r.onupgradeneeded=()=>r.result.createObjectStore("lines");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}catch(e){DB=null}}
+async function save(i){if(!DB)return;const l=L[i];try{await pq(DB.transaction("lines","readwrite").objectStore("lines").put({id:l.id,text:l.text,blob:l.blob,sent:l.sent,dur:l.dur,mark:l.mark,custom:l.custom,al:l.al,note:l.note||""},l.id))}catch(e){window.__saveErr=String(e)}}
+async function load(){if(!DB)return;try{const st=DB.transaction("lines").objectStore("lines");const ks=await pq(st.getAllKeys()),vs=await pq(st.getAll());
+ for(let n=0;n<ks.length;n++){const i=L.findIndex(l=>l.id===ks[n]),v=vs[n];if(i>=0&&v&&v.text===L[i].text&&v.blob){const l=L[i];l.blob=v.blob;l.sent=v.sent;l.dur=v.dur;l.mark=v.mark;l.custom=v.custom;l.al=v.al;l.note=v.note||"";l.bytes=new Uint8Array(await v.blob.arrayBuffer())}}}catch(e){window.__loadErr=String(e)}}
+const SET=["vid","mo","st","al","rules","v16"];
+function saveSet(){try{const o={};SET.forEach(k=>o[k]=$(k).type==="checkbox"?$(k).checked:$(k).value);localStorage.setItem("athar-gen-ad-set",JSON.stringify(o))}catch(e){}}
+function loadSet(){try{const o=JSON.parse(localStorage.getItem("athar-gen-ad-set")||"null");if(o)SET.forEach(k=>{if(o[k]!=null){if($(k).type==="checkbox")$(k).checked=!!o[k];else $(k).value=o[k]}})}catch(e){}}
+const nAr=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const fmt=ms=>ms==null?"":(ms/1000).toFixed(2)+"s";
+function est(){
+ const act=L.map((l,i)=>i).filter(enabled);
+ const gen=act.filter(i=>L[i].blob).length,ok=act.filter(i=>L[i].mark==="ok").length,bad=act.filter(i=>L[i].mark==="bad").length;
+ const tot=act.reduce((a,i)=>a+sentOf(i).length,0);
+ const secs=act.filter(i=>L[i].dur&&!/^S/.test(L[i].id)).reduce((a,i)=>a+L[i].dur,0);
+ $("est").textContent="الجمل: "+nAr(act.length)+" · الحروف: نحو "+nAr(tot);
+ $("big").textContent="مولَّدة "+nAr(gen)+" · صح "+nAr(ok)+" · خطأ "+nAr(bad)+" · من "+nAr(act.length)+(secs?" · مجموع مدد V: "+(secs/1000).toFixed(1)+"s":"");
+ $("pb").style.width=(100*gen/act.length)+"%";
+ $("dl").disabled=gen<1;
+ $("dl").textContent="نزّل zip ("+nAr(gen)+")";
+ $("redo").disabled=!bad;
+}
+let cur=null;
+function play(i){try{if(cur)cur.pause()}catch(e){}cur=new Audio(URL.createObjectURL(L[i].blob));cur.play().catch(()=>{})}
+function row(i){
+ let r=$("r"+i);
+ if(!r){r=document.createElement("div");r.id="r"+i;$("list").appendChild(r)}
+ const l=L[i];r.className="ln"+(l.mark==="ok"?" ok":l.mark==="bad"?" bad":"")+(enabled(i)?"":" off");
+ r.innerHTML="";
+ const hd=document.createElement("div");hd.className="hd";
+ hd.innerHTML='<span class="id"></span><span class="dur" id="dur'+i+'"></span><span class="sm" id="st'+i+'"></span>';r.appendChild(hd);
+ hd.firstChild.textContent=l.id;
+ $("dur"+i).textContent=l.dur!=null?fmt(l.dur):"";
+ $("st"+i).textContent=!enabled(i)?"معطّلة":l.mark==="ok"?"✓ صح":l.mark==="bad"?"✗ خطأ":l.blob?"بانتظار حكمك":"";
+ const tx=document.createElement("div");tx.className="tx";tx.textContent=l.text;r.appendChild(tx);
+ const ta=document.createElement("textarea");ta.rows=2;ta.dir="rtl";ta.value=sentOf(i);ta.id="ta"+i;
+ ta.addEventListener("input",()=>{l.custom=(ta.value===defOf(i))?null:ta.value;save(i)});
+ r.appendChild(ta);
+ if(l.mark==="bad"){const nt=document.createElement("input");nt.type="text";nt.dir="rtl";nt.placeholder="ما الخطأ؟";nt.value=l.note||"";nt.style.marginTop="6px";nt.addEventListener("input",()=>{l.note=nt.value;save(i)});r.appendChild(nt)}
+ const bt=document.createElement("div");bt.className="bt";r.appendChild(bt);
+ const mk=(txt,cls,fn)=>{const b=document.createElement("button");b.textContent=txt;if(cls)b.className=cls;b.onclick=fn;bt.appendChild(b);return b};
+ const gb=mk(l.blob?"↻ أعد توليد":"ولّد","",async()=>{l.custom=(ta.value===defOf(i))?null:ta.value;try{await one(i,true)}catch(e){}});
+ gb.className="gen";gb.disabled=!enabled(i);
+ if(l.blob){
+  mk("▶ استمع","s",()=>play(i));
+  mk("✓ صح","good",()=>{l.mark="ok";l.note="";save(i);row(i);est()});
+  mk("✗ خطأ","badb",()=>{l.mark="bad";save(i);row(i);est()});
+ }
+ if(l.allah!=null){
+  const sel=document.createElement("select");sel.style.cssText="width:auto;flex:1 1 130px;min-height:42px";
+  [["","لفظ الجلالة: حسب الملف"],["0","الأصل (ترقيق)"],["1","ألف خنجرية (تفخيم)"]].forEach(([v,n])=>{const o=document.createElement("option");o.value=v;o.textContent=n;sel.appendChild(o)});
+  sel.value=l.al==null?"":String(l.al);
+  sel.onchange=()=>{l.al=sel.value===""?null:+sel.value;l.custom=null;ta.value=defOf(i);save(i)};
+  bt.appendChild(sel);
+ }
+ mk("المسودة","s",()=>{l.custom=null;l.al=null;row(i)});
+}
+async function one(i,autoplay){
+ const l=L[i];$("msg").textContent="";
+ try{
+  const sent=sentOf(i),blob=await tts(sent);
+  const bytes=new Uint8Array(await blob.arrayBuffer());
+  l.blob=blob;l.bytes=bytes;l.sent=sent;l.dur=await measure(bytes);l.mark=null;
+  await save(i);
+  if(autoplay)play(i);
+ }catch(e){$("msg").textContent=e.message;throw e}
+ finally{row(i);est()}
+}
+let busy=false;
+async function runMany(idx){
+ if(busy)return;busy=true;$("all").disabled=$("redo").disabled=true;
+ try{for(const i of idx){await one(i,false)}}catch(e){}
+ busy=false;$("all").disabled=false;est();
+}
+$("all").onclick=()=>runMany(L.map((_,i)=>i).filter(i=>enabled(i)&&!L[i].blob));
+$("redo").onclick=()=>runMany(L.map((_,i)=>i).filter(i=>enabled(i)&&L[i].mark==="bad"));
+SET.forEach(k=>$(k).addEventListener("change",()=>{saveSet();L.forEach((_,i)=>{if(!L[i].blob)row(i)});est()}));
+$("rules").addEventListener("input",()=>{saveSet();est()});
+const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC_T[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zipBuild(files){const enc=new TextEncoder(),parts=[],central=[];let off=0;const d=new Date(),dt=((d.getFullYear()-1980)<<9|(d.getMonth()+1)<<5|d.getDate())&0xFFFF,tm=(d.getHours()<<11|d.getMinutes()<<5|(d.getSeconds()>>1))&0xFFFF;
+ for(const f of files){const nm=enc.encode(f.name),crc=crc32(f.data),sz=f.data.length,lh=new DataView(new ArrayBuffer(30));
+  lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(10,tm,true);lh.setUint16(12,dt,true);lh.setUint32(14,crc,true);lh.setUint32(18,sz,true);lh.setUint32(22,sz,true);lh.setUint16(26,nm.length,true);
+  parts.push(lh.buffer,nm,f.data);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(12,tm,true);ch.setUint16(14,dt,true);ch.setUint32(16,crc,true);ch.setUint32(20,sz,true);ch.setUint32(24,sz,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+  central.push(ch.buffer,nm);off+=30+nm.length+sz}
+ let csz=0;central.forEach(c=>csz+=c.byteLength!==undefined?c.byteLength:c.length);const e=new DataView(new ArrayBuffer(22));
+ e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,csz,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...central,e.buffer],{type:"application/zip"})}
+function buildZip(){
+ const gen=L.map((l,i)=>i).filter(i=>enabled(i)&&L[i].bytes);
+ const idx={schema:"athar-ad-voice/1",created:new Date().toISOString(),voice_id:$("vid").value.trim(),model:$("mo").value,stability:+$("st").value,output_format:CFG.output_format,lines:{}};
+ const files=[];
+ gen.forEach(i=>{const l=L[i];files.push({name:l.id+".mp3",data:l.bytes});idx.lines[l.id]={id:l.id,text:l.text,sent:l.sent,voice_id:idx.voice_id,model:idx.model,durationMs:l.dur,mark:l.mark}});
+ files.push({name:"ad-voice-index.json",data:new TextEncoder().encode(JSON.stringify(idx,null,1))});
+ return zipBuild(files);
+}
+window.__buildZip=buildZip;
+$("dl").onclick=()=>{
+ const z=buildZip();
+ const a=document.createElement("a");a.href=URL.createObjectURL(z);a.download="athar-ad-voice.zip";document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+};
+$("imp").onclick=()=>$("impf").click();
+$("impf").onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  const buf=new Uint8Array(await file.arrayBuffer()),dv=new DataView(buf.buffer),files={};let o=0;
+  while(o+30<=buf.length&&dv.getUint32(o,true)===0x04034b50){
+   const sz=dv.getUint32(o+18,true),nl=dv.getUint16(o+26,true),xl=dv.getUint16(o+28,true);
+   const name=new TextDecoder().decode(buf.subarray(o+30,o+30+nl));
+   files[name]=buf.subarray(o+30+nl+xl,o+30+nl+xl+sz);o+=30+nl+xl+sz;
+  }
+  if(!files["ad-voice-index.json"])throw new Error("الملف ليس نسخة من هذه الصفحة");
+  const meta=JSON.parse(new TextDecoder().decode(files["ad-voice-index.json"]));let n=0;
+  for(let i=0;i<L.length;i++){const l=L[i],ent=meta.lines[l.id],by=files[l.id+".mp3"];if(!ent||!by||l.blob)continue;
+   l.bytes=by.slice();l.blob=new Blob([l.bytes],{type:"audio/mpeg"});l.sent=ent.sent;l.dur=ent.durationMs;l.mark=ent.mark||null;await save(i);n++}
+  alert("تم استرجاع "+n+" مقطعًا.");
+ }catch(err){alert("تعذّر الاسترجاع: "+err.message)}
+ e.target.value="";L.forEach((_,i)=>row(i));est();
+};
+$("vid").value=CFG.voice_id_default;$("st").value=String(CFG.stability);
+(async()=>{loadSet();await openDB();await load();L.forEach((_,i)=>row(i));est()})();
+(function(){try{const k=$("k");const v=localStorage.getItem("athar-el-key");if(v&&!k.value)k.value=v;k.addEventListener("input",()=>{try{localStorage.setItem("athar-el-key",k.value.trim())}catch(e){}})}catch(e){}})();
+</script></body></html>
