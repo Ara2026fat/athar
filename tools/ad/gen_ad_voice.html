@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>أثر — صوت الإعلان ٢</title>
+<title>أثر — صوت الإعلان ٣</title>
 <style>
 :root{--g:#28522F;--p:#FFF8E7;--ink:#2B2620;--m:#6b7a73;--r:#b3382c;--line:#e3d9bd;--gold:#C9974C}
 *{box-sizing:border-box}
@@ -29,10 +29,10 @@ button:disabled{opacity:.5;cursor:default}
 .ln textarea{font-size:17px;padding:10px}
 details summary{cursor:pointer;color:var(--m)}
 </style></head><body>
-<h1>صوت الإعلان (٢) — التعليق</h1>
+<h1>صوت الإعلان (٣) — صوت أثر يفتح أبوابه</h1>
 <ol>
 <li>الصق مفتاح ElevenLabs (يُحفظ في هذا المتصفح فقط) واضغط «ولّد الكل».</li>
-<li>ابدأ بـ V01 وV09 وV12 للتأكد من الإيقاع وترقيق «لِلَّهِ» (V09) وتفخيم «اللَّهُ» (V12).</li>
+<li>ابدأ بـ V01 وV07 وV11 للتأكد من الإيقاع وترقيق «لِلَّهِ» (V07) وتفخيم «اللَّهُ» (V11). الصوت الافتراضي صوت أثر؛ جرّب البديل من القائمة إن لم يعجبك.</li>
 <li>استمع ▶ ثم ✓ صح أو ✗ خطأ؛ المدة المقاسة تظهر بجانب كل مقطع.</li>
 <li>«نزّل zip» يُخرج ملفات V01.mp3… و<span dir="ltr">ad-voice-index.json</span> بالمدد.</li>
 </ol>
@@ -40,10 +40,11 @@ details summary{cursor:pointer;color:var(--m)}
 <label for="k">مفتاح ElevenLabs</label>
 <input id="k" type="password" dir="ltr" autocomplete="off" placeholder="sk_…">
 <details open><summary>إعدادات الصوت</summary>
+<label for="vs">الصوت</label><select id="vs"></select>
 <label for="vid">معرّف الصوت (voice_id)</label><input id="vid" dir="ltr">
 <label for="mo">النموذج</label><select id="mo"><option value="eleven_v3">eleven_v3</option><option value="eleven_multilingual_v2">eleven_multilingual_v2</option><option value="eleven_turbo_v2_5">eleven_turbo_v2_5</option></select>
 <label for="st">الثبات (stability)</label><select id="st"><option value="1">١٫٠ ثابت (ملف الجمل)</option><option value="0.5">٠٫٥ طبيعي</option><option value="0">٠٫٠ حر</option></select>
-<label for="al">لفظ الجلالة (للجمل التي فيها لفظ الجلالة)</label><select id="al"><option value="file">حسب ملف الجمل (V09 ترقيق · V12 تفخيم)</option><option value="1">ألف خنجرية للكل</option><option value="0">الأصل للكل</option></select>
+<label for="al">لفظ الجلالة (للجمل التي فيها لفظ الجلالة)</label><select id="al"><option value="file">حسب ملف الجمل (V07 ترقيق · V11 تفخيم)</option><option value="1">ألف خنجرية للكل</option><option value="0">الأصل للكل</option></select>
 <label for="rules">قواعد استبدال (سطر لكل قاعدة: كلمة=&gt;بديل)</label><textarea id="rules" rows="3" dir="rtl"></textarea>
 </details>
 <div class="sm" id="est"></div>
@@ -54,8 +55,8 @@ details summary{cursor:pointer;color:var(--m)}
 <div class="sm">ما يُولَّد محفوظ في هذا المتصفح (IndexedDB). المفتاح محفوظ محليًا فقط ولا يخرج إلا إلى ElevenLabs.</div>
 <div id="list" class="card"></div>
 <script>
-const LINES=[{"id": "V01", "text": "أَوَّلُ سُورَةٍ حَفِظْتُمُوهَا… هَلْ تَذْكُرُونَ اسْمَهَا؟", "allah": null, "version": "60", "est_sec": 3.2, "shot": "SH01"}, {"id": "V02", "text": "رُبَّمَا لَا. لَكِنَّكُمْ تَذْكُرُونَ مَنْ جَلَسَ بِجَانِبِكُمْ.", "allah": null, "version": "60", "est_sec": 3.3, "shot": "SH02"}, {"id": "V03", "text": "صَوْتٌ قَرِيبْ… وَإِصْبَعٌ تَتْبَعُ السَّطْرْ… وَصَبْرٌ لَا يَنْفَدْ.", "allah": null, "version": "60", "est_sec": 4.0, "shot": "SH03"}, {"id": "V04", "text": "ذَلِكَ الْجُلُوسْ… هُوَ الَّذِي بَقِيَ.", "allah": null, "version": "60", "est_sec": 2.6, "shot": "SH04"}, {"id": "V05", "text": "وَالْآنَ، طِفْلُكُمْ عَلَى أَوَّلِ الطَّرِيقْ.", "allah": null, "version": "60", "est_sec": 2.4, "shot": "SH05"}, {"id": "V06", "text": "يَلْمِسُ بَابًا صَغِيرًا، فَيَنْفَتِحُ لَهُ عَالَمٌ هَادِئْ.", "allah": null, "version": "60", "est_sec": 3.0, "shot": "SH06"}, {"id": "V07", "text": "يَسْمَعُ الْآيَةَ، وَيُعِيدُهَا… وَيُعِيدُهَا.", "allah": null, "version": "60", "est_sec": 3.0, "shot": "SH07"}, {"id": "V08", "text": "وَبَيْنَ الْآيَةِ وَالْآيَةِ، يَلْعَبُ، وَيَتَعَجَّبُ، وَيَسْأَلْ.", "allah": null, "version": "60", "est_sec": 3.4, "shot": "SH08"}, {"id": "V09", "text": "وَبَعْدَ الطَّعَامِ يَقُولُ: الْحَمْدُ لِلَّهِ… فَتَبْتَسِمُونَ.", "allah": 0, "version": "60", "est_sec": 3.2, "shot": "SH09"}, {"id": "V10", "text": "وَحِينَ يُتِمُّ عَمَلَ الْيَوْمِ، تُضِيءُ لَهُ نُجُومْ.", "allah": null, "version": "60", "est_sec": 3.0, "shot": "SH10"}, {"id": "V11", "text": "فَيَلْتَفِتُ إِلَيْكُمْ…", "allah": null, "version": "60", "est_sec": 1.5, "shot": "SH11"}, {"id": "V12", "text": "وَتَقُولُونَ: مَا شَاءَ اللَّهُ.", "allah": 1, "version": "60", "est_sec": 1.8, "shot": "SH12"}, {"id": "V13", "text": "وَبِيَدِكُمْ مِفْتَاحٌ صَغِيرٌ: تَضْبُطُونَ بِهِ التَّكْرَارَ وَالْوَقْتْ.", "allah": null, "version": "60", "est_sec": 3.4, "shot": "SH13"}, {"id": "V14", "text": "مَا يَتَعَلَّمُهُ الطِّفْلُ فِي صِغَرِهِ، يَتْرُكُ أَثَرَا.", "allah": null, "version": "60", "est_sec": 3.4, "shot": "SH14"}, {"id": "V15", "text": "وَمَا يَبْقَى… هُوَ مَنْ جَلَسَ بِجَانِبِهْ.", "allah": null, "version": "60", "est_sec": 3.0, "shot": "SH15"}, {"id": "V16", "text": "أَثَرْ. اجْلِسُوا مَعَهُ اللَّيْلَةْ.", "allah": null, "version": "60", "est_sec": 2.4, "shot": "SH16"}, {"id": "S01", "text": "أَوَّلُ سُورَةٍ حَفِظْتُمُوهَا… قَدْ تَنْسَوْنَ اسْمَهَا.", "allah": null, "version": "15", "est_sec": 3.2, "shot": "T01"}, {"id": "S02", "text": "وَلَا تَنْسَوْنَ مَنْ جَلَسَ بِجَانِبِكُمْ.", "allah": null, "version": "15", "est_sec": 2.4, "shot": "T02"}, {"id": "S03", "text": "وَطِفْلُكُمُ الْيَوْمَ عَلَى أَوَّلِ الطَّرِيقْ.", "allah": null, "version": "15", "est_sec": 2.6, "shot": "T03"}, {"id": "S04", "text": "أَثَرْ. اجْلِسُوا مَعَهُ اللَّيْلَةْ.", "allah": null, "version": "15", "est_sec": 2.4, "shot": "T04"}];
-const CFG={"voice_id_default": "piDrSn4peGGeBqa6jlfx", "model": "eleven_v3", "stability": 1.0, "similarity_boost": 0.8, "style": 0, "use_speaker_boost": true, "output_format": "mp3_44100_128"};
+const LINES=[{"id": "V01", "text": "السَّلَامُ عَلَيْكُمْ! أَنَا أَثَرْ!", "allah": null, "version": "45", "est_sec": 2.0, "shot": "A01"}, {"id": "V02", "text": "تَعَالَوْا… سَأَفْتَحُ لَكُمْ أَبْوَابِي!", "allah": null, "version": "45", "est_sec": 2.6, "shot": "A02"}, {"id": "V03", "text": "هَذَا بَابُ الْقُرْآنِ… أَبْدَأُ فِيهِ مَعَ جُزْءِ عَمَّ.", "allah": null, "version": "45", "est_sec": 3.4, "shot": "A03"}, {"id": "V04", "text": "وَهَذَا بَابُ لُغَتِي الْجَمِيلَةِ… الْقَاعِدَةُ النُّورَانِيَّةْ!", "allah": null, "version": "45", "est_sec": 3.4, "shot": "A04"}, {"id": "V05", "text": "وَهُنَا عَالَمُ الْأَرْقَامِ… هَيَّا نَعُدُّ الْمُكَعَّبَاتِ!", "allah": null, "version": "45", "est_sec": 3.2, "shot": "A05"}, {"id": "V06", "text": "وَهَذِهِ الْمُسَابَقَاتُ! هَلْ تَتَحَدَّوْنَنِي؟", "allah": null, "version": "45", "est_sec": 2.6, "shot": "A06"}, {"id": "V07", "text": "وَهُنَا أَذْكَارِي… أَقُولُ: الْحَمْدُ لِلَّهِ!", "allah": 0, "version": "45", "est_sec": 3.0, "shot": "A07"}, {"id": "V08", "text": "وَهَذِهِ مَكْتَبَتِي… فِيهَا مِئَةٌ وَعِشْرُونَ كِتَابَا!", "allah": null, "version": "45", "est_sec": 3.4, "shot": "A08"}, {"id": "V09", "text": "وَأَكْبَرُ أَبْوَابِي… هُوَ الْوَادِي!", "allah": null, "version": "45", "est_sec": 3.0, "shot": "A09"}, {"id": "V10", "text": "وَكُلَّمَا أَتْمَمْتُ عَمَلِي… تُضِيءُ لِيَ النُّجُومْ!", "allah": null, "version": "45", "est_sec": 3.2, "shot": "A10"}, {"id": "V11", "text": "مَا شَاءَ اللَّهُ!", "allah": 1, "version": "45", "est_sec": 1.6, "shot": "A11"}, {"id": "V12", "text": "يَا أَصْدِقَائِي، وَيَا أَهْلِي… الْأَبْوَابُ مَفْتُوحَةْ!", "allah": null, "version": "45", "est_sec": 3.4, "shot": "A12"}, {"id": "V13", "text": "أَنَا أَثَرْ… فَتَعَالَوْا جَرِّبُوا!", "allah": null, "version": "45", "est_sec": 2.6, "shot": "A13"}, {"id": "S01", "text": "السَّلَامُ عَلَيْكُمْ! أَنَا أَثَرْ!", "allah": null, "version": "15", "est_sec": 2.0, "shot": "B01"}, {"id": "S02", "text": "أَفْتَحُ لَكُمْ أَبْوَابِي: قُرْآنٌ… وَحُرُوفٌ… وَأَرْقَامٌ… وَمُسَابَقَاتٌ… وَأَذْكَارْ!", "allah": null, "version": "15", "est_sec": 5.0, "shot": "B02"}, {"id": "S03", "text": "تَعَالَوْا جَرِّبُوهَا مَعِي!", "allah": null, "version": "15", "est_sec": 2.2, "shot": "B03"}];
+const CFG={"voice_id_default": "jm4RJLsdWxM2mdn2d50g", "model": "eleven_v3", "stability": 1.0, "similarity_boost": 0.8, "style": 0, "use_speaker_boost": true, "output_format": "mp3_44100_128", "voice_alternatives": {"jm4RJLsdWxM2mdn2d50g": "صوت أثر (المستعمل في تسجيلات التطبيق)", "piDrSn4peGGeBqa6jlfx": "صوت الإعلان المعتمد سابقًا"}};
 const $=id=>document.getElementById(id);
 const L=LINES.map(l=>({id:l.id,text:l.text,allah:l.allah,blob:null,bytes:null,sent:null,dur:null,mark:null,custom:null,al:null,note:""}));
 const D="[\\u064B-\\u065F\\u0670]*",LET="\\u0621-\\u064A\\u0671";
@@ -100,13 +101,16 @@ async function measure(bytes){
 }
 let DB=null;
 const pq=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
-async function openDB(){try{DB=await new Promise((res,rej)=>{const r=indexedDB.open("athar-gen-ad2",1);r.onupgradeneeded=()=>r.result.createObjectStore("lines");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}catch(e){DB=null}}
+async function openDB(){try{DB=await new Promise((res,rej)=>{const r=indexedDB.open("athar-gen-ad3",1);r.onupgradeneeded=()=>r.result.createObjectStore("lines");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}catch(e){DB=null}}
 async function save(i){if(!DB)return;const l=L[i];try{await pq(DB.transaction("lines","readwrite").objectStore("lines").put({id:l.id,text:l.text,blob:l.blob,sent:l.sent,dur:l.dur,mark:l.mark,custom:l.custom,al:l.al,note:l.note||""},l.id))}catch(e){window.__saveErr=String(e)}}
 async function load(){if(!DB)return;try{const st=DB.transaction("lines").objectStore("lines");const ks=await pq(st.getAllKeys()),vs=await pq(st.getAll());
  for(let n=0;n<ks.length;n++){const i=L.findIndex(l=>l.id===ks[n]),v=vs[n];if(i>=0&&v&&v.text===L[i].text&&v.blob){const l=L[i];l.blob=v.blob;l.sent=v.sent;l.dur=v.dur;l.mark=v.mark;l.custom=v.custom;l.al=v.al;l.note=v.note||"";l.bytes=new Uint8Array(await v.blob.arrayBuffer())}}}catch(e){window.__loadErr=String(e)}}
 const SET=["vid","mo","st","al","rules"];
-function saveSet(){try{const o={};SET.forEach(k=>o[k]=$(k).type==="checkbox"?$(k).checked:$(k).value);localStorage.setItem("athar-gen-ad2-set",JSON.stringify(o))}catch(e){}}
-function loadSet(){try{const o=JSON.parse(localStorage.getItem("athar-gen-ad2-set")||"null");if(o)SET.forEach(k=>{if(o[k]!=null){if($(k).type==="checkbox")$(k).checked=!!o[k];else $(k).value=o[k]}})}catch(e){}}
+/* قائمة الأصوات: الافتراضي + بدائل؛ «آخر» = معرّف يدوي */
+function fillVoices(){const vs=$("vs"),alt=CFG.voice_alternatives||{};vs.innerHTML=Object.keys(alt).map(id=>`<option value="${id}">${alt[id]} — ${id}</option>`).join("")+'<option value="">آخر (اكتب المعرّف أدناه)</option>';syncVs()}
+function syncVs(){const vs=$("vs"),v=$("vid").value.trim();vs.value=[...vs.options].some(o=>o.value===v&&v)?v:""}
+function saveSet(){try{const o={};SET.forEach(k=>o[k]=$(k).type==="checkbox"?$(k).checked:$(k).value);localStorage.setItem("athar-gen-ad3-set",JSON.stringify(o))}catch(e){}}
+function loadSet(){try{const o=JSON.parse(localStorage.getItem("athar-gen-ad3-set")||"null");if(o)SET.forEach(k=>{if(o[k]!=null){if($(k).type==="checkbox")$(k).checked=!!o[k];else $(k).value=o[k]}})}catch(e){}}
 const nAr=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const fmt=ms=>ms==null?"":(ms/1000).toFixed(2)+"s";
 function est(){
@@ -190,7 +194,7 @@ function zipBuild(files){const enc=new TextEncoder(),parts=[],central=[];let off
  return new Blob([...parts,...central,e.buffer],{type:"application/zip"})}
 function buildZip(){
  const gen=L.map((l,i)=>i).filter(i=>enabled(i)&&L[i].bytes);
- const idx={schema:"athar-ad-voice/2",created:new Date().toISOString(),voice_id:$("vid").value.trim(),model:$("mo").value,stability:+$("st").value,output_format:CFG.output_format,lines:{}};
+ const idx={schema:"athar-ad-voice/3",created:new Date().toISOString(),voice_id:$("vid").value.trim(),model:$("mo").value,stability:+$("st").value,output_format:CFG.output_format,lines:{}};
  const files=[];
  gen.forEach(i=>{const l=L[i];files.push({name:l.id+".mp3",data:l.bytes});idx.lines[l.id]={id:l.id,text:l.text,sent:l.sent,voice_id:idx.voice_id,model:idx.model,durationMs:l.dur,mark:l.mark}});
  files.push({name:"ad-voice-index.json",data:new TextEncoder().encode(JSON.stringify(idx,null,1))});
@@ -213,7 +217,7 @@ $("impf").onchange=async e=>{
    files[name]=buf.subarray(o+30+nl+xl,o+30+nl+xl+sz);o+=30+nl+xl+sz;
   }
   if(!files["ad-voice-index.json"])throw new Error("الملف ليس نسخة من هذه الصفحة");
-  const meta=JSON.parse(new TextDecoder().decode(files["ad-voice-index.json"]));if(meta.schema!=="athar-ad-voice/2")throw new Error("هذا zip من النسخة ١ من الجمل؛ لا يُسترجع");let n=0;
+  const meta=JSON.parse(new TextDecoder().decode(files["ad-voice-index.json"]));if(meta.schema!=="athar-ad-voice/3")throw new Error("هذا zip من نسخة أخرى من الجمل؛ لا يُسترجع");let n=0;
   for(let i=0;i<L.length;i++){const l=L[i],ent=meta.lines[l.id],by=files[l.id+".mp3"];if(!ent||!by||l.blob)continue;
    l.bytes=by.slice();l.blob=new Blob([l.bytes],{type:"audio/mpeg"});l.sent=ent.sent;l.dur=ent.durationMs;l.mark=ent.mark||null;await save(i);n++}
   alert("تم استرجاع "+n+" مقطعًا.");
@@ -221,6 +225,7 @@ $("impf").onchange=async e=>{
  e.target.value="";L.forEach((_,i)=>row(i));est();
 };
 $("vid").value=CFG.voice_id_default;$("st").value=String(CFG.stability);
-(async()=>{loadSet();await openDB();await load();L.forEach((_,i)=>row(i));est()})();
+$("vs").addEventListener("change",()=>{if($("vs").value){$("vid").value=$("vs").value;saveSet()}});$("vid").addEventListener("input",syncVs);
+(async()=>{loadSet();fillVoices();await openDB();await load();L.forEach((_,i)=>row(i));est()})();
 (function(){try{const k=$("k");const v=localStorage.getItem("athar-el-key");if(v&&!k.value)k.value=v;k.addEventListener("input",()=>{try{localStorage.setItem("athar-el-key",k.value.trim())}catch(e){}})}catch(e){}})();
 </script></body></html>
