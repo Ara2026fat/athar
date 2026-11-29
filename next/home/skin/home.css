@@ -15,8 +15,8 @@
 
 /* ===== المقبض المطوي ===== */
 #homeWorld .hs-handle{
-  position:absolute;z-index:32;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));
-  width:min(calc(100% - 20px),440px);height:56px;transform:translateX(-50%);box-sizing:border-box;
+  position:absolute;z-index:32;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));
+  width:min(calc(100% - 20px),440px);height:52px;transform:translateX(-50%);box-sizing:border-box;
   display:flex;align-items:center;gap:10px;padding:0 14px 0 12px;margin:0;
   background:var(--hs-paper);color:var(--hs-ink);border:2px solid var(--hgold,#E0A526);border-radius:28px;
   box-shadow:0 3px 0 rgba(40,82,47,.30),0 10px 22px rgba(31,42,68,.22);
@@ -138,3 +138,6 @@
   #homeWorld .hs-handle,#homeWorld .hs-sheet,#homeWorld .hs-scrim,#homeWorld .hs-sheet .mis-it,#homeWorld .hs-gate{transition:none}
   #homeWorld .hs-up{animation:none}
 }
+
+/* لا يغطي زر الصوت شارة «حصة اليوم» على الشاشات الضيقة/القصيرة */
+#homeWorld.hs-on .w-snd{top:calc(var(--lt,52px) + 176px)}
