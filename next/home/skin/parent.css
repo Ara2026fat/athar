@@ -1,0 +1,455 @@
+/* ==========================================================================
+   أثر — لوحة ولي الأمر (إعادة التصميم، الوكيل 9)
+   هوية الكبار: ورق دافئ + ليل أثر (#121a41) + أخضر العمل + خط ذهبي رفيع للتبويب النشط.
+   أهدأ وأكثف من واجهة الطفل: صفوف إعدادات بدل بطاقات متشابهة، وتبويب سفلي بخطّ تحتي.
+   CSS فقط: لا يغيّر أي منطق أو معرّف أو مفتاح تخزين. كل القواعد مقيّدة بـ
+   #view-dashboard و#view-pin و#view-packs (وخلفية الصفحة عبر html[data-sv]).
+   يُحمَّل بعد screens.css ليتغلّب عليه (ويعتمد على خصوصية المعرّف لا على !important).
+   ========================================================================== */
+
+:is(#view-dashboard,#view-pin,#view-packs){
+  --pn-ink:var(--at-ink,#1f2a44);
+  --pn-soft:#55607a;                 /* نص ثانوي على الأبيض/الورق: تباين ≥ 6:1 */
+  --pn-paper:var(--at-paper,#fffaf0);
+  --pn-sheet:#fff;
+  --pn-sunk:#f5f0e2;                 /* خلفية غائرة (حقول القراءة، المسار) */
+  --pn-night:var(--at-night,#121a41);
+  --pn-leaf:var(--at-leaf-deep,#1f6f4a);
+  --pn-leaf-soft:#e4f1e9;
+  --pn-gold:var(--at-gold,#e0a800);
+  --pn-bad:var(--at-bad,#b3382c);
+  --pn-bad-soft:#fbeceb;
+  --pn-rule:rgba(31,42,68,.13);
+  --pn-edge:#c4cada;                 /* حدّ أزرار تحمل نصًّا */
+  --pn-field:#8a93a9;                /* حدّ حقول الإدخال: ≥ 3:1 على الأبيض */
+  --pn-r1:var(--at-r1,12px);
+  --pn-r2:var(--at-r2,20px);
+  --pn-ease:var(--at-ease,cubic-bezier(.2,.8,.2,1));
+  font-family:'Tajawal',system-ui,sans-serif;
+  color:var(--pn-ink);
+}
+
+/* ---------- خلفية الصفحة: ورق هادئ بدل سماء الطفل ---------- */
+html.sc-sub:is([data-sv="view-dashboard"],[data-sv="view-pin"],[data-sv="view-packs"]),
+html.sc-sub:is([data-sv="view-dashboard"],[data-sv="view-pin"],[data-sv="view-packs"]) body{
+  background:var(--at-paper,#fffaf0);
+}
+html.sc-sub:is([data-sv="view-dashboard"],[data-sv="view-pin"],[data-sv="view-packs"]) #app::before{display:none}
+
+/* لا حركات دخول متدرّجة في لوحة الأهل */
+:is(#view-dashboard,#view-pin,#view-packs) .sc-st{animation:none}
+
+/* ==========================================================================
+   1) الرأس: لوحة الليل (رجوع + عنوان) + التبويبات الرئيسية
+   ========================================================================== */
+html #view-dashboard .back-row,
+html #view-packs .back-row{
+  flex-wrap:nowrap;align-items:center;gap:12px;min-height:0;margin:0;
+  padding:14px 16px 12px 84px;                      /* يسار فارغ لزر الترس العائم */
+  border-radius:var(--pn-r2) var(--pn-r2) 0 0;
+  background:
+    linear-gradient(180deg,rgba(18,26,65,0) 20%,var(--pn-night) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23ffd9a0' stroke-opacity='.11' stroke-width='1'%3E%3Crect x='9' y='9' width='26' height='26'/%3E%3Crect x='9' y='9' width='26' height='26' transform='rotate(45 22 22)'/%3E%3C/g%3E%3C/svg%3E") 0 0/44px 44px,
+    var(--pn-night);
+}
+html #view-packs .back-row{border-radius:var(--pn-r2);margin-bottom:14px;box-shadow:0 8px 18px -10px rgba(18,26,65,.55)}
+html #view-dashboard .back-row .surah-title,
+html #view-packs .back-row .surah-title{
+  order:2;flex:1 1 auto;max-width:none;margin:0;
+  font:800 21px/1.3 'Tajawal',system-ui,sans-serif;letter-spacing:0;
+  color:#fff;text-shadow:none;
+}
+html #view-dashboard .back-row .back-btn,
+html #view-packs .back-row .back-btn{
+  order:1;flex:none;width:44px;height:44px;min-height:44px;border-radius:50%;
+  font-size:22px;font-weight:700;color:#fff;
+  background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.4);
+  -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;
+  transition:background .2s var(--pn-ease);
+}
+html #view-dashboard .back-row .back-btn:active,
+html #view-packs .back-row .back-btn:active{background:rgba(255,255,255,.2);transform:none;box-shadow:none}
+
+/* زر الترس العائم: يبقى كما هو وظيفيًا، يظهر كحلقة خفيفة على اللوحة */
+html:is([data-sv="view-dashboard"],[data-sv="view-packs"]) header .gear-btn{
+  width:44px;height:44px;min-height:44px;font-size:0;
+  background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.4);box-shadow:none;
+}
+html.sc-sub:is([data-sv="view-dashboard"],[data-sv="view-packs"]) header{top:20px}
+html:is([data-sv="view-dashboard"],[data-sv="view-packs"]) header .gear-btn svg{width:22px;height:22px}
+html:is([data-sv="view-dashboard"],[data-sv="view-packs"]) header .gear-btn svg *{stroke:#fff}
+html:is([data-sv="view-dashboard"],[data-sv="view-packs"]) header .gear-btn svg g,
+html:is([data-sv="view-dashboard"],[data-sv="view-packs"]) header .gear-btn svg rect{fill:#fff}
+
+/* التبويبات الرئيسية: شريط ليلي ملتصق بالرأس، والنشط بخطّ ذهبي تحته */
+html #view-dashboard .set-tabs{
+  display:flex;gap:0;overflow-x:auto;padding:0 8px;margin:0 0 14px;
+  background:var(--pn-night);border-radius:0 0 var(--pn-r2) var(--pn-r2);
+  box-shadow:0 8px 18px -10px rgba(18,26,65,.55);
+}
+html #view-dashboard .set-tabs button{
+  flex:1 1 0;min-width:0;min-height:48px;padding:0 4px;border-radius:0;
+  background:none;box-shadow:none;border:0;
+  font:700 14px/1.2 'Tajawal',system-ui,sans-serif;white-space:nowrap;
+  color:rgba(255,255,255,.76);
+  transition:color .2s var(--pn-ease),box-shadow .2s var(--pn-ease);
+}
+html #view-dashboard .set-tabs button.on{
+  color:#fff;font-weight:800;background:none;
+  box-shadow:inset 0 -3px 0 var(--pn-gold);
+}
+html #view-dashboard .set-tabs button:focus-visible,
+html #view-dashboard .sub-tabs button:focus-visible{outline:2px solid var(--pn-gold);outline-offset:-3px;border-radius:6px}
+
+/* التبويبات الفرعية: نصّ بخطّ تحتي أخضر على الورق */
+html #view-dashboard .sub-tabs{
+  display:flex;gap:2px;margin:0 0 14px;padding:0;overflow-x:auto;scrollbar-width:none;
+  border-bottom:1px solid var(--pn-rule);
+}
+html #view-dashboard .sub-tabs::-webkit-scrollbar{display:none}
+html #view-dashboard .sub-tabs:empty{display:none}
+html #view-dashboard .sub-tabs button{
+  flex:1 1 auto;min-width:0;min-height:44px;padding:0 10px;border-radius:0;
+  background:none;box-shadow:none;border:0;white-space:nowrap;
+  font:700 14px/1.2 'Tajawal',system-ui,sans-serif;color:var(--pn-soft);
+}
+html #view-dashboard .sub-tabs button[aria-selected=true]{
+  background:none;color:var(--pn-leaf);font-weight:800;
+  box-shadow:inset 0 -3px 0 var(--pn-leaf);
+}
+
+/* ==========================================================================
+   2) الأقسام: ورقة بيضاء بحدّ رفيع، وعنوان بعلامة خضراء قصيرة
+   ========================================================================== */
+html #view-dashboard .section-card,
+html #view-packs .section-card{
+  background:var(--pn-sheet);border:1px solid var(--pn-rule);border-radius:var(--pn-r1);
+  box-shadow:none;padding:16px;margin:0 0 12px;
+}
+html #view-dashboard .section-card h3,
+html #view-packs .section-card h3,
+html #view-dashboard .rw-parent h3{
+  display:flex;align-items:center;gap:9px;margin:0 0 12px;
+  font:800 16.5px/1.35 'Tajawal',system-ui,sans-serif;color:var(--pn-ink);
+}
+html #view-dashboard .section-card h3::before,
+html #view-packs .section-card h3::before,
+html #view-dashboard .rw-parent h3::before{
+  content:"";flex:none;width:4px;height:17px;border-radius:2px;background:var(--pn-leaf);
+}
+html #view-dashboard .row-between{gap:10px}
+html #view-dashboard .section-card .muted,
+html #view-packs .section-card .muted{
+  margin:0 0 12px;font-size:13.5px;line-height:1.75;color:var(--pn-soft);
+}
+html #view-dashboard .section-card .muted[style],
+html #view-packs .section-card .muted[style]{margin-bottom:12px!important}
+html #view-dashboard .section-card .muted:last-child,
+html #view-packs .section-card .muted:last-child{margin-bottom:0!important}
+html #view-dashboard .about-card .muted{margin:0 0 8px!important}
+html #view-dashboard .about-card .copyright{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--pn-rule);font-size:12.5px;color:var(--pn-soft);text-align:center}
+html #view-dashboard .glass-card{background:var(--pn-sheet);border:1px solid var(--pn-rule);box-shadow:none}
+html #view-dashboard .glass-card::before{display:none}
+
+/* خيارات متعدّدة: شبكة منظّمة من أزرار متساوية، والمختار يحمل علامة ✓ (لا لون وحده) */
+html #view-dashboard .xs-block{margin:18px 0 0}
+html #view-dashboard h3 + .xs-block{margin-top:0}
+html #view-dashboard .xs-label{margin:0 0 8px;font:700 13.5px/1.4 'Tajawal',system-ui,sans-serif;color:var(--pn-soft)}
+html #view-dashboard .repeat-options{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;margin:0;
+}
+html #view-dashboard .repeat-options button.repeat-chip.repeat-chip.repeat-chip{
+  min-height:44px;padding:6px 4px;border-radius:10px;
+  background:#fff;border:1.5px solid var(--pn-edge);color:var(--pn-ink);
+  font:700 13.5px/1.25 'Tajawal',system-ui,sans-serif;text-align:center;
+  transition:background .18s var(--pn-ease),border-color .18s var(--pn-ease);
+}
+html #view-dashboard .repeat-options button.repeat-chip.repeat-chip.repeat-chip.active{
+  background:var(--pn-leaf);border-color:var(--pn-leaf);color:#fff;
+}
+html #view-dashboard .repeat-options button.repeat-chip.active::before{content:"\2713\00a0";font-weight:800}
+/* خيارات داخل بطاقة «شكل الأرقام» (أزرار chips) */
+html #view-dashboard .set-card .set-row{padding:0}
+html #view-dashboard .set-card .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+html #view-dashboard .set-card .chips button{
+  min-height:44px;padding:6px 8px;border-radius:10px;background:#fff;
+  border:1.5px solid var(--pn-edge);color:var(--pn-ink);
+  font:700 14px/1.25 'Tajawal',system-ui,sans-serif;
+}
+html #view-dashboard .set-card .chips button.on{background:var(--pn-leaf);border-color:var(--pn-leaf);color:#fff}
+html #view-dashboard .set-card .chips button.on::before{content:"\2713\00a0";font-weight:800}
+
+/* مفاتيح التشغيل: صفّ نصّ + مفتاح، يفصل بينها خط رفيع */
+html #view-dashboard .sw-row{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px 0;border-top:1px solid var(--pn-rule);
+}
+html #view-dashboard h3 + .sw-row{border-top:0;padding-top:2px}
+html #view-dashboard .xs-block + .sw-row{margin-top:16px}
+html #view-dashboard .sw-row:last-child{padding-bottom:0}
+html #view-dashboard .sw-txt b{display:block;font:700 15px/1.45 'Tajawal',system-ui,sans-serif;color:var(--pn-ink)}
+html #view-dashboard .sw-txt span{display:block;margin-top:3px;font-size:13px;line-height:1.65;color:var(--pn-soft)}
+html #view-dashboard .sw-row button.sw{
+  flex:none;position:relative;width:50px;height:30px;min-height:30px;padding:0;border:0;border-radius:15px;
+  background:#7d869c;animation:none;transform:none;
+  transition:background .2s var(--pn-ease);
+}
+html #view-dashboard .sw-row button.sw::after{content:"";position:absolute;inset:-9px -4px}   /* منطقة لمس ≥ 48 */
+html #view-dashboard .sw-row button.sw.on{background:var(--pn-leaf)}
+html #view-dashboard .sw-row button.sw i{
+  position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 3px rgba(18,26,65,.35);transition:transform .2s var(--pn-ease);
+}
+html #view-dashboard .sw-row button.sw.on i{transform:translateX(-20px)}
+html #view-dashboard .sw-row button.sw:focus-visible{outline:3px solid var(--pn-gold);outline-offset:2px}
+
+/* حقول الإدخال والأزرار */
+html #view-dashboard .pin-change-row,
+html #view-pin .pin-change-row{display:flex;gap:8px;margin:10px 0 0;align-items:stretch}
+html #view-dashboard .pin-change-row input,
+html #view-pin .pin-change-row input{
+  flex:1;min-width:0;min-height:46px;padding:0 12px;border-radius:10px;
+  background:#fff;border:1.5px solid var(--pn-field);color:var(--pn-ink);
+  font:500 15.5px 'Tajawal',system-ui,sans-serif;text-align:start;letter-spacing:0;
+}
+html #view-dashboard .pin-change-row input::placeholder{color:#66708a;opacity:1}
+html #view-dashboard .pin-change-row input:focus,
+html #view-pin .pin-change-row input:focus{outline:2px solid var(--pn-leaf);outline-offset:1px;border-color:var(--pn-leaf)}
+html #view-dashboard #newPinInput,
+html #view-pin #forgotAns{text-align:center;direction:ltr;letter-spacing:.35em;font-weight:700}
+html #view-dashboard #newPinInput::placeholder{letter-spacing:0;direction:rtl;font-weight:500}
+html #view-dashboard #customRepeatInput{text-align:center}
+html #view-dashboard .save-btn,
+html #view-pin .save-btn{
+  flex:none;min-height:46px;padding:0 20px;border-radius:10px;border:1.5px solid var(--pn-leaf);
+  background:var(--pn-leaf);color:#fff;font:800 14.5px 'Tajawal',system-ui,sans-serif;white-space:nowrap;
+  transition:background .18s var(--pn-ease);
+}
+html #view-dashboard .save-btn:active,
+html #view-pin .save-btn:active{background:#18573a}
+html #view-dashboard .save-btn.danger{background:#fff;border-color:var(--pn-bad);color:var(--pn-bad)}
+html #view-dashboard .save-btn.danger:active{background:var(--pn-bad-soft)}
+html #view-dashboard :is(.save-btn,.pager-btn,.repeat-chip,.rw-btn,.sw,.set-tabs button,.sub-tabs button,.ref-links a):focus-visible{outline:3px solid var(--pn-gold);outline-offset:2px}
+html #view-dashboard :is(input):focus-visible{outline:2px solid var(--pn-leaf)}
+
+/* تلميح الرمز (يُضاف بواسطة screens.js داخل بطاقة الرمز) */
+html #view-dashboard .sc-pinhint{
+  margin:0 0 4px;padding:10px 12px;border-radius:10px;border:0;border-inline-start:4px solid var(--pn-gold);
+  background:#fff7dc;font-size:13.5px;line-height:1.7;color:var(--pn-ink);
+}
+
+/* منطقة الخطر (تصفير تقدّم الملف) */
+html #view-dashboard #plusData{border-color:rgba(179,56,44,.35);background:linear-gradient(var(--pn-bad-soft),#fff 70%)}
+html #view-dashboard #plusData h3::before{background:var(--pn-bad)}
+html #view-dashboard #plusData .save-btn{width:100%}
+
+/* الأبناء: صفوف اسم + حذف */
+html #view-dashboard #profilesCard .pin-change-row{margin:0 0 8px}
+html #view-dashboard #profilesCard .pin-change-row:last-child{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--pn-rule)}
+html #view-dashboard #profilesCard .pin-change-row input{text-align:start;letter-spacing:0;font-weight:700}
+
+/* ==========================================================================
+   3) التقدّم: نموّ الحفظ + نجوم الطفل + قائمة السور + شبكة الآيات
+   ========================================================================== */
+html #view-dashboard .growth-row{display:flex;align-items:center;gap:16px}
+html #view-dashboard .growth-svg-box{
+  flex:none;width:72px;height:72px;border-radius:50%;
+  background:var(--pn-night);box-shadow:0 0 0 3px #fff,0 0 0 4.5px rgba(224,168,0,.7);
+}
+html #view-dashboard .growth-svg-box::before{display:none}
+html #view-dashboard .growth-svg-box svg{width:72px;height:72px;top:0;right:0}
+html #view-dashboard .growth-pct{font:800 34px/1.1 'Tajawal',system-ui,sans-serif;color:var(--pn-ink)}
+html #view-dashboard .growth-text p{margin:4px 0 0;font-size:13.5px;line-height:1.75;color:var(--pn-soft)}
+
+html #view-dashboard .rw-parent{
+  margin:0 0 12px;padding:16px;border-radius:var(--pn-r1);border:1px solid var(--pn-rule);background:#fff;
+  color:var(--pn-ink);font-family:'Tajawal',system-ui,sans-serif;
+}
+html #view-dashboard .rw-parent h3{margin:0 0 10px;font-size:16.5px}
+html #view-dashboard .rw-parent p{
+  margin:0 0 14px;font-size:14.5px;line-height:2;color:var(--pn-ink);
+  padding:10px 12px;border-radius:10px;background:var(--pn-sunk);
+}
+html #view-dashboard .rw-parent .rw-btn{
+  width:100%;min-height:46px;padding:0 14px;border-radius:10px;box-shadow:none;
+  font:800 14.5px 'Tajawal',system-ui,sans-serif;
+}
+html #view-dashboard .rw-parent .rw-btn.soft{background:#fff;border:1.5px solid var(--pn-bad);color:var(--pn-bad)}
+html #view-dashboard .rw-parent .rw-btn.ask{background:var(--pn-bad);border:1.5px solid var(--pn-bad);color:#fff}
+html #view-dashboard .rw-parent .rw-btn[disabled]{opacity:.6}
+
+html #view-dashboard .surah-row{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:12px 2px;border-bottom:0;border-top:1px solid var(--pn-rule);
+}
+html #view-dashboard #progressList .surah-row:first-child{border-top:0;padding-top:2px}
+html #view-dashboard .surah-row-name{font:800 15px/1.4 'Tajawal',system-ui,sans-serif;color:var(--pn-ink)}
+html #view-dashboard .surah-row-meta{margin-top:2px;font-size:12.5px;line-height:1.5;color:var(--pn-soft)}
+html #view-dashboard .mini-bar{flex:none;width:96px;height:8px;border-radius:4px;background:#e8e2d1;box-shadow:inset 0 0 0 1px rgba(31,42,68,.06)}
+html #view-dashboard .mini-bar i{background:var(--pn-leaf);border-radius:4px}
+html #view-dashboard .prog-pager{
+  margin:6px 0 0;padding-top:12px;border-top:1px solid var(--pn-rule);
+  font:700 14px 'Tajawal',system-ui,sans-serif;color:var(--pn-ink);
+}
+html #view-dashboard .pager-btn{
+  min-height:44px;min-width:84px;padding:0 14px;border-radius:10px;
+  background:#fff;border:1.5px solid var(--pn-edge);color:var(--pn-ink);
+  font:700 14px 'Tajawal',system-ui,sans-serif;
+}
+html #view-dashboard .pager-btn:disabled{opacity:.4}
+html #view-dashboard .legend{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:12px 0 0;padding:12px;border-radius:10px;background:var(--pn-sunk);
+  font-size:12.5px;color:var(--pn-ink);
+}
+html #view-dashboard .legend i{width:12px;height:12px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(31,42,68,.18)}
+
+html #view-dashboard .ayah-status-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px;margin-top:12px}
+html #view-dashboard .ayah-chip{
+  width:auto;height:44px;min-height:44px;border-radius:10px;
+  font:800 14px 'Tajawal',system-ui,sans-serif;animation:none;
+  color:#1f2a44;background:#ddd7c6;
+}
+html #view-dashboard .ayah-chip.trained{background:var(--pn-gold);color:#1f2a44}
+html #view-dashboard .ayah-chip.memorized{background:var(--pn-leaf);color:#fff}
+html #view-dashboard .ayah-chip.review{background:#a8530f;color:#fff}
+html #view-dashboard #btnCloseDetail{
+  width:44px;height:44px;min-height:44px;border-radius:50%;font-size:16px;
+  background:#fff;border:1.5px solid var(--pn-edge);color:var(--pn-ink);box-shadow:none;
+}
+
+/* ==========================================================================
+   4) الجهاز + الخصوصية + المراجع + الدعم + ملفات التنزيل
+   ========================================================================== */
+html #view-dashboard #btnInstallApp{
+  width:100%;min-height:48px;border-radius:10px;border:1.5px solid var(--pn-leaf);
+  background:var(--pn-leaf);color:#fff;font:800 15px 'Tajawal',system-ui,sans-serif;
+  box-shadow:none;text-shadow:none;
+}
+html #view-dashboard #btnInstallApp::before,
+html #view-dashboard #btnInstallApp::after{display:none}
+
+html #view-dashboard :is(.pack-row){display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--pn-rule)}
+html #view-dashboard .pack-txt b,html #view-packs .pack-txt b{font:700 15px/1.45 'Tajawal',system-ui,sans-serif;color:var(--pn-ink)}
+html #view-dashboard .pack-txt > span,html #view-packs .pack-txt > span{font-size:13px;line-height:1.65;color:var(--pn-soft)}
+html #view-dashboard .pack-status,html #view-packs .pack-status{font-size:13px;color:var(--pn-soft)}
+html #view-dashboard .pack-status.ok,html #view-packs .pack-status.ok{color:var(--pn-leaf)}
+html #view-dashboard .pack-summary,html #view-packs .pack-summary{
+  padding:10px 12px;border-radius:10px;background:#fff4d6;color:var(--pn-ink);font:700 13.5px/1.6 'Tajawal',system-ui,sans-serif;
+}
+html #view-dashboard .pack-summary.ok,html #view-packs .pack-summary.ok{background:var(--pn-leaf-soft);color:#17513a}
+html #view-dashboard .pack-bar,html #view-packs .pack-bar{height:6px;background:#e8e2d1}
+html #view-dashboard .pack-bar i,html #view-packs .pack-bar i{background:var(--pn-leaf)}
+html #view-dashboard .pack-select,html #view-packs .pack-select{min-height:44px;border:1.5px solid var(--pn-field);border-radius:10px;font:500 14.5px 'Tajawal',system-ui,sans-serif;color:var(--pn-ink)}
+html #view-packs .pack-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--pn-rule)}
+html #view-packs .save-btn{
+  flex:none;min-height:46px;padding:0 18px;border-radius:10px;border:1.5px solid var(--pn-leaf);
+  background:var(--pn-leaf);color:#fff;font:800 14.5px 'Tajawal',system-ui,sans-serif;
+}
+html #view-packs .save-btn.danger{background:#fff;border-color:var(--pn-bad);color:var(--pn-bad)}
+
+/* الخصوصية: بنود مفصولة بنقاط خضراء */
+html #view-dashboard .priv-list{margin:0;padding:0;list-style:none;display:block;font-size:14px;line-height:1.8;color:var(--pn-ink)}
+html #view-dashboard .priv-list li{position:relative;padding:12px 18px 12px 0;border-top:1px solid var(--pn-rule)}
+html #view-dashboard .priv-list li:first-child{border-top:0;padding-top:0}
+html #view-dashboard .priv-list li:last-child{padding-bottom:0}
+html #view-dashboard .priv-list li::before{content:"";position:absolute;right:0;top:calc(12px + .62em);width:7px;height:7px;border-radius:50%;background:var(--pn-leaf)}
+html #view-dashboard .priv-list li:first-child::before{top:.62em}
+html #view-dashboard .priv-list b{font-weight:800}
+/* المراجع: صفوف روابط كاملة العرض */
+html #view-dashboard .ref-links{display:grid;grid-template-columns:1fr;gap:8px}
+html #view-dashboard .ref-links a{
+  position:relative;display:flex;flex-direction:column;gap:2px;min-height:56px;justify-content:center;
+  padding:10px 16px 10px 44px;border-radius:10px;background:#fff;border:1.5px solid var(--pn-edge);
+  color:var(--pn-ink);text-decoration:none;
+}
+html #view-dashboard .ref-links a::after{
+  content:"\2197";position:absolute;left:16px;top:50%;translate:0 -50%;
+  font-size:18px;font-weight:700;color:var(--pn-leaf);
+}
+html #view-dashboard .ref-links a b{font:800 15px/1.4 'Tajawal',system-ui,sans-serif}
+html #view-dashboard .ref-links a small{display:block;font-size:12.5px;line-height:1.5;color:var(--pn-soft)}
+html #view-dashboard .ref-links a:active{background:var(--pn-leaf-soft)}
+/* الدعم: السطر التقني في حقل غائر للقراءة والنسخ */
+html #view-dashboard #supErr{
+  margin:0!important;padding:10px 12px;border-radius:10px;background:var(--pn-sunk);border:1px solid var(--pn-rule);
+  font:500 12.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;color:var(--pn-ink);
+}
+html #view-dashboard #supClr{
+  min-height:44px;margin-top:10px!important;padding:0 16px;border-radius:10px;
+  background:#fff;border:1.5px solid var(--pn-edge);color:var(--pn-ink);
+  font:700 14px 'Tajawal',system-ui,sans-serif;
+}
+
+/* ==========================================================================
+   5) شاشة الرمز السري (PIN): نفس الهوية، لوحة أرقام هادئة
+   ========================================================================== */
+html #view-pin .pin-wrap{
+  max-width:320px;margin:0 auto;padding:64px 0 24px;text-align:center;
+}
+html #view-pin .pin-wrap h2{
+  margin:0 0 6px;font:800 22px/1.4 'Tajawal',system-ui,sans-serif;color:var(--pn-ink);
+}
+html #view-pin .pin-wrap h2::before{                      /* نجمة ثمانية: توقيع أثر */
+  content:"";display:block;width:44px;height:44px;margin:0 auto 14px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='21' fill='%23121a41'/%3E%3Cg fill='none' stroke='%23e0a800' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='12' y='12' width='20' height='20'/%3E%3Crect x='12' y='12' width='20' height='20' transform='rotate(45 22 22)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+}
+html #view-pin .pin-wrap p{margin:0;font-size:14.5px;line-height:1.7;color:var(--pn-soft)}
+html #view-pin .pin-dots{display:flex;justify-content:center;gap:14px;margin:22px 0}
+html #view-pin .pin-dots span{width:16px;height:16px;border-radius:50%;background:transparent;border:2px solid var(--pn-leaf);box-sizing:border-box}
+html #view-pin .pin-dots span.filled{background:var(--pn-leaf)}
+html #view-pin .pin-pad{gap:10px;max-width:280px;margin:0 auto}
+html #view-pin .pin-key{
+  height:60px;min-height:60px;border-radius:14px;background:#fff;
+  border:1.5px solid var(--pn-edge);box-shadow:none;filter:none;color:var(--pn-ink);
+  font:800 24px 'Tajawal',system-ui,sans-serif;
+  transition:background .15s var(--pn-ease),transform .15s var(--pn-ease);
+}
+html #view-pin .pin-key:active{background:var(--pn-leaf-soft);transform:scale(.97)}
+html #view-pin .pin-key:focus-visible,html #view-pin .back-btn:focus-visible,html #view-pin .pin-forgot:focus-visible{outline:3px solid var(--pn-gold);outline-offset:2px}
+/* رجوع: زرّ مخطّط هادئ يبقى في موضعه */
+html #view-pin #btnPinBack{
+  min-height:48px;border-radius:24px;background:#fff;border:1.5px solid var(--pn-edge);box-shadow:none;
+  color:var(--pn-ink);font:800 20px 'Tajawal',system-ui,sans-serif;-webkit-backdrop-filter:none;backdrop-filter:none;
+}
+html #view-pin .pin-forgot{
+  min-height:48px;margin-top:14px;color:var(--pn-leaf);font:700 14.5px 'Tajawal',system-ui,sans-serif;text-decoration:underline;
+}
+html #view-pin .forgot-box{
+  max-width:300px;margin:12px auto 0;padding:14px;border-radius:var(--pn-r1);
+  background:#fff;border:1px solid var(--pn-rule);box-shadow:none;
+}
+html #view-pin .forgot-box p{margin:0 0 10px;font:800 15px/1.6 'Tajawal',system-ui,sans-serif;color:var(--pn-ink)}
+html #view-pin .forgot-box small{margin-top:10px;font-size:12.5px;line-height:1.6;color:var(--pn-soft)}
+
+/* ==========================================================================
+   5ب) تأكيد مغادرة التطبيق (روابط المراجع) — جزء من تدفّق لوحة الأهل
+   ========================================================================== */
+#leaveDlg{background:rgba(18,26,65,.62)}
+#leaveDlg .leave-card{
+  max-width:340px;padding:22px 18px 18px;border-radius:var(--at-r2,20px);background:var(--at-paper,#fffaf0);
+  border-top:4px solid var(--at-gold,#e0a800);box-shadow:0 18px 44px rgba(18,26,65,.4);
+  font-family:'Tajawal',system-ui,sans-serif;color:var(--at-ink,#1f2a44);
+}
+#leaveDlg .leave-card h3{margin:0 0 8px;font:800 19px 'Tajawal',system-ui,sans-serif;color:var(--at-ink,#1f2a44)}
+#leaveDlg .leave-card p{margin:0 0 6px;font-size:14.5px;line-height:1.7;color:#55607a}
+#leaveDlg .leave-card .leave-host{margin-bottom:14px;font-size:14.5px;color:var(--at-ink,#1f2a44)}
+#leaveDlg .leave-card :is(button,a){min-height:48px;border-radius:10px;font:800 15.5px 'Tajawal',system-ui,sans-serif}
+#leaveDlg .leave-card .leave-go{background:var(--at-leaf-deep,#1f6f4a);color:#fff;border:1.5px solid var(--at-leaf-deep,#1f6f4a)}
+#leaveDlg .leave-card .leave-stay{background:#fff;color:var(--at-ink,#1f2a44);border:1.5px solid #c4cada;box-shadow:none}
+#leaveDlg .leave-card :is(button,a):focus-visible{outline:3px solid var(--at-gold,#e0a800);outline-offset:2px}
+
+/* ==========================================================================
+   6) مقاسات أوسع + حركة أقل
+   ========================================================================== */
+@media (min-width:600px){
+  html #view-dashboard .repeat-options{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+  html #view-dashboard .ref-links{grid-template-columns:1fr 1fr}
+  html #view-dashboard .section-card,html #view-packs .section-card{padding:20px}
+}
+@media (max-width:359px){
+  html #view-dashboard .set-tabs button{font-size:13px;padding:0 2px}
+  html #view-dashboard .sub-tabs button{padding:0 8px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  :is(#view-dashboard,#view-pin,#view-packs) *{transition:none!important;animation:none!important}
+}
