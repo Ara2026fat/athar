@@ -159,7 +159,6 @@ html #view-noor #noorBody>.choice-tile .ct1{
   all:unset;display:block;font:800 17px/1.35 "Baloo Bhaijan 2","Tajawal",sans-serif;color:var(--a8-ink)!important;text-shadow:none!important}
 html #view-noor #noorBody>.choice-tile .ct2{
   all:unset;display:block;font:500 13.5px/1.5 "Tajawal",sans-serif;color:var(--a8-ink)!important;opacity:.82;text-shadow:none!important}
-html #view-noor #noorBody>.choice-tile.noor-st .ct2{display:none}
 html #view-noor #noorBody>.choice-tile .choice-chev{display:none}
 html #view-noor #noorBody>.choice-tile .sc-bd{
   all:unset;display:flex;align-items:center;gap:10px;margin-top:2px;font:700 13px/1 "Tajawal",sans-serif;color:var(--a8-ink)!important;white-space:nowrap;

@@ -266,3 +266,8 @@
 @media (prefers-reduced-motion:reduce){
   #view-surahs *,#view-ayahs *,#view-surah *{transition-duration:.01ms!important}
 }
+
+/* أهداف لمس لا تقل عن 48px */
+html #view-ayahs .ayah-pick-chip,html #view-ayahs #btnPickAll{min-height:56px!important}
+html #view-ayahs .ayah-pick-chip{min-width:56px!important}
+html.sc-sub #view-ayahs .ayah-pick-grid,html #view-ayahs .ayah-pick-grid{grid-template-columns:repeat(auto-fill,minmax(56px,1fr))!important}
