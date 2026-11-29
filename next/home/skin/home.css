@@ -1,0 +1,140 @@
+/* أثر — الرئيسية: «درب النور» (الوكيل 2). كل القواعد مقيّدة بـ #homeWorld.
+   متغيرات الهوية المشتركة مع قيم احتياطية (tokens.css اختياري). */
+#homeWorld{
+  --hs-ink:var(--at-ink,#1f2a44);--hs-paper:var(--at-paper,#fffaf0);--hs-night:var(--at-night,#121a41);
+  --hs-leaf:var(--at-leaf-deep,#1f6f4a);--hs-gold:var(--at-gold,#e0a800);--hs-dawn:var(--at-dawn,#ffd9a0);
+  --hs-r2:var(--at-r2,20px);--hs-r3:var(--at-r3,28px);--hs-ease:var(--at-ease,cubic-bezier(.2,.8,.2,1));
+  --hs-sh2:var(--at-sh2,0 10px 28px rgba(31,42,68,.16));
+}
+
+/* أرضية تحت المقبض: امتداد ضبابي لأسفل اللوحة الحالية */
+#homeWorld .hs-ground{position:absolute;z-index:1;left:0;right:0;bottom:0;height:calc(80px + env(safe-area-inset-bottom,0px));pointer-events:none;
+  background:var(--hs-map,none) center bottom/cover no-repeat,#5f9442;filter:blur(8px) saturate(.95);transform:scale(1.06);transform-origin:50% 100%;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 34%);mask-image:linear-gradient(180deg,transparent 0,#000 34%)}
+#homeWorld.w-first .hs-ground{display:none}
+
+/* ===== المقبض المطوي ===== */
+#homeWorld .hs-handle{
+  position:absolute;z-index:32;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));
+  width:min(calc(100% - 20px),440px);height:56px;transform:translateX(-50%);box-sizing:border-box;
+  display:flex;align-items:center;gap:10px;padding:0 14px 0 12px;margin:0;
+  background:var(--hs-paper);color:var(--hs-ink);border:2px solid var(--hgold,#E0A526);border-radius:28px;
+  box-shadow:0 3px 0 rgba(40,82,47,.30),0 10px 22px rgba(31,42,68,.22);
+  font-family:Tajawal,'Baloo Bhaijan 2',sans-serif;text-align:right;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:transform .2s var(--hs-ease),box-shadow .2s var(--hs-ease),opacity .25s;
+}
+#homeWorld .hs-handle:active{transform:translateX(-50%) scale(.975)}
+#homeWorld .hs-handle:focus-visible{outline:3px solid var(--hs-leaf);outline-offset:3px}
+#homeWorld .hs-ln{flex:none;width:30px;height:39px;filter:drop-shadow(0 0 5px rgba(255,201,60,.55))}
+#homeWorld .hs-tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+#homeWorld .hs-tx b{font-size:17px;font-weight:800;color:var(--hg,#28522F)}
+#homeWorld .hs-tx small{font-size:13px;font-weight:700;color:#4a5570}
+#homeWorld .hs-tx small[hidden]{display:none}
+#homeWorld .hs-dots{display:flex;gap:5px;flex:none}
+#homeWorld .hs-dots i{width:11px;height:11px;border-radius:50%;background:rgba(31,42,68,.14);box-shadow:inset 0 1px 2px rgba(31,42,68,.25)}
+#homeWorld .hs-dots i.on{background:radial-gradient(circle at 35% 30%,#FFF6B0,#FFC93C 60%,#FF9A1F);box-shadow:0 0 6px rgba(255,201,60,.9)}
+#homeWorld .hs-up{flex:none;width:26px;height:26px;color:var(--hg,#28522F);margin-inline-start:2px;
+  animation:hsBob 2.8s ease-in-out 1.2s 3}
+@keyframes hsBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+/* في وضع «أول مرة» لا شيء سوى المشهد ودعوة اللمس */
+#homeWorld.w-first .hs-handle{opacity:0;pointer-events:none}
+#homeWorld.hs-open .hs-handle{opacity:0;pointer-events:none}
+
+/* حزمة المحتوى الجديد (إن ظهرت) تعلو المقبض */
+#homeWorld.hs-on #wDock{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+
+/* ===== الصينية ===== */
+#homeWorld .hs-scrim{position:absolute;inset:0;z-index:33;background:rgba(18,26,65,.42);opacity:0;transition:opacity .3s var(--hs-ease)}
+#homeWorld.hs-open .hs-scrim{opacity:1}
+#homeWorld .hs-sheet{
+  position:absolute;z-index:34;left:50%;bottom:0;width:min(100%,480px);max-height:calc(100% - 78px - env(safe-area-inset-top,0px));
+  transform:translate(-50%,104%);box-sizing:border-box;display:flex;flex-direction:column;
+  background:var(--hs-paper);color:var(--hs-ink);direction:rtl;
+  border-radius:var(--hs-r3) var(--hs-r3) 0 0;border:2px solid var(--hgold,#E0A526);border-bottom:0;
+  box-shadow:0 -10px 34px rgba(18,26,65,.30);
+  font-family:Tajawal,'Baloo Bhaijan 2',sans-serif;
+  transition:transform .34s var(--hs-ease);
+}
+#homeWorld.hs-open .hs-sheet{transform:translate(-50%,0)}
+#homeWorld .hs-sheet[hidden],#homeWorld .hs-scrim[hidden]{display:none}
+#homeWorld .hs-top{position:relative;flex:none;display:flex;align-items:center;justify-content:space-between;
+  padding:20px 18px 6px 12px;touch-action:none;cursor:grab}
+#homeWorld .hs-grab{position:absolute;left:50%;top:8px;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:rgba(31,42,68,.2)}
+#homeWorld .hs-top h2{margin:0;font:800 24px/1.3 'Baloo Bhaijan 2',Tajawal,sans-serif;color:var(--hg,#28522F)}
+#homeWorld .hs-x{flex:none;width:48px;height:48px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;
+  background:rgba(40,82,47,.10);color:var(--hg,#28522F);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#homeWorld .hs-x svg{width:22px;height:22px}
+#homeWorld .hs-x:focus-visible{outline:3px solid var(--hs-leaf);outline-offset:2px}
+#homeWorld .hs-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  padding:4px 16px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
+
+/* --- رحلتي اليوم: الرتبة والتقدّم ثم مهام اليوم --- */
+#homeWorld .hs-sheet .mis-card{margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--hs-ink)}
+#homeWorld .hs-sheet .mis-top{align-items:center;background:var(--hs-night);color:#fff;border-radius:var(--hs-r2) var(--hs-r2) 0 0;padding:14px 16px 10px;gap:10px}
+#homeWorld .hs-sheet .mis-re{font-size:40px;filter:none}
+#homeWorld .hs-sheet .mis-rn{font:800 20px/1.3 'Baloo Bhaijan 2',Tajawal,sans-serif;color:#fff}
+#homeWorld .hs-sheet .mis-rs{font-size:14px;font-weight:700;opacity:1;color:#ffe9a8}
+#homeWorld .hs-sheet .mis-streak{background:rgba(255,226,122,.16);color:#ffe27a;border-radius:16px;padding:7px 12px;font-size:15px}
+#homeWorld .hs-sheet .mis-bar{margin:0 0 14px;height:12px;border-radius:0 0 var(--hs-r2) var(--hs-r2);background:var(--hs-night);box-shadow:inset 0 -12px 0 rgba(255,255,255,.14);position:relative}
+#homeWorld .hs-sheet .mis-bar i{height:12px;border-radius:0 6px 6px 0;background:linear-gradient(90deg,#ffe27a,#ffa63d)}
+#homeWorld .hs-sheet .mis-title{display:none}
+#homeWorld .hs-sheet .mis-list{grid-template-columns:repeat(6,1fr);gap:10px}
+#homeWorld .hs-sheet .mis-it{grid-column:span 2}
+#homeWorld .hs-sheet .mis-it:nth-child(n+4):nth-last-child(-n+2){grid-column:span 3}
+#homeWorld .hs-sheet .mis-it:nth-child(3n+1):last-child{grid-column:span 6}
+#homeWorld .hs-sheet .mis-it{min-height:78px;padding:10px 4px 8px;border-radius:var(--hs-r2);gap:4px;
+  background:#fff;color:var(--hs-ink);border:2px solid rgba(31,42,68,.12);box-shadow:0 3px 0 rgba(31,42,68,.10);
+  font:800 16px/1.2 Tajawal,'Baloo Bhaijan 2',sans-serif;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:transform .18s var(--hs-ease),box-shadow .18s var(--hs-ease)}
+#homeWorld .hs-sheet .mis-it:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(31,42,68,.10)}
+#homeWorld .hs-sheet .mis-it:focus-visible{outline:3px solid var(--hs-leaf);outline-offset:2px}
+#homeWorld .hs-sheet .mis-it b{font-size:28px}
+#homeWorld .hs-sheet .mis-it.done{background:#fff3c4;border-color:var(--hs-gold);color:#5b3d00}
+#homeWorld .hs-sheet .mis-it.done::after{content:"✓";top:6px;left:8px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  background:var(--hs-leaf);color:#fff;font-size:13px;font-weight:900}
+
+/* --- قنديل الأيام --- */
+#homeWorld .hs-sheet .lantern-card{margin:0;padding:14px 16px;border-radius:var(--hs-r2);gap:14px;color:var(--hs-ink);
+  background:linear-gradient(135deg,#fff3c4,#ffd9a0);border:2px solid rgba(224,168,0,.55);box-shadow:none}
+#homeWorld .hs-sheet .lantern-svg{width:54px;filter:drop-shadow(0 0 8px rgba(255,170,40,.5))}
+#homeWorld .hs-sheet .lantern-title{font:800 20px/1.3 'Baloo Bhaijan 2',Tajawal,sans-serif;color:#7a4a00}
+#homeWorld .hs-sheet .lantern-sub{font-size:14px;font-weight:700;opacity:1;color:#4a3a1a;margin:2px 0 10px}
+#homeWorld .hs-sheet .lantern-dots{gap:7px}
+#homeWorld .hs-sheet .lantern-dots i{width:16px;height:16px;background:rgba(122,74,0,.18);box-shadow:inset 0 1px 2px rgba(122,74,0,.3)}
+#homeWorld .hs-sheet .lantern-dots i.on{box-shadow:0 0 8px rgba(255,170,40,.95)}
+#homeWorld .hs-sheet .cert-btn{min-height:48px;padding:8px 22px;font-size:16px;animation:none;border-color:#c98a00;box-shadow:0 3px 0 rgba(122,74,0,.35)}
+
+/* --- سماء النور --- */
+#homeWorld .hs-sheet .sky-card{margin:0;padding:14px 14px 12px;border-radius:var(--hs-r2);border:0;
+  background:radial-gradient(120% 90% at 50% 0%,#33307f 0%,#1b2466 55%,#0d1347 100%);box-shadow:none}
+#homeWorld .hs-sheet .sky-title{font-size:20px}
+#homeWorld .hs-sheet .sky-count{font-size:14px;font-weight:700;opacity:1;color:#e6ecff}
+#homeWorld .hs-sheet .sky-note{font-size:14px;opacity:1;color:#dfe6ff;margin-top:4px}
+
+/* --- أنشطة أخرى --- */
+#homeWorld .hs-more h3{margin:2px 2px 10px;font:800 18px/1.3 'Baloo Bhaijan 2',Tajawal,sans-serif;color:var(--hg,#28522F)}
+#homeWorld .hs-gates{display:flex;flex-direction:column;gap:10px}
+#homeWorld .hs-gate{width:100%;min-height:72px;display:flex;align-items:center;gap:14px;padding:10px 14px 10px 12px;margin:0;box-sizing:border-box;
+  background:#fff;color:var(--hs-ink);border:2px solid rgba(31,42,68,.12);border-radius:var(--hs-r2);box-shadow:0 3px 0 rgba(31,42,68,.10);
+  font-family:Tajawal,'Baloo Bhaijan 2',sans-serif;text-align:right;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:transform .18s var(--hs-ease),box-shadow .18s var(--hs-ease)}
+#homeWorld .hs-gate:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(31,42,68,.10)}
+#homeWorld .hs-gate:focus-visible{outline:3px solid var(--hs-leaf);outline-offset:2px}
+#homeWorld .hs-gi{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;
+  font:800 30px/1 'Baloo Bhaijan 2',Tajawal,sans-serif;color:#fff;background:var(--hs-gold)}
+#homeWorld .hs-gate[data-k="letters"] .hs-gi{background:#7c4fd6;font-size:28px}
+#homeWorld .hs-gt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#homeWorld .hs-gt b{font-size:18px;font-weight:800;line-height:1.3}
+#homeWorld .hs-gt small{font-size:14px;font-weight:600;color:#4a5570;line-height:1.45}
+#homeWorld .hs-gc{flex:none;width:22px;height:22px;color:var(--hg,#28522F)}
+
+/* شاشة قصيرة أو أفقية */
+@media (max-height:560px){
+  #homeWorld .hs-handle{height:52px}
+  #homeWorld .hs-sheet{max-height:calc(100% - 66px)}
+}
+@media (prefers-reduced-motion:reduce){
+  #homeWorld .hs-handle,#homeWorld .hs-sheet,#homeWorld .hs-scrim,#homeWorld .hs-sheet .mis-it,#homeWorld .hs-gate{transition:none}
+  #homeWorld .hs-up{animation:none}
+}
