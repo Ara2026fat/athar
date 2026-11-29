@@ -1,0 +1,179 @@
+/* ==========================================================================
+   اسألني في الآيات — معالجة بصرية خاصة (الوكيل 6)
+   الفكرة: السؤال «صفحة مصحف» صغيرة بإطار ذهبي، والخيارات ثلاث ورقات كبيرة
+   لكل منها حلقة صغيرة تتحوّل إلى ✓ أو ✕. المراحل بطاقات ورقية بميدالية رقم.
+   كل القواعد مقيّدة بـ #view-ayq. لا منطق ولا نصوص جديدة ولا أصوات.
+   ========================================================================== */
+#view-ayq{
+  --ayq-ink:var(--at-ink,#1f2a44);
+  --ayq-paper:var(--at-paper,#fffaf0);
+  --ayq-leaf:var(--at-leaf,#2e8b57);
+  --ayq-leaf-deep:var(--at-leaf-deep,#1f6f4a);
+  --ayq-gold:var(--at-gold,#e0a800);
+  --ayq-ok:var(--at-ok,#1f8a4c);
+  --ayq-bad:var(--at-bad,#b3382c);
+  --ayq-r1:var(--at-r1,12px);
+  --ayq-r2:var(--at-r2,20px);
+  --ayq-r3:var(--at-r3,28px);
+  --ayq-sh1:var(--at-sh1,0 2px 8px rgba(31,42,68,.10));
+  --ayq-sh2:var(--at-sh2,0 10px 28px rgba(31,42,68,.16));
+  --ayq-ease:var(--at-ease,cubic-bezier(.2,.8,.2,1));
+}
+
+/* ---------- مقدّمة قصيرة ---------- */
+#view-ayq .intro.small{margin:2px 6px 14px}
+#view-ayq .intro.small h1{font-size:18px;color:var(--ayq-leaf-deep)}
+#view-ayq .intro.small p{color:#4a5470;font-size:14px;line-height:1.75}
+
+/* ---------- المراحل: بطاقات ورقية بميدالية رقم ---------- */
+#view-ayq .ayq-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;padding:2px 2px 18px}
+#view-ayq .ayq-stage{
+  display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto;
+  column-gap:10px;row-gap:2px;align-items:center;justify-items:start;text-align:start;
+  min-height:84px;padding:10px 12px 10px 10px;border-radius:var(--ayq-r2);
+  background:var(--ayq-paper)!important;
+  border:2px solid rgba(31,42,68,.14);
+  box-shadow:var(--ayq-sh1),0 4px 0 color-mix(in srgb,var(--c,#2e8b57) 55%,#fff);
+  color:var(--ayq-ink);
+  filter:none;
+}
+#view-ayq .ayq-stage:not(.locked):active{transform:translateY(3px);box-shadow:var(--ayq-sh1),0 1px 0 color-mix(in srgb,var(--c,#2e8b57) 55%,#fff)}
+#view-ayq .ayq-stage:focus-visible,#view-ayq .ayq-opt:focus-visible{outline:3px solid var(--ayq-ink);outline-offset:3px}
+#view-ayq .ayq-stage .ayq-n{
+  grid-row:1 / 3;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  font-size:26px;line-height:1;color:var(--ayq-ink)!important;text-shadow:none!important;
+  background:#fff;border:3.5px solid var(--c,#2e8b57);box-shadow:inset 0 0 0 2px #fff;
+}
+#view-ayq .ayq-stage .ayq-r{
+  align-self:end;font-size:13px;font-weight:800;line-height:1.45;text-align:start;
+  color:var(--ayq-ink)!important;text-shadow:none!important;
+}
+#view-ayq .ayq-stage .ayq-s{
+  align-self:start;font-size:13px;font-weight:800;color:var(--ayq-leaf-deep)!important;text-shadow:none!important;
+  min-height:20px;display:flex;align-items:center;
+}
+/* مرحلة مقفلة: ورقة باهتة وحلقة منقّطة، والقفل يبقى ظاهرًا */
+#view-ayq .ayq-stage.locked{opacity:1;filter:none;background:#f1ede2!important;border-style:dashed;box-shadow:none}
+#view-ayq .ayq-stage.locked .ayq-n{border-style:dashed;border-color:#8b8d99;color:#5a5f73!important;background:#f7f4ea}
+#view-ayq .ayq-stage.locked .ayq-r{color:#4a5066!important}
+#view-ayq .ayq-stage.locked .ayq-s{color:#4a5066!important}
+
+/* ---------- شريط التقدّم: عشر خانات ---------- */
+#view-ayq .dots-prog{gap:5px;margin:2px 6px 0;align-items:center}
+#view-ayq .dots-prog i{flex:1 1 0;max-width:26px;height:10px;border-radius:6px;background:rgba(31,42,68,.16);
+  transition:background-color .3s var(--ayq-ease),transform .3s var(--ayq-ease)}
+#view-ayq .dots-prog i.on{background:var(--ayq-leaf)}
+#view-ayq .dots-prog i.cur{background:var(--ayq-gold);box-shadow:0 0 0 3px rgba(224,168,0,.28);transform:scaleY(1.25)}
+#view-ayq .dots-prog.stars::after{flex:none;margin-inline-start:8px;color:#6b4700;background:#fff3c4;
+  border-color:#e0a800;border-radius:12px;padding:0 10px;line-height:24px}
+
+/* ---------- عنوان المرحلة ---------- */
+#view-ayq .ayq-head{
+  display:table;margin:12px auto 10px;padding:3px 14px;border-radius:999px;
+  background:rgba(46,139,87,.14);color:var(--ayq-leaf-deep);font-size:14px;font-weight:800;
+}
+
+/* ---------- الآية المسؤول عنها: صفحة مصحف صغيرة ---------- */
+#view-ayq .ayq-card{
+  position:relative;display:flex;align-items:center;justify-content:center;min-height:118px;
+  padding:22px 18px;border-radius:var(--ayq-r2);
+  background:var(--ayq-paper);border:2px solid rgba(224,168,0,.75);
+  box-shadow:var(--ayq-sh2);
+}
+#view-ayq .ayq-card::before{
+  content:"";position:absolute;inset:6px;border-radius:calc(var(--ayq-r2) - 7px);
+  border:1.5px solid rgba(224,168,0,.45);pointer-events:none;
+}
+#view-ayq .ayq-card::after{
+  content:"";position:absolute;top:-9px;left:50%;width:14px;height:14px;margin-left:-7px;
+  background:var(--ayq-gold);transform:rotate(45deg);border-radius:3px;
+  box-shadow:0 0 0 3px var(--ayq-paper);
+}
+#view-ayq .ayq-q{width:100%}
+#view-ayq .ayq-q .gw{font-size:32px;color:var(--ayq-ink)}
+
+/* ---------- نصّ السؤال ---------- */
+#view-ayq .lq-q{margin:18px 0 12px;font-size:20px!important;color:var(--ayq-leaf-deep);line-height:1.5}
+
+/* ---------- الخيارات: ورقات كبيرة بحلقة حالة ---------- */
+#view-ayq .ayq-opts{gap:12px;padding-bottom:10px}
+#view-ayq .ayq-opt{
+  position:relative;min-height:76px;display:flex;align-items:center;justify-content:center;
+  padding:10px 14px;padding-inline-end:48px;border-radius:var(--ayq-r2);
+  background:#fff!important;
+  border:2px solid rgba(31,42,68,.14);border-inline-start:9px solid var(--c,#2e8b57);
+  box-shadow:var(--ayq-sh1),0 4px 0 rgba(31,42,68,.10);
+  filter:none;color:var(--ayq-ink);
+  transition:transform .22s var(--ayq-ease),background-color .25s var(--ayq-ease),border-color .25s var(--ayq-ease),opacity .3s var(--ayq-ease),box-shadow .25s var(--ayq-ease);
+}
+#view-ayq .ayq-opt:active{transform:translateY(3px);box-shadow:var(--ayq-sh1),0 1px 0 rgba(31,42,68,.10)}
+#view-ayq .ayq-o{width:100%;line-height:2}
+#view-ayq .ayq-o .gw{font-size:24px;color:var(--ayq-ink)!important;text-shadow:none!important}
+/* حلقة الحالة (يمين-شمال حسب الاتجاه: عند نهاية السطر) */
+#view-ayq .ayq-opt::after{
+  content:"";position:absolute;top:50%;inset-inline-end:12px;width:26px;height:26px;margin-top:-13px;border-radius:50%;
+  border:2.5px solid rgba(31,42,68,.28);background:transparent;color:#fff;
+  font:800 16px/21px 'Baloo Bhaijan 2',sans-serif;text-align:center;box-shadow:none;filter:none;
+}
+
+/* صح: ورقة خضراء هادئة + ✓ */
+#view-ayq .ayq-opt.ok{
+  outline:none;background:#e9f6ee!important;border-color:var(--ayq-ok);border-inline-start-color:var(--ayq-ok);
+  box-shadow:0 0 0 5px rgba(31,138,76,.18),var(--ayq-sh1);
+  animation:ayqOk .5s var(--ayq-ease);
+}
+#view-ayq .ayq-opt.ok::after{content:"✓";background:var(--ayq-ok);border-color:var(--ayq-ok);animation:ayqBadge .4s var(--ayq-ease)}
+#view-ayq .ayq-opts:has(.ayq-opt.ok) .ayq-opt:not(.ok){opacity:.45}
+
+/* خطأ: ورقة وردية باهتة + ✕ + اهتزازة صغيرة (ليس باللون وحده) */
+#view-ayq .ayq-opt.bad{
+  opacity:1;filter:none;border-style:dashed;border-color:var(--ayq-bad);border-inline-start-style:solid;
+  background:#fbeceb!important;
+  animation:ayqNudge .36s var(--ayq-ease);
+}
+#view-ayq .ayq-opt.bad .ayq-o{opacity:.7}
+#view-ayq .ayq-opt.bad::after{content:"✕";top:50%;background:var(--ayq-bad);border-color:var(--ayq-bad);animation:ayqBadge .35s var(--ayq-ease)}
+
+@keyframes ayqOk{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes ayqBadge{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@keyframes ayqNudge{0%,100%{translate:0}25%{translate:-5px}60%{translate:4px}}
+
+/* ---------- أزرار الخروج والنتيجة ---------- */
+#view-ayq .ayq-opts + .lq-say,#view-ayq #ayqBody > .lq-say{
+  display:flex;align-items:center;justify-content:center;min-height:52px;width:min(100%,240px);margin:6px auto 12px!important;
+}
+#view-ayq #ayqBody:has(.ge){display:flex;flex-direction:column;align-items:center;padding-bottom:20px}
+#view-ayq #ayqBody:has(.ge) > .wg{order:-3;width:100%}
+#view-ayq #ayqBody > .pill-btn{
+  display:flex;align-items:center;justify-content:center;min-height:56px;width:min(100%,320px);margin:6px auto!important;
+  font-size:17px;
+}
+#view-ayq #ayqBody > .pill-btn ~ .pill-btn{order:-2}                 /* المرحلة التالية أولًا */
+#view-ayq #ayqBody > .pill-btn:has(~ .pill-btn){
+  order:-1;background:#fff!important;color:var(--ayq-ink)!important;border:2px solid rgba(31,42,68,.25);
+  box-shadow:0 4px 0 rgba(31,42,68,.14)!important;
+}
+#view-ayq .ge-title{color:#8a5a00}
+#view-ayq .ge-sub{color:#4a5470}
+
+/* ---------- شاشات انتظار/تنزيل الخطوط ---------- */
+#view-ayq #ayqBody > .wg:not(.ge){padding:6px 4px}
+
+/* ---------- شاشات أوسع ---------- */
+@media (min-width:600px){
+  #view-ayq #ayqBody{max-width:640px;margin-inline:auto}
+  #view-ayq .ayq-grid{gap:14px 14px}
+  #view-ayq .ayq-stage{min-height:92px}
+  #view-ayq .ayq-q .gw{font-size:38px}
+  #view-ayq .ayq-o .gw{font-size:28px}
+}
+@media (max-width:359px){
+  #view-ayq .ayq-stage{padding-inline:8px}
+  #view-ayq .ayq-stage .ayq-n{width:40px;height:40px;font-size:22px}
+  #view-ayq .ayq-opt{padding-inline-end:44px}
+  #view-ayq .ayq-o .gw{font-size:21px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  #view-ayq .ayq-opt,#view-ayq .ayq-opt::after,#view-ayq .dots-prog i{animation:none!important;transition:none!important}
+}
