@@ -17,7 +17,7 @@
    من تعديلات.
    ═══════════════════════════════════════════════════════════════ */
 
-const CACHE_VERSION = 'v144';
+const CACHE_VERSION = 'v145';
 const CACHE_NAME = 'athar-quran-u-' + CACHE_VERSION;
 // [موقع موحَّد] /valley/ تطبيق مستقلّ بعامله وذاكرته: لا نعترض أي طلب منه ولا نخزّنه
 const VALLEY_PATH = new URL('valley/', self.registration.scope).pathname;
@@ -462,6 +462,21 @@ const CORE_ASSETS = [
   './next/home/snd/steps.mp3',
   './next/home/snd/whoosh.mp3',
   './next/home/world.css',
+  './next/home/skin/tokens.css',
+  './next/home/skin/components.css',
+  './next/home/skin/home.css',
+  './next/home/skin/home.js',
+  './next/home/skin/hifz.css',
+  './next/home/skin/hifz.js',
+  './next/home/skin/letters.css',
+  './next/home/skin/adhkar.css',
+  './next/home/skin/adhkar.js',
+  './next/home/skin/ask.css',
+  './next/home/skin/library.css',
+  './next/home/skin/library.js',
+  './next/home/skin/activities.css',
+  './next/home/skin/activities.js',
+  './next/home/skin/parent.css',
   './next/home/sky.css',
   './next/home/screens.css',
   './next/home/journey.css',
