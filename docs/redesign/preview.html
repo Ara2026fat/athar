@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نظام تصميم أثر</title>
+<style>
+@font-face{font-family:"Baloo Bhaijan 2";font-weight:500 800;font-display:swap;src:url("../../next/assets/fonts/baloo-bhaijaan2-var.woff2") format("woff2");}
+@font-face{font-family:"Tajawal";font-weight:400;font-display:swap;src:url("../../next/assets/fonts/tajawal-400.woff2") format("woff2");}
+@font-face{font-family:"Tajawal";font-weight:500;font-display:swap;src:url("../../next/assets/fonts/tajawal-500.woff2") format("woff2");}
+@font-face{font-family:"Tajawal";font-weight:700;font-display:swap;src:url("../../next/assets/fonts/tajawal-700.woff2") format("woff2");}
+@font-face{font-family:"Tajawal";font-weight:800;font-display:swap;src:url("../../next/assets/fonts/tajawal-800.woff2") format("woff2");}
+@font-face{font-family:"Amiri Quran";font-display:swap;src:url("../../next/assets/fonts/amiri-quran.woff2") format("woff2");}
+</style>
+<link rel="stylesheet" href="../../next/home/skin/tokens.css">
+<link rel="stylesheet" href="../../next/home/skin/components.css">
+<style>
+/* أنماط المعاينة فقط (ليست جزءًا من النظام) */
+body{margin:0;background:var(--at-paper-2);}
+.pv{max-width:760px;margin:0 auto;padding:var(--at-s5) var(--at-gutter) 60px;}
+.pv-top{background:var(--at-night);color:var(--at-on-night);margin:0 calc(var(--at-gutter) * -1) var(--at-s5);padding:var(--at-s6) var(--at-gutter) var(--at-s7);border-radius:0 0 50% 50% / 0 0 36px 36px;position:relative;overflow:hidden;}
+.pv-top h1{margin:0;font-family:var(--at-font-display);font-size:var(--at-fs-2xl);line-height:1.2;color:var(--at-dawn);}
+.pv-top p{margin:6px 0 0;color:var(--at-on-night-soft);font-size:var(--at-fs-sm);max-width:34ch;}
+.pv-top .st{position:absolute;width:12px;height:12px;background:var(--at-gold-glow);-webkit-mask:var(--at-mask-star) center/contain no-repeat;mask:var(--at-mask-star) center/contain no-repeat;}
+.pv-sec{margin-block:var(--at-s6);}
+.pv-sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;}
+.pv-sw div{border-radius:var(--at-r1);padding:10px;min-height:76px;font-size:12px;font-weight:700;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:var(--at-sh1);}
+.pv-sw small{font-weight:400;opacity:.85;direction:ltr;text-align:right;}
+.pv-box{background:var(--at-paper);border-radius:var(--at-r2);padding:var(--at-s4);box-shadow:var(--at-sh1);}
+.pv-night{background:var(--at-night);border-radius:var(--at-r2);padding:var(--at-s4);}
+.pv-row{display:flex;flex-wrap:wrap;gap:var(--at-gap-btn);align-items:flex-end;}
+.pv-note{font-size:var(--at-fs-xs);color:var(--at-ink-mute);margin:8px 0 0;}
+.pv-type p{margin:0 0 6px;}
+</style>
+</head>
+<body class="at-root" style="background:var(--at-paper-2)">
+<main class="pv">
+
+<div class="pv-top">
+  <i class="st at-anim-twinkle" style="top:22px;inset-inline-start:30px;--i:0"></i>
+  <i class="st at-anim-twinkle" style="top:60px;inset-inline-end:44px;--i:2;width:8px;height:8px"></i>
+  <i class="st at-anim-twinkle" style="bottom:36px;inset-inline-start:90px;--i:1;width:9px;height:9px"></i>
+  <h1>نظام تصميم أثر</h1>
+  <p>ضوءٌ يترك أثرًا: ليل نيلي، ورق دافئ، قنديل ذهبي، وأخضر ورقة.</p>
+</div>
+
+<section class="pv-sec">
+  <header class="at-head"><h2 class="at-head__t">الألوان</h2></header>
+  <div class="pv-sw">
+    <div style="background:#1f2a44;color:#fffaf0">ink<small>#1f2a44</small></div>
+    <div style="background:#fffaf0;color:#1f2a44">paper<small>#fffaf0</small></div>
+    <div style="background:#121a41;color:#ffd9a0">night<small>#121a41</small></div>
+    <div style="background:#ffd9a0;color:#1f2a44">dawn<small>#ffd9a0</small></div>
+    <div style="background:#2e8b57;color:#fff">leaf<small>#2e8b57</small></div>
+    <div style="background:#1f6f4a;color:#fff">leaf-deep<small>#1f6f4a</small></div>
+    <div style="background:#e0a800;color:#1f2a44">gold<small>#e0a800</small></div>
+    <div style="background:#62b6f6;color:#1f2a44">sky<small>#62b6f6</small></div>
+    <div style="background:#e58a9a;color:#1f2a44">rose (نادر)<small>#e58a9a</small></div>
+    <div style="background:#1f8a4c;color:#fff">ok<small>#1f8a4c</small></div>
+    <div style="background:#b3382c;color:#fff">bad<small>#b3382c</small></div>
+    <div style="background:#f6ecd6;color:#1f2a44">paper-2<small>#f6ecd6</small></div>
+  </div>
+  <p class="pv-note">الذهب للتعبئة والتوهّج فقط. نصٌّ ذهبي على الورق يستعمل gold-deep. النص الأبيض على الأخضر يستعمل leaf-deep.</p>
+</section>
+
+<section class="pv-sec pv-type">
+  <header class="at-head"><h2 class="at-head__t">الخط</h2><p class="at-head__s">عنوان بـ Baloo Bhaijan 2، وجسم بـ Tajawal، والمصحف بـ Amiri Quran.</p></header>
+  <div class="pv-box">
+    <p class="at-display" style="font-size:var(--at-fs-2xl);font-weight:800">رحلتي اليوم</p>
+    <p class="at-display" style="font-size:var(--at-fs-xl);font-weight:700">قنديل الأيام</p>
+    <p style="font-size:var(--at-fs-md)">نص الجسم بحجم ١٧ وارتفاع سطر ١٫٧ ليبقى مقروءًا للطفل.</p>
+    <p class="at-text-soft" style="font-size:var(--at-fs-sm)">نص ثانوي بحجم ١٥.</p>
+    <p class="at-quran" style="margin:0">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+  </div>
+</section>
+
+<section class="pv-sec">
+  <header class="at-head"><h2 class="at-head__t">الأزرار</h2><p class="at-head__s">الرئيسي ٥٦px فما فوق، والثانوي ٤٨px، والمسافة بينهما ١٢px.</p></header>
+  <div class="pv-box">
+    <div class="pv-row">
+      <button class="at-btn"><span class="at-btn__ic"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>استمع</button>
+      <button class="at-btn at-btn--gold">ابدأ</button>
+      <button class="at-btn at-btn--night">النجوم</button>
+      <button class="at-btn" disabled>مقفل</button>
+    </div>
+    <div class="pv-row" style="margin-top:14px">
+      <button class="at-btn-2">كرّر</button>
+      <button class="at-btn-2 at-btn-2--quiet">رجوع</button>
+      <button class="at-btn-2 at-btn-2--round" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <button class="at-btn at-btn--lg at-btn--block" style="margin-top:16px">زر كبير كامل العرض</button>
+    <div class="pv-night" style="margin-top:14px"><div class="pv-row"><button class="at-btn-2 at-btn-2--night">ثانوي على الليل</button><button class="at-btn at-btn--gold">رئيسي على الليل</button></div></div>
+  </div>
+</section>
+
+<section class="pv-sec">
+  <header class="at-head"><h2 class="at-head__t">التقدّم والقنديل</h2><p class="at-head__s">القيم هنا للعرض فقط. في التطبيق تُشتقّ من التقدّم الحقيقي.</p></header>
+  <div class="pv-box">
+    <div class="at-progress" style="--p:.25" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    <div class="at-progress at-progress--lg" style="--p:.6;margin-top:22px" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    <div class="pv-night" style="margin-top:22px"><div class="at-progress at-progress--night" style="--p:.8" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>
+    <div class="pv-row" style="margin-top:22px;justify-content:space-around">
+      <span class="at-lamp at-lamp--off" style="--p:0" role="img" aria-label="قنديل مطفأ"><span class="at-lamp__glass"></span></span>
+      <span class="at-lamp" style="--p:.35" role="img" aria-label="قنديل ثلث"><span class="at-lamp__glass"></span></span>
+      <span class="at-lamp" style="--p:.7" role="img" aria-label="قنديل"><span class="at-lamp__glass"></span></span>
+      <span class="at-lamp" style="--p:1" role="img" aria-label="قنديل مضاء"><span class="at-lamp__glass"></span></span>
+    </div>
+  </div>
+</section>
+
+<section class="pv-sec">
+  <header class="at-head"><h2 class="at-head__t">الشرائح</h2></header>
+  <div class="pv-box">
+    <div class="at-chips" id="chips">
+      <button class="at-chip" aria-pressed="true">الكل</button>
+      <button class="at-chip" aria-pressed="false">قصص</button>
+      <button class="at-chip" aria-pressed="false">أذكار</button>
+      <button class="at-chip" aria-pressed="false">حروف</button>
+    </div>
+    <div class="at-chips" style="margin-top:14px">
+      <span class="at-chip at-chip--static at-chip--gold">جديد</span>
+      <span class="at-chip at-chip--static at-chip--leaf">تم</span>
+      <span class="at-chip at-chip--static at-chip--sky">مراجعة</span>
+      <span class="at-chip at-chip--static">عادي</span>
+    </div>
+  </div>
+</section>
+
+<section class="pv-sec">
+  <header class="at-head"><h2 class="at-head__t">الشارات</h2></header>
+  <div class="pv-box">
+    <div class="pv-row" style="justify-content:space-around;text-align:center">
+      <div><span class="at-badge at-badge--lg is-new"><span class="at-badge__in"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span></span><span class="at-badge__lb">جديدة</span></div>
+      <div><span class="at-badge"><span class="at-badge__in">٣</span></span><span class="at-badge__lb">محققة</span></div>
+      <div><span class="at-badge is-locked"><span class="at-badge__in">؟</span></span><span class="at-badge__lb">قادمة</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pv-sec">
+  <header class="at-head"><h2 class="at-head__t">الفواصل والأسطح</h2></header>
+  <div class="pv-box">
+    <div class="at-divider" role="separator"></div>
+    <div class="at-divider at-divider--arches" role="separator"></div>
+    <div class="at-divider at-divider--stars" role="separator"></div>
+    <div class="at-path-dots" style="margin:18px 6px"></div>
+    <div class="at-arch" style="margin-top:18px;max-width:340px;margin-inline:auto"><p class="at-quran" style="margin:0">لوح بقوس للشيء المهم الواحد</p></div>
+  </div>
+  <div class="at-sheet" style="margin-top:18px;border-radius:var(--at-r3)"><header class="at-head at-head--night at-head--sm"><h3 class="at-head__t">درج ليلي</h3></header><button class="at-btn at-btn--gold at-btn--block">زر على الدرج</button></div>
+</section>
+
+<section class="pv-sec">
+  <header class="at-head"><h2 class="at-head__t">الحركة</h2><p class="at-head__s">اضغط لتجرّب. تتوقف كلها مع تفضيل تقليل الحركة.</p></header>
+  <div class="pv-box pv-row">
+    <button class="at-btn-2" data-a="at-anim-rise">ظهور</button>
+    <button class="at-btn-2" data-a="at-anim-pop">نبضة</button>
+    <button class="at-btn-2" data-a="at-anim-glow">توهّج</button>
+    <span id="demo" style="display:inline-block;width:56px;height:56px"><span class="at-badge at-badge--sm" style="--sz:56px"><span class="at-badge__in">★</span></span></span>
+  </div>
+</section>
+
+</main>
+<script>
+document.getElementById('chips').addEventListener('click',function(e){var b=e.target.closest('.at-chip');if(!b)return;
+  [].forEach.call(this.children,function(c){c.setAttribute('aria-pressed',c===b?'true':'false')});});
+[].forEach.call(document.querySelectorAll('[data-a]'),function(b){b.addEventListener('click',function(){
+  var d=document.getElementById('demo');d.className='';void d.offsetWidth;d.className=b.getAttribute('data-a');});});
+</script>
+</body>
+</html>
