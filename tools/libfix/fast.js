@@ -67,9 +67,13 @@ css.textContent=`
 #fxCtl button .ic{font-size:21px}#fxCtl button .lb{font-size:12px}
 #fxCtl button:disabled{opacity:.4}
 #fxCtl #fxStop{color:var(--r);border-color:var(--r)}
-#fxBad{width:100%!important;min-height:76px;font-size:30px;background:var(--r)!important;color:#fff!important;letter-spacing:.5px}
-#fxBad:active{filter:brightness(.88)}
-body.fx-run{padding-bottom:210px}
+#fxAct{display:flex;gap:8px}
+#fxOk{flex:2 1 0;min-width:0;min-height:84px;font-size:34px;background:#1f8a4c!important;color:#fff!important}
+#fxOk:disabled{opacity:.4}
+#fxBad{flex:1 1 0;min-width:0;min-height:84px;font-size:24px;background:var(--r)!important;color:#fff!important;letter-spacing:.5px}
+#fxBad:active,#fxOk:active{filter:brightness(.88)}
+body.fx-run{padding-bottom:220px}
+body.fx-run #toastBk{top:auto!important;bottom:215px!important}
 .ln.fx-cur{outline:4px solid #e0a800;outline-offset:-2px;background:#fff4bf!important;border-radius:12px;padding-inline:8px}
 .ln.fx-cur .tx{font-size:30px;line-height:1.9;font-weight:700;color:#111}
 @media (max-width:420px){#fxRates button{font-size:15px}#fxCtl button .lb{font-size:11px}}
@@ -84,8 +88,6 @@ root.innerHTML=`
 const panel=document.createElement("div");panel.id="fxB";panel.dir="rtl";
 panel.innerHTML=`
  <label>سرعة التشغيل</label><div id="fxRates"></div>
- <label>الفاصل بين الجمل: <span id="fxGv"></span></label>
- <input id="fxGap" type="range" min="0.3" max="2" step="0.1" aria-label="الفاصل بين الجمل بالثواني">
  <div id="fxInfo"></div>
  <button id="fxGo" type="button">ابدأ المراجعة السريعة لهذا الكتاب</button>
  <div id="fxMsg" role="status"></div>
@@ -102,14 +104,12 @@ bar.innerHTML=`<div class="in"><div id="fxLast"></div>
  <button id="fxRep" type="button"><span class="ic">⟲</span><span class="lb">إعادة</span></button>
  <button id="fxStop" type="button"><span class="ic">⏹</span><span class="lb">إنهاء</span></button>
 </div>
-<button id="fxBad" type="button">✗ خطأ</button></div>`;
+<div id="fxAct"><button id="fxOk" type="button" disabled>✓ صح</button><button id="fxBad" type="button">✗ خطأ</button></div></div>`;
 document.body.appendChild(bar);
 
 const rb=$("fxRates");
 RATES.forEach(r=>{const b=document.createElement("button");b.type="button";b.dataset.r=r;b.textContent=dec(r)+"×";b.onclick=()=>{cfg.rate=r;saveCfg();setRate();paint();ui()};rb.appendChild(b)});
-const gap=$("fxGap");gap.value=cfg.gap;
-gap.addEventListener("input",()=>{cfg.gap=+gap.value;saveCfg();paint();ui()});
-function paint(){[...rb.children].forEach(b=>{const on=+b.dataset.r===cfg.rate;b.className=on?"":"s";b.setAttribute("aria-pressed",on)});$("fxGv").textContent=dec(cfg.gap.toFixed(1))+" ث"}
+function paint(){[...rb.children].forEach(b=>{const on=+b.dataset.r===cfg.rate;b.className=on?"":"s";b.setAttribute("aria-pressed",on)})}
 paint();
 
 /* ===== أدوات ===== */
@@ -149,8 +149,12 @@ function advance(){
  if(p>=S.q.length){finish("done");return}
  showLine(p,true);
 }
-function startGap(ms){S.gapEnd=Date.now()+ms;clearTimeout(S.timer);S.timer=setTimeout(gapDone,ms)}
-function gapDone(){if(S.st!=="run"||S.ph!=="gap"||S.paused)return;S.errRun=0;commit(S.i);advance()}
+/* الاعتماد بيد المستخدم فقط: بعد انتهاء الصوت ننتظر ضغطة «صح» */
+function approve(){
+ if(S.st!=="run"||S.ph!=="gap"||S.i<0||S.paused)return;
+ const now=Date.now();if(now-(S.lastOk||0)<350)return;S.lastOk=now;
+ S.errRun=0;try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}
+ clearTimeout(S.timer);commit(S.i);advance()}
 function lineFailed(msg){
  if(S.st!=="run"||S.errDone===S.tok)return;S.errDone=S.tok;
  S.failed.add(S.i);S.errRun++;S.msg=msg||"تعذّر تشغيل الصوت لهذه الجملة (لم تُعتمد)";
@@ -168,7 +172,6 @@ a.addEventListener("ended",()=>{
  if(S.st!=="run"||S.ph!=="play"||a.src!==S.url)return;
  if(!(a.duration>.05)){lineFailed();return}
  S.durs[S.i]=a.duration;S.ph="gap";
- if(S.paused){S.gapLeft=cfg.gap*1000}else startGap(cfg.gap*1000);
  ui();
 });
 a.addEventListener("error",()=>{if(S.st==="run"&&a.src===S.url)lineFailed()});
@@ -177,18 +180,16 @@ a.addEventListener("loadedmetadata",setRate);a.addEventListener("playing",setRat
 a.addEventListener("pause",()=>{setTimeout(()=>{
  if(S.st==="run"&&!S.paused&&S.ph==="play"&&a.paused&&!a.ended&&a.src===S.url){S.paused=true;S.msg="توقّف الصوت (مقاطعة من النظام) — اضغط «متابعة»";ui()}},120)});
 
-function pause(){if(S.st!=="run"||S.paused)return;S.paused=true;if(S.ph==="play"){try{a.pause()}catch(e){}}else{clearTimeout(S.timer);S.gapLeft=Math.max(0,S.gapEnd-Date.now())}ui();setMedia(S.i)}
+function pause(){if(S.st!=="run"||S.paused)return;S.paused=true;if(S.ph==="play"){try{a.pause()}catch(e){}}else{clearTimeout(S.timer)}ui();setMedia(S.i)}
 function resume(){if(S.st!=="run"||!S.paused)return;S.paused=false;S.msg="";
  if(S.ph==="play"){const t=S.tok,p=a.play();if(p&&p.catch)p.catch(e=>{if(t!==S.tok)return;if(e&&e.name==="NotAllowedError")onPlayErr(e);else{try{a.currentTime=0}catch(x){}playNow()}})}
- else startGap(Math.max(200,S.gapLeft));
+ 
  ui();setMedia(S.i)}
 function replay(){if(S.st!=="run")return;clearTimeout(S.timer);S.ph="play";S.tok++;S.errDone=-1;try{a.currentTime=0}catch(e){}if(!S.paused)playNow();ui()}
 function prev(){if(S.st!=="run"||S.pos<=0)return;clearTimeout(S.timer);
- if(S.ph==="gap"&&L[S.i].mark==null)commit(S.i);   /* سُمعت كاملة قبل الضغط */
  try{a.pause()}catch(e){}
  leave(S.i);showLine(S.pos-1,true)}
 function skip(){if(S.st!=="run")return;clearTimeout(S.timer);
- if(S.ph==="gap"&&L[S.i].mark==null)commit(S.i);   /* سُمعت كاملة: تخطّي الفاصل فقط */
  try{a.pause()}catch(e){}
  advance()}
 function markBad(){
@@ -301,7 +302,7 @@ function ui(){
  const run=S.st==="run",gen=S.st==="gen";
  let s1="⚡ المراجعة السريعة",s2="",pct=0,showPb=false;
  if(gen){s1="⏳ توليد الجمل الناقصة";s2=AR(S.genDone)+" من "+AR(S.genTotal)+(S.genFail.size?" · تعذّر "+AR(S.genFail.size):"");pct=S.genTotal?100*S.genDone/S.genTotal:0;showPb=true}
- else if(run){const c=cnt();s1=(S.paused?"⏸ متوقّف مؤقتًا":S.ph==="gap"?"… فاصل":"🔊 يقرأ")+" · الجملة "+AR(S.pos+1)+" من "+AR(S.q.length);
+ else if(run){const c=cnt();s1=(S.paused?"⏸ متوقّف مؤقتًا":S.ph==="gap"?"👆 اضغط «صح» أو «خطأ»":"🔊 يقرأ")+" · الجملة "+AR(S.pos+1)+" من "+AR(S.q.length);
   s2="✓ "+AR(c.ok)+" · ✗ "+AR(c.bad)+" · متبقٍ "+AR(c.left)+" · ≈ "+fmtT(c.tl);pct=S.q.length?100*(c.ok+c.bad)/S.q.length:0;showPb=true}
  $("fxS1").textContent=s1;$("fxS2").textContent=s2;$("fxPb").hidden=!showPb;$("fxPi").style.width=pct+"%";
  const go=$("fxGo");
@@ -312,6 +313,7 @@ function ui(){
  if(run){
   $("fxPrev").disabled=S.pos<=0;
   const pz=$("fxPause");pz.querySelector(".ic").textContent=S.paused?"▶":"⏸";pz.querySelector(".lb").textContent=S.paused?"متابعة":"إيقاف مؤقت";
+  $("fxOk").disabled=!(S.ph==="gap"&&!S.paused&&S.i>=0&&L[S.i].mark==null);
   const un=S.i>=0&&L[S.i].mark==="bad";$("fxBad").textContent=un?"↺ إلغاء التعليم":"✗ خطأ";
  }
 }
@@ -327,7 +329,7 @@ setInterval(idleInfo,1200);
 /* ===== ربط الأزرار والاختصارات ===== */
 $("fxT").onclick=()=>{if(S.st==="gen")return;setOpen(!S.open);if(S.st==="idle"){cfg.open=S.open;saveCfg()}};
 $("fxGo").onclick=()=>{if(S.st==="gen")stop();else start()};
-$("fxNg").onclick=()=>start({noGen:true});$("fxBad").onclick=markBad;$("fxPrev").onclick=prev;$("fxSkip").onclick=skip;$("fxRep").onclick=replay;$("fxStop").onclick=stop;
+$("fxNg").onclick=()=>start({noGen:true});$("fxBad").onclick=markBad;$("fxOk").onclick=approve;$("fxPrev").onclick=prev;$("fxSkip").onclick=skip;$("fxRep").onclick=replay;$("fxStop").onclick=stop;
 $("fxPause").onclick=()=>{S.paused?resume():pause()};
 bar.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(b)b.blur()});
 panel.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(b)b.blur()});
@@ -337,6 +339,7 @@ document.addEventListener("keydown",e=>{
  if(S.st!=="run"||e.ctrlKey||e.metaKey||e.altKey||typing(e.target))return;
  const c=e.code;
  if(c==="Space"){e.preventDefault();if(!e.repeat)S.paused?resume():pause()}
+ else if(c==="Enter"||c==="NumpadEnter"||c==="KeyC"){e.preventDefault();if(!e.repeat)approve()}
  else if(c==="KeyX"||c==="Backspace"){e.preventDefault();if(!e.repeat)markBad()}
  else if(c==="KeyR"){e.preventDefault();if(!e.repeat)replay()}
  else if(c==="KeyN"){e.preventDefault();if(!e.repeat)skip()}
@@ -345,6 +348,6 @@ document.addEventListener("keydown",e=>{
 document.addEventListener("keyup",e=>{if(S.st==="run"&&e.code==="Space"&&!typing(e.target))e.preventDefault()},true);
 
 setOpen(cfg.open!==false);ui();
-window.__fast={S,cfg,start,stop,pause,resume,prev,skip,replay,markBad,audio:a,idleInfo};
+window.__fast={approve,S,cfg,start,stop,pause,resume,prev,skip,replay,markBad,audio:a,idleInfo};
 setTimeout(idleInfo,400);
 })();
