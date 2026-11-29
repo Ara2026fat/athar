@@ -1,0 +1,3 @@
+/* الوادي بالخط الأميري (بقاء رمز ﷺ بخط الصلوات عبر unicode-range) */
+@font-face{font-family:"Amiri Quran";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/amiri-quran.woff2") format("woff2")}
+body,body *:not(svg):not(svg *){font-family:"Athar Salawat","Amiri Quran",Rubik,system-ui,sans-serif !important}
