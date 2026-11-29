@@ -1,0 +1,8 @@
+/* أثر — الخط الأميري وحجم أصغر قليلًا داخل أبواب الرئيسية (لا يشمل قارئ المصحف #view-surah ولا لوحة ولي الأمر). */
+:is(#view-door,#view-surahs,#view-ayahs,#view-noor,#view-adhkar,#view-library,#view-letters,#view-numbers,#view-ayq,#view-brain,#view-quiz,#view-prophets,#view-review),
+:is(#view-door,#view-surahs,#view-ayahs,#view-noor,#view-adhkar,#view-library,#view-letters,#view-numbers,#view-ayq,#view-brain,#view-quiz,#view-prophets,#view-review) :where(*:not(svg):not(svg *)){
+  font-family:"Amiri Quran","Tajawal",serif !important;
+}
+:is(#view-door,#view-surahs,#view-ayahs,#view-noor,#view-adhkar,#view-library,#view-letters,#view-numbers,#view-ayq,#view-brain,#view-quiz,#view-prophets,#view-review)>*{
+  zoom:.93;
+}
