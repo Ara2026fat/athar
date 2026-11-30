@@ -300,3 +300,10 @@
 #homeWorld.w-paint .hs-tx b{font-size:19px!important}
 #homeWorld.w-paint .hs-tx small{font-size:12.5px!important;margin-top:-1px}
 #homeWorld.w-paint .hs-tx small{-webkit-text-stroke:.2px #111!important}
+
+/* رفع العناوين داخل الإطار وفصل التاريخ، وتوحيد عرض كبسولات الأسماء */
+#app.hw-on.hw-paint header .brand-text{position:relative;top:-7px}
+#app.hw-on.hw-paint header .brand-text,#app.hw-on.hw-paint header .brand-text *{font-size:32px!important}
+#homeWorld.w-paint .hs-tx b{position:relative;top:-7px;font-size:19px!important}
+#homeWorld.w-paint .hs-tx small{position:relative;top:3px;font-size:12px!important}
+#homeWorld .wb .lb{min-width:118px!important}
