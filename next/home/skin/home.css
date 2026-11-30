@@ -270,3 +270,10 @@
 #homeWorld .wb#wb-hifz .art,#homeWorld .wb#wb-noor .art{left:20%!important;width:60%!important;top:40%!important}
 #app.hw-on.hw-paint header .gear-btn{box-shadow:none!important;border:0!important;outline:0}#app.hw-on.hw-paint header .gear-btn::before,#app.hw-on.hw-paint header .gear-btn::after{display:none!important}
 #app.hw-on.hw-paint header .brand-text,#app.hw-on.hw-paint header .brand-text *{font-size:26px!important;line-height:1!important}
+
+/* أسماء الأبواب: أميري غامق، متمركز داخل إطار بحدود شفافة تذوب في الخلفية */
+#homeWorld .wb .lb{font-weight:700!important;-webkit-text-stroke:.45px currentColor;display:flex;align-items:center;justify-content:center;text-align:center;
+  line-height:1.15!important;padding:4px 14px 6px!important;min-width:84px;box-sizing:border-box;
+  border:0!important;border-radius:16px;background:rgba(255,250,236,.62)!important;
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);box-shadow:0 2px 10px rgba(40,50,20,.14)!important;color:#2a2410}
+#homeWorld.w-night .wb .lb{background:rgba(14,18,48,.55)!important;color:#fff}
