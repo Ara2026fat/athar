@@ -1,0 +1,209 @@
+/* ============================================================
+   أثر — معالجة «الحروف والأرقام»: بطاقات الحبر
+   فكرة: الحرف حبرٌ داكن كبير على ورقة دافئة، واللون يعيش في حافّة البطاقة
+   السفلية (كسُمك الورق) لا في وجهها، فيبقى الحرف هو الأوضح دائمًا.
+   كل القواعد مقيّدة بـ #view-letters / #view-numbers / .lt-panel (لوحة تفاصيل الحرف).
+   ARAFAT ALRAJHI © 2026
+   ============================================================ */
+
+
+/* ---------- 0) تجاوز قاعدة التباين العامة (screens.css تفرض النص الأبيض على .sc-w) ----------
+   سطح البطاقة هنا ورقي فاتح، لذلك نصّها حبر داكن؛ والتباين محسوب أعلى من 9:1. */
+html body :is(#view-letters,#view-numbers) :is(.letter-tile,.choice-tile),
+html body :is(#view-letters,#view-numbers) :is(.letter-tile,.choice-tile) *:not(.choice-icon *),
+html body .lt-panel :is(.lt-h,.lt-big),
+html body .lt-panel :is(.lt-h,.lt-big) *{
+  color:var(--at-ink,#1f2a44)!important;text-shadow:none!important;
+}
+html body :is(#view-letters,#view-numbers) :is(.letter-tile small,.nm-alt,.ct2),
+html body .lt-panel .lt-hn{color:#4c5671!important}
+html body #view-letters .balloon,
+html body #view-letters .balloon *{color:var(--at-ink,#1f2a44)!important;text-shadow:none!important}
+html body #view-numbers .choice-icon,html body #view-numbers .choice-icon *{color:#fff!important}
+html body :is(#view-letters,#view-numbers,.lt-panel) .lq-say,
+html body :is(#view-letters,#view-numbers,.lt-panel) .lq-say *{color:#fff!important}
+
+/* ---------- 1) بطاقة الحرف والرقم ---------- */
+html body :is(#view-letters,#view-numbers) .letter-tile{
+  --edge:var(--c,#2e8b57);
+  color:var(--at-ink,#1f2a44);
+  background:linear-gradient(180deg,#fffdf6 0%,var(--at-paper,#fffaf0) 100%);
+  border:2px solid rgba(31,42,68,.08);
+  border-radius:var(--at-r2,20px);
+  box-shadow:0 5px 0 var(--edge),0 12px 20px -8px rgba(31,42,68,.28);
+  filter:none;
+  transition:transform .2s var(--at-ease,cubic-bezier(.2,.8,.2,1)),box-shadow .2s var(--at-ease,cubic-bezier(.2,.8,.2,1));
+}
+html body :is(#view-letters,#view-numbers) .letter-tile:active{
+  transform:translateY(4px);
+  box-shadow:0 1px 0 var(--edge),0 3px 8px -4px rgba(31,42,68,.3);
+  filter:none;
+}
+html body :is(#view-letters,#view-numbers) .letter-tile:focus-visible{
+  outline:3px solid var(--at-sky,#62b6f6);outline-offset:3px;
+}
+html body :is(#view-letters,#view-numbers) .lt-ch{
+  color:var(--at-ink,#1f2a44);text-shadow:none;
+  font-size:40px;
+}
+html body :is(#view-letters,#view-numbers) .letter-tile.huge .lt-ch{font-size:58px}
+html body :is(#view-letters,#view-numbers) .letter-tile.small .lt-ch{font-size:24px}
+html body :is(#view-letters,#view-numbers) .letter-tile small,
+html body :is(#view-letters,#view-numbers) .nm-alt{
+  color:#56607a;opacity:1;font-weight:800;text-shadow:none;
+}
+/* صورة الكلمة: قرص صغير على الزاوية بدل ملصق عائم */
+html body #view-letters .letter-tile .lt-em{
+  left:5px;top:5px;bottom:auto;width:22px;height:22px;border-radius:50%;
+  display:grid;place-items:center;font-size:12px;
+  background:color-mix(in srgb,var(--edge) 16%,#fff);
+  filter:none;
+}
+/* حالات الإجابة */
+html body :is(#view-letters,#view-numbers) .letter-tile.ok{
+  outline:none;background:#e6f6ec;border-color:var(--at-ok,#1f8a4c);
+  box-shadow:0 5px 0 var(--at-ok,#1f8a4c),0 0 0 5px rgba(31,138,76,.22);
+}
+html body :is(#view-letters,#view-numbers) .letter-tile.bad{
+  background:#f4efe6;border-color:var(--at-bad,#b3382c);box-shadow:0 2px 0 #b9b2a4;
+}
+html body :is(#view-letters,#view-numbers) .letter-tile.bad .lt-ch{color:#6b7288}
+
+/* شبكة الحروف: أنفاس أوسع بين البطاقات */
+html body #view-letters .letter-grid{gap:14px 12px}
+html body #view-letters .letter-tile.small{border-radius:50%;box-shadow:0 3px 0 var(--edge),0 6px 10px -6px rgba(31,42,68,.3)}
+
+/* ---------- 2) العناوين التمهيدية ---------- */
+html body :is(#view-letters,#view-numbers) .intro h1{
+  color:var(--at-ink,#1f2a44);
+  font-family:'Baloo Bhaijan 2','Tajawal',sans-serif;
+}
+html body :is(#view-letters,#view-numbers) .intro p{color:#4c5671}
+html body :is(#view-letters,#view-numbers) .lq-q{color:var(--at-ink,#1f2a44)}
+html body :is(#view-letters,#view-numbers) .lq-q b{
+  color:var(--at-leaf-deep,#1f6f4a);
+  text-decoration:underline;text-decoration-color:var(--at-gold,#e0a800);
+  text-decoration-thickness:4px;text-underline-offset:7px;margin:0 6px;
+}
+
+/* ---------- 3) أزرار «اسمع» والشرائح ---------- */
+html body :is(#view-letters,#view-numbers) .lq-say{
+  background:var(--at-leaf-deep,#1f6f4a);color:#fff;text-shadow:none;
+  border:2px solid #17553a;
+  box-shadow:0 4px 0 #17553a;
+  min-height:52px;border-radius:999px;
+}
+html body :is(#view-letters,#view-numbers) .lq-say:focus-visible,
+html body :is(#view-letters,#view-numbers) .nm-chip:focus-visible{outline:3px solid var(--at-sky,#62b6f6);outline-offset:3px}
+html body #view-numbers .nm-chip{
+  background:#fff;color:var(--at-ink,#1f2a44);
+  border:2px solid rgba(31,42,68,.14);box-shadow:0 3px 0 rgba(31,42,68,.12);
+}
+html body #view-numbers .nm-chip.on{
+  background:var(--at-ink,#1f2a44);color:#fff;border-color:var(--at-ink,#1f2a44);box-shadow:0 3px 0 rgba(0,0,0,.35);
+}
+html body #view-numbers .nm-chip.ok{background:#17703b;color:#fff;border-color:#17703b}
+html body #view-numbers .nm-chip.bad{background:#f9dcd8;color:#8a2a20;border-color:var(--at-bad,#b3382c)}
+
+/* ---------- 4) البالونات: بالون ملوّن وقرص ورقي يحمل الحرف ---------- */
+html body #view-letters .balloon-sky{gap:26px 12px;padding-top:18px}
+html body #view-letters .balloon{
+  background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.55),rgba(255,255,255,0) 30%),var(--c,#2e8b57);
+  box-shadow:inset -7px -11px 18px rgba(31,42,68,.2),0 12px 18px -10px rgba(31,42,68,.45);
+  color:var(--at-ink,#1f2a44);
+}
+html body #view-letters .balloon::before{
+  content:"";position:absolute;width:62%;aspect-ratio:1;border-radius:50%;
+  background:var(--at-paper,#fffaf0);box-shadow:inset 0 -3px 0 rgba(31,42,68,.1);
+  top:50%;left:50%;transform:translate(-50%,-52%);
+}
+html body #view-letters .balloon::after{
+  content:"";position:absolute;bottom:-7px;left:50%;width:14px;height:10px;
+  transform:translateX(-50%);background:var(--c,#2e8b57);
+  clip-path:polygon(50% 0,100% 100%,0 100%);filter:brightness(.82);
+}
+html body #view-letters .balloon .bl-ch{
+  position:relative;color:var(--at-ink,#1f2a44);text-shadow:none;font-size:40px;
+}
+html body #view-letters .balloon .bl-str{
+  background:rgba(31,42,68,.4);width:2px;bottom:-30px;height:24px;border-radius:2px;
+}
+html body #view-letters .balloon:focus-visible{outline:3px solid var(--at-sky,#62b6f6);outline-offset:4px}
+
+/* ---------- 5) تمارين العدّ والمعادلات ---------- */
+html body #view-numbers .nm-eq{color:var(--at-ink,#1f2a44)}
+html body #view-numbers .nm-eq .op,
+html body #view-numbers .nm-plus{color:var(--at-leaf-deep,#1f6f4a)}
+html body #view-numbers .nm-eq .q{color:#8a5a00}
+html body #view-numbers .nm-eq .q.got{color:var(--at-ok,#1f8a4c)}
+html body #view-numbers .nm-seq span{
+  background:var(--at-paper,#fffaf0);color:var(--at-ink,#1f2a44);
+  border-radius:14px;box-shadow:0 3px 0 rgba(31,42,68,.18);
+}
+html body #view-numbers .nm-mrow{background:var(--at-paper,#fffaf0);box-shadow:0 2px 0 rgba(31,42,68,.12);color:var(--at-ink,#1f2a44)}
+html body #view-numbers .nm-mrow.alt{background:#f3f0e3}
+
+/* ---------- 6) قائمة ألعاب الرياضيات: بطاقة ورقية وأيقونة ملوّنة ---------- */
+html body #view-numbers .choice-tile{
+  --edge:var(--c,#2e8b57);
+  color:var(--at-ink,#1f2a44);
+  background:linear-gradient(180deg,#fffdf6,var(--at-paper,#fffaf0));
+  border:2px solid rgba(31,42,68,.08);
+  border-radius:var(--at-r3,28px);
+  padding:14px 16px;margin:0 0 16px;min-height:84px;
+  box-shadow:0 5px 0 var(--edge),0 14px 22px -10px rgba(31,42,68,.3);
+}
+html body #view-numbers .choice-tile::before,
+html body #view-numbers .choice-tile::after{display:none}
+html body #view-numbers .choice-tile:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge),0 4px 8px -4px rgba(31,42,68,.3)}
+html body #view-numbers .choice-icon{
+  width:60px;height:60px;border-radius:var(--at-r2,20px);background:var(--c);
+  box-shadow:inset 0 -4px 0 rgba(31,42,68,.18);
+}
+html body #view-numbers .choice-icon svg{filter:none}
+html body #view-numbers .ct1{color:var(--at-ink,#1f2a44);text-shadow:none;font-size:20px}
+html body #view-numbers .ct2{color:#4c5671;text-shadow:none;font-weight:600}
+html body #view-numbers .choice-chev{filter:none;color:var(--at-ink,#1f2a44);opacity:.55}
+html body #view-numbers .choice-chev path{stroke:currentColor}
+
+/* ---------- 7) لوحة تفاصيل الحرف (تظهر داخل الورقة السفلية) ---------- */
+.lt-panel .lt-big{
+  --edge:var(--c,#2e8b57);
+  width:146px;height:146px;border-radius:38px;color:var(--at-ink,#1f2a44);
+  background:radial-gradient(circle at 50% 0,#fff,var(--at-paper,#fffaf0) 70%);
+  border:3px solid var(--edge);
+  box-shadow:0 8px 0 var(--edge),0 18px 28px -10px rgba(31,42,68,.35);
+  font-size:96px;text-shadow:none;
+}
+.lt-panel .lt-pic{
+  width:146px;height:146px;border-radius:38px;background:#fff;
+  border:3px solid rgba(31,42,68,.1);box-shadow:0 8px 0 rgba(31,42,68,.14),0 18px 28px -10px rgba(31,42,68,.25);
+}
+.lt-panel .lt-name{color:var(--at-ink,#1f2a44);font-size:24px;margin:22px 0 14px}
+.lt-panel .lt-h{
+  --edge:var(--c,#2e8b57);
+  color:var(--at-ink,#1f2a44);background:linear-gradient(180deg,#fffdf6,var(--at-paper,#fffaf0));
+  border:2px solid rgba(31,42,68,.08);border-radius:var(--at-r2,20px);
+  box-shadow:0 5px 0 var(--edge),0 10px 16px -8px rgba(31,42,68,.28);filter:none;min-height:88px;
+}
+.lt-panel .lt-hc{color:var(--at-ink,#1f2a44);text-shadow:none}
+.lt-panel .lt-hn{color:#56607a;opacity:1}
+.lt-panel .lt-h:active{box-shadow:0 1px 0 var(--edge)}
+.lt-panel .lq-say{
+  background:var(--at-leaf-deep,#1f6f4a);color:#fff;border:2px solid #17553a;
+  box-shadow:0 4px 0 #17553a;text-shadow:none;min-height:52px;
+}
+.lt-panel :is(.lt-h,.lt-pic,.lq-say,.pill-btn):focus-visible{outline:3px solid var(--at-sky,#62b6f6);outline-offset:3px}
+
+/* ---------- 8) الحركة: حدّ أدنى ومحترم ---------- */
+@media (prefers-reduced-motion:reduce){
+  html body :is(#view-letters,#view-numbers) :is(.letter-tile,.choice-tile,.lq-say,.nm-chip){transition:none}
+  html body #view-letters .balloon{animation:none}
+}
+
+/* ---------- 9) شاشات ضيقة جدًا ---------- */
+@media (max-width:370px){
+  html body :is(#view-letters,#view-numbers) .lt-ch{font-size:37px}
+  html body :is(#view-letters,#view-numbers) .letter-tile.huge .lt-ch{font-size:50px}
+  html body #view-letters .letter-grid{gap:12px 10px}
+}

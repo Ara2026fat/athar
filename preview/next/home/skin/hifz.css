@@ -1,0 +1,273 @@
+/* =====================================================================
+   أثر — معالجة قسم حفظ القرآن (rd/03-hifz)
+   الفكرة: «المحراب». كل سورة محرابٌ صغير (قوس) على ورقٍ دافئ، وصفحة المصحف
+   ورقةٌ مؤطَّرة بخيط ذهبي، والتقدّم نجمة تمتلئ ثم يمتلئ الشريط بالأخضر.
+   لا يمسّ النص القرآني ولا الخط ولا منطق التشغيل؛ بصريّ فقط.
+   كل القواعد مقيّدة بـ #view-surahs و#view-ayahs و#view-surah.
+   ===================================================================== */
+
+#view-surahs,#view-ayahs,#view-surah{
+  --hf-ink:var(--at-ink,#1f2a44);
+  --hf-paper:var(--at-paper,#fffaf0);
+  --hf-night:var(--at-night,#121a41);
+  --hf-leaf:var(--at-leaf,#2e8b57);
+  --hf-leaf-deep:var(--at-leaf-deep,#1f6f4a);
+  --hf-gold:var(--at-gold,#e0a800);
+  --hf-gold-deep:#8a5d00;
+  --hf-sand:#e0d4b4;
+  --hf-line:rgba(31,42,68,.16);
+  --hf-bad:var(--at-bad,#b3382c);
+  --hf-r1:var(--at-r1,12px);
+  --hf-r2:var(--at-r2,20px);
+  --hf-r3:var(--at-r3,28px);
+  --hf-sh1:var(--at-sh1,0 2px 8px rgba(31,42,68,.10));
+  --hf-sh2:var(--at-sh2,0 10px 28px rgba(31,42,68,.16));
+  --hf-ease:var(--at-ease,cubic-bezier(.2,.8,.2,1));
+}
+
+/* ---------- تبويب «سورة كاملة / آيات محدّدة» ---------- */
+#view-surahs .browse-head .seg,#view-ayahs .browse-head .seg{
+  background:var(--hf-paper);border:2px solid var(--hf-line);border-radius:28px;padding:5px;gap:4px;
+  box-shadow:var(--hf-sh1);-webkit-backdrop-filter:none;backdrop-filter:none;
+}
+#view-surahs .seg-btn,#view-ayahs .seg-btn{
+  min-height:56px;border-radius:23px;border:0;background:transparent;color:var(--hf-ink);
+  font-size:17px;font-weight:800;box-shadow:none;text-shadow:none;
+  transition:background-color .22s var(--hf-ease),color .22s var(--hf-ease);
+}
+#view-surahs .seg-btn.active,#view-ayahs .seg-btn.active{
+  background:var(--hf-leaf-deep);color:#fff;border:0;box-shadow:0 3px 10px rgba(31,111,74,.35);text-shadow:none;
+}
+#view-surahs .seg-btn:active,#view-ayahs .seg-btn:active{transform:scale(.97)}
+
+/* ---------- بطاقة البداية اللطيفة ---------- */
+#view-surahs .start-card{
+  min-height:64px;border:0;border-radius:var(--hf-r2);
+  background:var(--hf-leaf-deep);color:#fff;
+  box-shadow:inset 0 0 0 2px rgba(255,217,160,.55),var(--hf-sh2);
+  animation:none;gap:1px;padding:10px 64px;
+}
+#view-surahs .start-card::after{display:none}
+#view-surahs .start-card .sc-t{font-size:20px;font-weight:800}
+#view-surahs .start-card .sc-s{font-size:14px;opacity:1;font-weight:600;color:#f4e7c3}
+#view-surahs .start-card .sc-star{inset-inline-start:18px;inset-inline-end:auto;width:30px;height:30px;margin-top:-15px;background:var(--hf-gold)}
+#view-surahs .start-card:active{transform:scale(.985);box-shadow:inset 0 0 0 2px rgba(255,217,160,.55),var(--hf-sh1)}
+
+/* ---------- شبكة السور: محاريب ---------- */
+#view-surahs #surahGrid{gap:14px 12px;max-width:520px;margin-inline:auto}
+#view-surahs #surahGrid .surah-card{
+  background:none;border:0;box-shadow:none;filter:none;padding:0;gap:7px;
+  display:flex;flex-direction:column;align-items:stretch;
+}
+#view-surahs #surahGrid .surah-icon-badge{
+  width:100%;height:auto;aspect-ratio:1/1.06;margin:0;
+  border-radius:999px 999px var(--hf-r2) var(--hf-r2);
+  background:var(--hf-paper);
+  border:2.5px solid var(--c,var(--hf-leaf));
+  box-shadow:var(--hf-sh1);
+  animation:none;overflow:hidden;
+  transition:transform .2s var(--hf-ease),box-shadow .2s var(--hf-ease);
+}
+#view-surahs #surahGrid .surah-icon-badge::before{
+  content:"";position:absolute;inset:5px;width:auto;height:auto;left:5px;top:5px;z-index:0;
+  border-radius:999px 999px calc(var(--hf-r2) - 6px) calc(var(--hf-r2) - 6px);
+  background:rgba(255,255,255,.7);
+  background:color-mix(in srgb,var(--c,#2e8b57) 20%,var(--hf-paper));
+  transform:none;animation:none;display:block;
+}
+#view-surahs #surahGrid .surah-icon-badge::after{display:none}
+/* screens.css يفرض أبيض/داكن بـ !important على .sc-w/.sc-i؛ نردّه هنا لأن الخلفية صارت ورقية */
+#view-surahs #surahGrid .surah-icon-badge,#view-surahs #surahGrid .surah-icon-badge *{color:var(--hf-ink)!important;text-shadow:none!important}
+#view-surahs #surahGrid .surah-nm{
+  position:relative;z-index:1;
+  font-size:clamp(17px,5vw,21px);font-weight:800;line-height:1.25;padding:0 4px;margin-top:14%;
+}
+#view-surahs #surahGrid .surah-card:active{transform:none;filter:none}
+#view-surahs #surahGrid .surah-card:active .surah-icon-badge{transform:translateY(2px) scale(.97);box-shadow:none}
+#view-surahs #surahGrid .surah-stamp{inset-inline-start:auto;inset-inline-end:auto;left:50%;top:7%;margin-left:-15px;transform:none;filter:none;z-index:2}
+
+/* التقدّم: نجمة — فارغة / نصف مضيئة / مضيئة */
+#view-surahs #surahGrid .surah-progress-dot{
+  width:26px;height:26px;border-radius:0;align-self:center;box-shadow:none;margin:0;
+  background:var(--hf-sand);
+  clip-path:polygon(50% 0,62% 36%,98% 38%,69% 60%,80% 96%,50% 74%,20% 96%,31% 60%,2% 38%,38% 36%);
+}
+#view-surahs #surahGrid .surah-progress-dot.some{background:linear-gradient(to left,var(--hf-gold) 50%,var(--hf-sand) 50%)}
+#view-surahs #surahGrid .surah-progress-dot.done{background:var(--hf-gold)}
+
+/* ---------- ترقيم الصفحات (السور والآيات) ---------- */
+#view-surahs .pgr,#view-ayahs .pgr{gap:14px}
+#view-surahs .pgr-b,#view-ayahs .pgr-b{
+  width:72px;height:56px;border-radius:28px;border:0;background:var(--hf-leaf-deep);color:#fff;font-size:28px;
+  box-shadow:0 4px 12px rgba(31,111,74,.3);
+}
+#view-surahs .pgr-b:active,#view-ayahs .pgr-b:active{transform:scale(.95);box-shadow:none}
+#view-surahs .pgr-b:disabled,#view-ayahs .pgr-b:disabled{background:var(--hf-sand);color:rgba(31,42,68,.45);opacity:1;box-shadow:none}
+#view-surahs .pgr-dots i,#view-ayahs .pgr-dots i{width:9px;height:9px;background:var(--hf-sand)}
+#view-surahs .pgr-dots i.on,#view-ayahs .pgr-dots i.on{width:24px;background:var(--hf-gold)}
+
+/* ---------- اختيار الآيات ---------- */
+#view-ayahs .intro h1{color:var(--hf-ink)}
+#view-ayahs .surah-strip{gap:10px;padding:10px 14px 14px;scroll-snap-type:x proximity}
+#view-ayahs .strip-pill{
+  scroll-snap-align:center;display:inline-flex;align-items:center;gap:8px;
+  min-height:52px;padding:0 18px 0 16px;border-radius:26px;
+  background:var(--hf-paper);color:var(--hf-ink)!important;text-shadow:none!important;
+  border:2px solid var(--hf-line);box-shadow:var(--hf-sh1);opacity:1;filter:none;
+  font-size:17px;font-weight:800;transform:none;
+}
+#view-ayahs .strip-pill::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--c,var(--hf-leaf))}
+#view-ayahs .strip-pill.active{
+  background:var(--hf-night);color:#fff!important;border-color:var(--hf-night);transform:none;
+  box-shadow:0 0 0 3px var(--hf-paper),0 0 0 5px var(--c,var(--hf-leaf)),var(--hf-sh2);
+}
+#view-ayahs .strip-pill:not(.active){opacity:1;filter:none}
+#view-ayahs .ayah-pick-card{
+  background:var(--hf-paper);border-radius:var(--hf-r3);padding:16px 14px 14px;
+  box-shadow:inset 0 0 0 1.5px rgba(224,168,0,.55),var(--hf-sh2);
+}
+#view-ayahs .ayah-pick-title{color:var(--hf-ink);font-size:19px}
+#view-ayahs .mini-btn{
+  min-height:48px;padding:0 18px;border-radius:24px;border:2px solid var(--hf-leaf-deep);
+  background:transparent;color:var(--hf-leaf-deep);font-size:15px;font-weight:800;box-shadow:none;
+}
+#view-ayahs .mini-btn:active{background:rgba(31,111,74,.1);transform:scale(.97)}
+#view-ayahs .ayah-pick-grid{gap:10px}
+#view-ayahs .ayah-pick-chip{
+  min-width:48px;min-height:52px;aspect-ratio:auto;border-radius:16px;
+  background:#fff;color:var(--hf-ink);border:2px solid var(--hf-line);text-shadow:none;
+  box-shadow:none;font-size:18px;font-weight:800;filter:none;
+  transition:background-color .18s var(--hf-ease),border-color .18s var(--hf-ease);
+}
+#view-ayahs .ayah-pick-chip.in{
+  background:var(--hf-leaf-deep);border-color:var(--hf-leaf-deep);color:#fff;text-shadow:none;box-shadow:none;
+}
+#view-ayahs .ayah-pick-chip.edge{
+  background:var(--hf-gold);border-color:var(--hf-gold);color:var(--hf-ink);text-shadow:none;
+  box-shadow:0 0 0 3px var(--hf-paper),0 0 0 5px var(--hf-gold),var(--hf-sh1);transform:none;
+}
+#view-ayahs .ayah-pick-chip:active{transform:scale(.94);filter:none}
+#view-ayahs .ayah-pick-summary{font-size:16.5px;color:var(--hf-ink);line-height:1.6}
+#view-ayahs .start-btn{
+  min-height:64px;padding:0;border:0;border-radius:var(--hf-r2);
+  background:var(--hf-leaf-deep);color:#fff;text-shadow:none;font-size:22px;font-weight:800;
+  box-shadow:inset 0 0 0 2px rgba(255,217,160,.55),var(--hf-sh2);
+}
+#view-ayahs .start-btn:active{transform:scale(.985);box-shadow:inset 0 0 0 2px rgba(255,217,160,.55),var(--hf-sh1);filter:none}
+
+/* ---------- قارئ السورة ---------- */
+/* ورقة المصحف: ورق دافئ وخيط ذهبي مزدوج (الإطار خارجيّ فقط، لا يمسّ المحتوى) */
+#view-surah .mushaf-frame{
+  background:var(--hf-paper);border:0;border-radius:22px;margin:6px 5px 10px;
+  box-shadow:0 0 0 2px var(--hf-paper),0 0 0 4px rgba(224,168,0,.8),0 12px 28px rgba(31,42,68,.18);
+}
+#view-surah .mushaf-iframe{background:var(--hf-paper)}
+
+/* شريط التقدّم: «الآية س من ص» يمتلئ بالأخضر (الامتلاء من hifz.js، وبدونه يبقى الشريط فارغًا) */
+#view-surah .meta-row{gap:10px;flex-wrap:nowrap}
+#view-surah .meta-row .ayah-badge-row{flex:1 1 0;min-width:0;margin:0}
+#view-surah .ayah-badge{
+  box-sizing:border-box;width:100%;min-height:48px;padding:0 12px;display:flex;align-items:center;justify-content:center;
+  border-radius:24px;border:2px solid rgba(46,139,87,.4);color:var(--hf-ink);
+  background:linear-gradient(to left,rgba(46,139,87,.32) var(--hp,0%),var(--hf-paper) var(--hp,0%));
+  font-size:16px;font-weight:800;white-space:nowrap;transition:background .4s var(--hf-ease);
+}
+#view-surah .rep-toggle{
+  flex:none;min-height:48px;padding:0 16px;border-radius:24px;border:2px solid var(--hf-leaf-deep);
+  background:var(--hf-paper);color:var(--hf-leaf-deep);font-size:14.5px;font-weight:800;box-shadow:none;
+}
+#view-surah .rep-toggle[aria-expanded="true"]{background:var(--hf-leaf-deep);color:#fff;border-color:var(--hf-leaf-deep)}
+#view-surah .rep-panel{
+  background:var(--hf-paper);border:0;border-radius:var(--hf-r2);padding:12px;
+  box-shadow:inset 0 0 0 1.5px rgba(224,168,0,.6),var(--hf-sh2);
+}
+#view-surah .rep-panel .rep-grp{background:#fff;border:1.5px solid var(--hf-line);border-radius:16px;padding:4px 10px;font-size:14px}
+#view-surah .rep-panel .rep-lb{color:var(--hf-ink);font-size:15px}
+#view-surah .rep-panel .rep-v{font-size:22px;color:var(--hf-ink);min-width:36px}
+#view-surah .rep-panel .rep-b{
+  width:48px;height:48px;margin:0 3px;border:0;background:var(--hf-leaf-deep);color:#fff;font-size:24px;box-shadow:none;
+}
+#view-surah .rep-panel .rep-b.rep-inf{background:var(--hf-night)}
+#view-surah .rep-panel .rep-b.on{background:var(--hf-gold);color:var(--hf-ink)}
+#view-surah .rep-panel .range-input{width:56px;min-height:48px;font-size:16px;border:2px solid var(--hf-line);border-radius:var(--hf-r1);background:#fff}
+#view-surah .rep-panel .range-label{font-size:14px;color:var(--hf-ink)}
+#view-surah .rep-panel .range-reset{min-height:48px;padding:0 14px;border-radius:24px;border:2px solid var(--hf-leaf-deep);background:transparent;color:var(--hf-leaf-deep);font-size:14px;box-shadow:none}
+
+/* نقاط تكرار الآية */
+#view-surah .repeat-dot{width:12px;height:12px;background:var(--hf-sand)}
+#view-surah .repeat-dot.filled{background:var(--hf-gold)}
+#view-surah .repeat-track{gap:8px}
+
+/* الزر الكبير للتشغيل: قرص مسطّح بلون الحالة وحلقة التقدّم حوله */
+#view-surah .orb-wrap{--oc:var(--hf-leaf-deep)}
+#view-surah .orb-wrap[data-state=listen]{--oc:#2b63c4}
+#view-surah .orb-wrap[data-state=turn],#view-surah .orb-wrap[data-state=done]{--oc:var(--hf-gold-deep)}
+#view-surah .orb-wrap[data-state=rec]{--oc:var(--hf-bad)}
+#view-surah .orb-wrap[data-state=mine]{--oc:#6a4bb0}
+#view-surah .orb-ring circle{stroke-width:8}
+#view-surah .orb-ring .seg{stroke:var(--hf-sand)}
+#view-surah .orb{
+  background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.3),rgba(255,255,255,0) 62%),var(--oc);
+  border:4px solid var(--hf-paper);
+  box-shadow:0 10px 22px rgba(31,42,68,.3);
+}
+#view-surah .orb:active{transform:scale(.95);box-shadow:0 3px 8px rgba(31,42,68,.3)}
+#view-surah .orb svg{filter:none}
+#view-surah .orb-label{color:var(--hf-ink);font-size:16px}
+
+/* أزرار التحكّم الثانوية: أقراص ورقية بأيقونة داكنة، ≥ 52px */
+#view-surah .ctrl-btn.small{
+  width:52px;height:52px;background:var(--hf-paper);border:2.5px solid var(--hf-line);
+  box-shadow:var(--hf-sh1);color:var(--hf-ink);animation:none;
+}
+#view-surah .orb-row .ctrl-btn.small{width:58px;height:58px}
+#view-surah .ctrl-btn.small svg{fill:var(--hf-night);filter:none;width:46%;height:46%}
+#view-surah .ctrl-btn.small svg [stroke]{stroke:currentColor}
+#view-surah .ctrl-btn.small:active{transform:scale(.92);box-shadow:none}
+#view-surah #btnRepeatAyah{color:var(--hf-leaf-deep);border-color:rgba(31,111,74,.45)}
+#view-surah #btnRepeatAyah svg{fill:var(--hf-leaf-deep)}
+#view-surah #btnWord{border-color:rgba(138,93,0,.5)}
+#view-surah #btnWord svg{fill:var(--hf-gold-deep)}
+#view-surah #btnStory svg,#view-surah #btnStory{color:var(--hf-night)}
+#view-surah #btnRec,#view-surah #btnPRec{color:var(--hf-bad);border-color:rgba(179,56,44,.5)}
+#view-surah #btnRec svg,#view-surah #btnPRec svg{fill:var(--hf-bad)}
+#view-surah #btnRec svg [stroke]{stroke:var(--hf-bad)}
+#view-surah #btnRec.on{background:var(--hf-bad);color:#fff}
+#view-surah #btnRec.on svg{fill:#fff}
+#view-surah #btnRec.on svg [stroke]{stroke:#fff}
+#view-surah #btnRepeatAyah svg [stroke]{stroke:var(--hf-leaf-deep)}
+#view-surah #btnStory svg [stroke]{stroke:var(--hf-night)}
+#view-surah .controls-row{gap:12px}
+
+/* ختام السورة */
+#view-surah .surah-complete{
+  background:var(--hf-paper);border-radius:var(--hf-r3);
+  box-shadow:inset 0 0 0 1.5px rgba(224,168,0,.7),var(--hf-sh2);
+}
+#view-surah .surah-complete h3{color:var(--hf-ink);font-size:22px}
+#view-surah .surah-complete p{color:var(--hf-ink);font-size:15px}
+#view-surah .surah-complete .pill-btn{
+  min-height:56px;padding:0 28px;border:0;border-radius:28px;background:var(--hf-leaf-deep);color:#fff;
+  font-size:17px;font-weight:800;box-shadow:var(--hf-sh1);text-shadow:none;
+}
+
+@media (max-width:360px){
+  #view-surahs .pgr,#view-ayahs .pgr{gap:8px}
+  #view-surahs .pgr-b,#view-ayahs .pgr-b{width:56px;flex:none}
+  #view-surahs .pgr-dots,#view-ayahs .pgr-dots{gap:5px;min-width:0;flex:0 1 auto}
+  #view-surahs .pgr-dots i,#view-ayahs .pgr-dots i{flex:0 1 8px;min-width:3px;width:8px;height:8px}
+  #view-surahs .pgr-dots i.on,#view-ayahs .pgr-dots i.on{flex:0 0 18px;width:18px}
+  #view-surahs .start-card{padding:10px 56px 10px 12px}
+  #view-surahs .start-card .sc-t{font-size:18px}
+  #view-surahs .start-card .sc-star{inset-inline-start:14px;width:26px;height:26px;margin-top:-13px}
+  #view-ayahs .ayah-pick-title{font-size:17px}
+  #view-ayahs .mini-btn{padding:0 12px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  #view-surahs *,#view-ayahs *,#view-surah *{transition-duration:.01ms!important}
+}
+
+/* أهداف لمس لا تقل عن 48px */
+html #view-ayahs .ayah-pick-chip,html #view-ayahs #btnPickAll{min-height:56px!important}
+html #view-ayahs .ayah-pick-chip{min-width:56px!important}
+html.sc-sub #view-ayahs .ayah-pick-grid,html #view-ayahs .ayah-pick-grid{grid-template-columns:repeat(auto-fill,minmax(56px,1fr))!important}

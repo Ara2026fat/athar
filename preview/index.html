@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<script>/* error safety net: silent log + gentle recovery to home if screen is left blank */
+(function(){var K="athar_last_error",n=0;
+function rec(m,src,ln){try{if(++n>20)return;var o={t:Date.now(),m:String(m&&m.message||m||"").slice(0,160),s:String(src||"").split("/").pop().split("?")[0].slice(0,40),l:ln|0,n:n};localStorage.setItem(K,JSON.stringify(o).slice(0,400))}catch(e){}chk()}
+var tm=0;function chk(){if(tm)return;tm=setTimeout(function(){tm=0;try{var a=document.querySelector(".view.active"),b=document.getElementById("wBoot"),blank=!a||a.offsetHeight<30||(b&&!b.classList.contains("off")&&document.readyState==="complete"&&Date.now()-t0>6000);if(!blank)return;var c=+sessionStorage.getItem("athar_recov")||0;if(c>=2)return;sessionStorage.setItem("athar_recov",c+1);location.replace(location.pathname)}catch(e){}},900)}
+var t0=Date.now();
+window.addEventListener("error",function(e){if(e&&e.target&&e.target!==window)return;rec(e.error||e.message,e.filename,e.lineno)});
+window.addEventListener("unhandledrejection",function(e){rec(e&&e.reason,"promise",0)});
+setTimeout(function(){try{sessionStorage.removeItem("athar_recov")}catch(e){}},15000);
+})();</script>
+<script>/* tablet fit: scale the phone layout proportionally on portrait touch tablets */
+(function(){try{var m=document.querySelector('meta[name=viewport]'),base=m.content;
+function f(){var s=screen,a=Math.min(s.width,s.height),b=Math.max(s.width,s.height);
+if(!matchMedia('(pointer:coarse)').matches||a<600||matchMedia('(orientation:landscape)').matches){m.content=base;return}
+var z=Math.min(b/780,a/390,1.9);if(z<1.1){m.content=base;return}
+m.content='width='+Math.round(a/z)+', user-scalable=no, viewport-fit=cover'}
+f();addEventListener('resize',f);addEventListener('orientationchange',f)}catch(e){}})();
+</script>
+<title>أثر — معاينة التصميم</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#28522F">
+<link rel="icon" type="image/png" href="icons-athar/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons-athar/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icons-athar/icon-512.png">
+
+<link rel="apple-touch-icon" href="icons-athar/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أثر">
+<meta name="mobile-web-app-capable" content="yes">
+<style id="localFonts">
+@font-face{font-family:"Baloo Bhaijan 2";font-style:normal;font-weight:500 800;font-display:swap;
+  src:url("next/assets/fonts/baloo-bhaijaan2-var.woff2") format("woff2");}
+@font-face{font-family:"Tajawal";font-style:normal;font-weight:400;font-display:swap;src:url("next/assets/fonts/tajawal-400.woff2") format("woff2");}
+@font-face{font-family:"Tajawal";font-style:normal;font-weight:500;font-display:swap;src:url("next/assets/fonts/tajawal-500.woff2") format("woff2");}
+@font-face{font-family:"Tajawal";font-style:normal;font-weight:700;font-display:swap;src:url("next/assets/fonts/tajawal-700.woff2") format("woff2");}
+@font-face{font-family:"Tajawal";font-style:normal;font-weight:800;font-display:swap;src:url("next/assets/fonts/tajawal-800.woff2") format("woff2");}
+@font-face{font-family:"Amiri Quran";font-style:normal;font-weight:400;font-display:swap;src:url("next/assets/fonts/amiri-quran.woff2") format("woff2");}
+@font-face{font-family:"Athar Salawat";font-style:normal;font-weight:400 700;font-display:swap;
+  src:url("next/assets/fonts/salawat-noto.woff2") format("woff2");
+  unicode-range:U+FDFA-FDFB,U+FDFD,U+06D6-06ED;}
+@font-face{font-family:"Tajawal";font-style:normal;font-weight:400;font-display:swap;src:url("next/assets/fonts/salawat-noto.woff2") format("woff2");unicode-range:U+FDFA-FDFB,U+FDFD}
+@font-face{font-family:"Tajawal";font-style:normal;font-weight:500;font-display:swap;src:url("next/assets/fonts/salawat-noto.woff2") format("woff2");unicode-range:U+FDFA-FDFB,U+FDFD}
+@font-face{font-family:"Tajawal";font-style:normal;font-weight:700;font-display:swap;src:url("next/assets/fonts/salawat-noto.woff2") format("woff2");unicode-range:U+FDFA-FDFB,U+FDFD}
+@font-face{font-family:"Tajawal";font-style:normal;font-weight:800;font-display:swap;src:url("next/assets/fonts/salawat-noto.woff2") format("woff2");unicode-range:U+FDFA-FDFB,U+FDFD}
+@font-face{font-family:"Baloo Bhaijan 2";font-style:normal;font-weight:500 800;font-display:swap;src:url("next/assets/fonts/salawat-noto.woff2") format("woff2");unicode-range:U+FDFA-FDFB,U+FDFD}
+
+.set-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;position:sticky;top:0;z-index:5;scrollbar-width:none}
+.set-tabs::-webkit-scrollbar{display:none}
+.set-tabs button{flex:0 0 auto;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;font-size:14px;background:rgba(255,255,255,.78);color:#31405a;box-shadow:0 1px 4px rgba(14,32,64,.12);cursor:pointer}
+.set-tabs button.on{background:#0e2040;color:#fff}
+.set-tabs button{min-height:44px}#view-dashboard button:not(.ayah-chip):not(.back-btn),#view-dashboard input:not([type=range]):not([type=checkbox]){min-height:44px}
+.grp-hide{display:none!important}
+.sub-tabs{display:flex;gap:6px;padding:0 2px 10px}
+.sub-tabs button{flex:1 1 0;min-width:0;border:0;border-radius:12px;padding:6px 4px;font:inherit;font-weight:700;font-size:12.5px;background:rgba(255,255,255,.6);color:#31405a;cursor:pointer;min-height:44px;box-shadow:0 1px 3px rgba(14,32,64,.1)}
+.sub-tabs button[aria-selected=true]{background:#2f6b3f;color:#fff}
+.sub-tabs:empty{display:none}
+.prog-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:13px;color:#31405a}
+.pager-btn{border:0;border-radius:12px;padding:6px 14px;font:inherit;font-weight:700;background:#e9efe4;color:#2f6b3f;cursor:pointer}
+.pager-btn:disabled{opacity:.35}
+.pin-forgot{margin:10px auto 0;display:block;background:transparent;box-shadow:none;color:#31405a;text-decoration:underline;width:auto;padding:6px 14px;height:auto}
+.forgot-box{max-width:260px;margin:10px auto 0;background:rgba(255,255,255,.85);border-radius:16px;padding:10px 12px;text-align:center}
+.forgot-box[hidden]{display:none}
+#view-pin .pin-wrap{padding-top:8px;margin-top:6px}
+#view-pin .pin-dots{margin:10px 0}
+#view-pin .pin-pad{gap:8px}
+#view-pin .pin-key{height:48px;min-height:48px}
+#view-pin .back-btn{width:auto;height:auto;min-height:44px;padding:8px 18px;border-radius:999px;font-size:14px;margin-top:8px!important}
+#view-pin .pin-forgot{background:none;border:0;box-shadow:none;text-decoration:underline;color:#31405a;margin-top:0!important}
+#view-pin .pin-hint{margin-top:6px}
+.forgot-box p{margin:0 0 8px;font-weight:700;font-size:14px;color:var(--forest-dark)}
+.forgot-box small{display:block;margin-top:6px;font-size:11px;color:#6b6552}
+#view-dashboard .section-card{padding:12px 14px;margin-bottom:8px}
+#view-dashboard .set-tabs{gap:5px;padding:0 2px 6px;overflow:visible}
+#view-dashboard .set-tabs button{flex:1 1 auto;padding:4px 6px;font-size:13px;min-height:40px}
+#view-dashboard .sub-tabs{padding-bottom:6px}
+#view-dashboard .sub-tabs button{min-height:40px}
+#view-dashboard button.repeat-chip.repeat-chip.repeat-chip{min-height:38px;padding:4px 12px;font-size:13px}
+#view-dashboard .back-row{margin-bottom:6px}
+#view-dashboard .sw-row{padding:6px 0}
+#app:has(#view-dashboard.active) footer.sig{display:none}
+#view-dashboard .ref-links{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#view-dashboard .ref-links a{padding:8px 10px}
+#view-dashboard .ref-links a small{display:none}
+#view-dashboard .about-card .muted{margin:4px 0}
+.view:not(#view-home):not(#view-dashboard):not(#view-pin){zoom:var(--ts,1)}
+body.calm .view:not(#view-home) *,body.calm .view:not(#view-home) *::before{animation:none!important;transition:none!important}
+.set-card .set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0}
+.set-card .chips{display:flex;gap:6px;flex-wrap:wrap}
+.set-card .chips button{border:1.5px solid #cfd6e4;background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
+.set-card .chips button.on{background:#0e2040;color:#fff;border-color:#0e2040}
+</style>
+<style id="wBootCss">#wBoot{position:fixed;inset:0;z-index:99999;background:linear-gradient(180deg,var(--b1,#62b6f6),var(--b2,#a6dbfb) 20%,var(--b3,#d2eed8) 38%,var(--b4,#6fbf8e));transition:opacity .4s}#wBoot.off{opacity:0;pointer-events:none}
+html.hw-pre #view-home>:not(#homeWorld){display:none!important}
+html.hw-pre #app header{position:absolute;top:0;left:0;right:0;background:transparent;padding:12px 16px 2px;z-index:9}
+html.hw-pre #app .brand-mark{width:72px;height:72px}html.hw-pre #app .brand-mark img{width:100%!important;height:100%!important}html.hw-pre #app .brand-text{font-size:36px}html.hw-pre #app .brand-text span{font-size:12.5px;font-weight:700}
+html.hw-pre #app .gear-btn{width:48px;height:48px}html.hw-pre #app .brand{padding:3px 18px 3px 8px}html.hw-pre #app .sig{position:absolute;left:0;right:0;bottom:3px;margin:0;padding:0;z-index:7;pointer-events:none;opacity:.75;line-height:1.2}html.hw-pre #app main{padding:0}</style>
+<script>(function(){try{var q=new URLSearchParams(location.search),h=new Date().getHours(),t=q.get("t")||"day",P={morning:["#8fd0ff","#ffe4cf","#ffd5a8","#7fbf8a"],evening:["#7d73cf","#f4a3ad","#ffcb86","#5a6291"],night:["#0e1236","#1c2860","#37478a","#121a41"]}[t];if(P){var r=document.documentElement.style;r.setProperty("--b1",P[0]);r.setProperty("--b2",P[1]);r.setProperty("--b3",P[2]);r.setProperty("--b4",P[3])}document.documentElement.classList.add("hw-pre");setTimeout(function(){var b=document.getElementById("wBoot");if(b){b.remove();document.documentElement.classList.remove("hw-pre")}},7000)}catch(e){}})()</script>
+<link rel="stylesheet" href="next/home/app.css">
+<link rel="stylesheet" href="next/home/skin/tokens.css">
+<link rel="stylesheet" href="next/home/skin/components.css">
+<!--ATHAR-HOME-CSS-BEGIN--><style id="atharHomeCss">
+/* ═══ بطاقة «الوادي» في رئيسية أثر القرآن ═══ تتبع .choice-tile.door كما هي (الحجم والخط والظل والحركة من أصل الصفحة) */
+#doorValley .vd-badge{position:absolute;z-index:4;top:10px;left:16px;pointer-events:none;
+  display:inline-flex;align-items:center;gap:6px;padding:4px 12px 5px;border-radius:999px;
+  font:800 13px/1.2 'Tajawal',system-ui,sans-serif;color:#3A2A08;
+  background:linear-gradient(#FFF1B8,#FFD25E);border:2px solid #FFF8E0;
+  box-shadow:0 3px 0 rgba(0,0,0,.28),0 0 0 0 rgba(255,217,138,.0);animation:vdPulse 2.8s ease-in-out infinite}
+#doorValley .vd-badge[hidden]{display:none}
+#doorValley .vd-badge i{width:8px;height:8px;border-radius:50%;background:#E0891A;flex:none}
+@keyframes vdPulse{0%,100%{box-shadow:0 3px 0 rgba(0,0,0,.28),0 0 0 0 rgba(255,217,138,0)}50%{box-shadow:0 3px 0 rgba(0,0,0,.28),0 0 0 7px rgba(255,217,138,.5)}}
+@media (prefers-reduced-motion:reduce){#doorValley .vd-badge{animation:none}}
+</style><!--ATHAR-HOME-CSS-END-->
+</head>
+<body>
+<div id="wBoot" aria-hidden="true"></div>
+<div id="rotHint" role="alert" aria-live="polite"><svg class="rh-hills" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V70C50 40 100 40 160 66S280 90 340 56 400 44 400 44V120z" fill="#7fc47a"/><path d="M0 120V92C70 70 130 84 200 94S330 76 400 88V120z" fill="#5aa95f"/></svg><div class="rh-sun" aria-hidden="true"></div><div class="rh-box"><svg class="rh-phone" viewBox="0 0 64 64" aria-hidden="true"><rect x="19" y="6" width="26" height="52" rx="7" fill="rgba(255,255,255,.16)" stroke="#FFD75E" stroke-width="4"/><circle cx="32" cy="51" r="2.6" fill="#FFD75E"/><path d="M8 24a26 26 0 0 1 8-12M56 40a26 26 0 0 1-8 12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><div><div class="rh-t">أدِر الجهاز</div><div class="rh-s">ليبقى طولياً ونكمل الرحلة</div></div></div></div>
+
+<!-- مكتبة رموز شخصيّتي «ورقة» و«قُمَير» — تُستدعى بـ <use> في أكثر من مكان -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <symbol id="mascot-waraqa" viewBox="0 0 120 120">
+      <path d="M60 12 C30 20 16 55 34 88 C44 106 76 106 86 88 C104 55 90 20 60 12 Z" fill="#6FA96B" stroke="#28522F" stroke-width="3"/>
+      <path d="M60 20 L60 98" stroke="#28522F" stroke-width="2.5" opacity=".5"/>
+      <ellipse cx="47" cy="60" rx="8" ry="10" fill="#fff"/>
+      <ellipse cx="73" cy="60" rx="8" ry="10" fill="#fff"/>
+      <circle cx="49" cy="63" r="4" fill="#1B3A20"/>
+      <circle cx="75" cy="63" r="4" fill="#1B3A20"/>
+      <circle cx="50.5" cy="61" r="1.4" fill="#fff"/>
+      <circle cx="76.5" cy="61" r="1.4" fill="#fff"/>
+      <circle cx="40" cy="72" r="5" fill="#E8A6A0" opacity=".7"/>
+      <circle cx="80" cy="72" r="5" fill="#E8A6A0" opacity=".7"/>
+      <path d="M52 80 Q60 87 68 80" stroke="#1B3A20" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M30 70 Q18 66 14 76" stroke="#3E7A45" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M90 70 Q102 66 106 76" stroke="#3E7A45" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="mascot-qumayr" viewBox="0 0 120 120">
+      <circle cx="24" cy="24" r="2" fill="#C9974C"/>
+      <circle cx="98" cy="30" r="2.6" fill="#C9974C"/>
+      <circle cx="94" cy="90" r="1.8" fill="#C9974C"/>
+      <path d="M78 18 C50 18 32 40 32 62 C32 84 50 104 78 104 C60 96 48 80 48 62 C48 44 60 26 78 18 Z"
+            fill="#F3DFA0" stroke="#A57935" stroke-width="3"/>
+    </symbol>
+    <symbol id="mascot-qumayr-outline" viewBox="0 0 120 120">
+      <path d="M78 18 C50 18 32 40 32 62 C32 84 50 104 78 104 C60 96 48 80 48 62 C48 44 60 26 78 18 Z"
+            fill="#EAE7DC" stroke="#C2BCA6" stroke-width="3"/>
+    </symbol>
+
+    <!-- وسام إتمام السورة: حلقة ذهبية لامعة + قلب أخضر + ورقة في المنتصف
+         (مستوحى من أسلوب "الميدالية" في تطبيق AIR Lab، بألوان أثر) -->
+    <linearGradient id="medalRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFEAB0"/>
+      <stop offset="45%" stop-color="#C9974C"/>
+      <stop offset="75%" stop-color="#8A5A05"/>
+      <stop offset="100%" stop-color="#F0D08A"/>
+    </linearGradient>
+    <linearGradient id="medalCore" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4C8B5D"/>
+      <stop offset="100%" stop-color="#1B3A20"/>
+    </linearGradient>
+    <radialGradient id="medalGloss" cx="35%" cy="22%" r="70%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="40%" stop-color="#fff" stop-opacity=".10"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <symbol id="badge-medal" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="54" fill="url(#medalCore)" stroke="url(#medalRing)" stroke-width="7"/>
+      <circle cx="60" cy="60" r="54" fill="url(#medalGloss)"/>
+      <use href="#mascot-waraqa" xlink:href="#mascot-waraqa" transform="translate(21,21) scale(.65)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<svg class="leaf tl" viewBox="0 0 100 100"><path d="M50 5 C15 20 5 60 50 95 C95 60 85 20 50 5 Z" fill="#2F5233"/><path d="M50 10 L50 90" stroke="#3E6A46" stroke-width="2"/></svg>
+<svg class="leaf bl" viewBox="0 0 100 100"><path d="M50 5 C15 20 5 60 50 95 C95 60 85 20 50 5 Z" fill="#3E6A46"/><path d="M50 10 L50 90" stroke="#2F5233" stroke-width="2"/></svg>
+
+<div id="app">
+
+  <header>
+    <div class="brand">
+      <div class="brand-mark"><img src="icons-athar/brand-96.png" alt="" width="30" height="30" style="border-radius:9px;display:block;position:relative;z-index:1"></div>
+      <div class="brand-text">أثر</div>
+    </div>
+    <button class="gear-btn" id="btnParent" title="الإعدادات"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><circle cx="15" cy="7" r="2.6" fill="#fff" stroke="none"/><line x1="3" y1="17" x2="21" y2="17"/><circle cx="9" cy="17" r="2.6" fill="#fff" stroke="none"/></svg></button>
+  </header>
+
+  <main>
+
+    <!-- الشاشة الرئيسية: اختيار طريقة الحفظ -->
+    <section class="view active" id="view-home">
+      <div class="profile-bar" id="profileBar"></div>
+      <div class="home-hero"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAABgFBMVEWmo1yZmyfj0V7coSje1qBcZhxiql2dYx2kbFQ0o2nhsVppKhFnlCPNsZycy57FcR1ftI2srJCmxFQ9iiUjqKHmzC3T3tGsxDBozsIpVR0aYFQ4wZmNLwxYnSFUlixhb1ZXmC0pIg0AfHyh2c0OqKEfpZsgo5sA/wBjwXQffwkA//9ls7NY2LNndAxRxLdPxbhZq1LLvMNJxrfEekMWsHRt3Nw5rDk5w7J/f39//wB//38AAP89wbE5wrOqqqr/AAD//wDo2sUyuqn058lLu5XLp2tKiCYAAAD05rVTlilRwZdMw7HRt4xtxJjq2LM1tZX7888krJQzwq/JmFIbpZKrWBluuEupWSRrlyqOx5eyZid0szlqqDJGvaaQSCNtxafPplCOtzHz2HBRuW7StHb55ZKUSRmxZhkVmo5sehrYx6lTdhvw15OxxWeumDHYw5VMqE7787SXVSmoShWMOBHMm2Wy1qnOhy7IeCv8+exJiB7MikyydirtyGv65nJsiSWvbL/vAAAAgHRSTlP////////+///////6/////////vn////+///9/xNl/6P/Av8OW50B/wMBBRoEZZwH/83/BQgEngICAgEhVAMBAf/+/////gD//v/+///////+/v/+//7//////v7///7///////////7///////////////////////7//////2l+GqkAABhDSURBVHjapZuJY1LXtsYPhwMHT4AAmqSmibHa1qHa2972jm+MQCAJQRQRg4khCKQiERNIQBPIv/6+tfbeZ2CovfctMzHt77e/tfZ0EC3jiYd38OPb7777/saTqfH8344//+nHR4/Q+K9/9ypqnlvfkvos8X+TY1v8pADED5nMo5kA396B/A3If5Hg+RPZ9va/Fl9t//nHR5l7P0wHQPe/I/UbN/6QBf+i9vYBBRj+/ON/Z36YBoDuf39DxJfk97f/nSCAryj+9Cjz8OEEwB3q/g2b4MsmKBgKdcOryA/tb+PfvkJggK+2f0S5ewHu3Lmjuu/EdEHI3L27OCXu3j3Yf+Joj2PaCHfJhB/+/k8PwH9kvr/x7MWLF5B9Rt8ynjyd1N+++2lKJPnn4lf7Un9m5phgGwTSAwZ4+Ou3Qp/imStuPGWCp0/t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" alt="أثر" width="132" height="132"></div>
+      <div class="pack-banner" id="packBanner" hidden></div>
+      <div class="intro">
+        <h1>ماذا نتعلّم اليوم؟</h1>
+        <p>اختر ما يناسب طفلك.</p>
+      </div>
+      <button class="choice-tile" id="choiceSurah" style="--c:#22A04B">
+        <span class="choice-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5C17 4.6 14 5 12 6.5z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 6.5v13" stroke="#fff" stroke-width="2.2"/></svg></span>
+        <span class="choice-txt"><span class="ct1">حفظ سورة</span><span class="ct2">اختر سورة من جزء عمّ</span></span>
+        <svg class="choice-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="choice-tile" id="choiceAyah" style="--c:#E09A00">
+        <span class="choice-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.5" width="16" height="3.2" rx="1.6" fill="#fff" opacity=".5"/><rect x="4" y="10.4" width="16" height="3.2" rx="1.6" fill="#fff"/><rect x="4" y="16.3" width="16" height="3.2" rx="1.6" fill="#fff" opacity=".5"/><path d="M1.8 9v6M22.2 9v6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="choice-txt"><span class="ct1">حفظ آيات</span><span class="ct2">اختر سورة وبعض آياتها</span></span>
+        <svg class="choice-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="choice-tile small" id="choiceLetters" style="--c:#8B5CF6">
+        <span class="choice-icon"><span class="choice-letter">بَ</span></span>
+        <span class="choice-txt"><span class="ct1">لعبة الحروف</span><span class="ct2">تعرّف على الحروف بحركاتها، ثم اختبر نفسك</span></span>
+        <svg class="choice-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="choice-tile small" id="choiceNumbers" style="--c:#F59E0B">
+        <span class="choice-icon"><span class="choice-letter">١٢٣</span></span>
+        <span class="choice-txt"><span class="ct1">لعبة الأرقام</span><span class="ct2">الأرقام، الجمع، الطرح، وجدول الضرب من ١ إلى ١٢</span></span>
+        <svg class="choice-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="choice-tile small" id="choiceAdhkar" style="--c:#14B8A6">
+        <span class="choice-icon"><span class="choice-letter" style="font-size:26px">📿</span></span>
+        <span class="choice-txt"><span class="ct1">أذكاري الصغيرة</span><span class="ct2">أذكار اليوم بالصور، ولعبة «متى أقول؟»</span></span>
+        <svg class="choice-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="choice-tile small" id="choiceAyq" style="--c:#E09A00">
+        <span class="choice-icon"><span class="choice-letter" style="font-size:26px">؟</span></span>
+        <span class="choice-txt"><span class="ct1">اسألني في الآيات</span><span class="ct2">ما الآية التي بعد هذه الآية؟ ١٠٠ سؤال متدرّجة</span></span>
+        <svg class="choice-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="choice-tile small" id="choiceLibrary" style="--c:#8B5CF6">
+        <span class="choice-icon"><span class="choice-letter" style="font-size:24px">📚</span></span>
+        <span class="choice-txt"><span class="ct1">مكتبة الطفل المسلم</span><span class="ct2">الأصول الثلاثة وقصص الأنبياء وكتب قادمة</span></span>
+        <svg class="choice-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="mis-card" id="misCard">
+        <div class="mis-top">
+          <div class="mis-rank"><span class="mis-re" id="misRankE">🕯️</span><div><div class="mis-rn" id="misRankN"></div><div class="mis-rs" id="misStars"></div></div></div>
+          <div class="mis-streak" id="misStreak"></div>
+        </div>
+        <div class="mis-bar"><i id="misBar"></i></div>
+        <div class="mis-title">رحلتي اليوم</div>
+        <div class="mis-list" id="misList"></div>
+      </div>
+      <div class="lantern-card" id="lanternCard">
+        <svg class="lantern-svg" viewBox="0 0 80 112" aria-hidden="true">
+          <defs>
+            <clipPath id="lcClip"><rect id="lcRect" x="0" y="84" width="80" height="0"/></clipPath>
+            <radialGradient id="lcGlow" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#FFF6B0"/><stop offset=".6" stop-color="#FFC93C"/><stop offset="1" stop-color="#FF9A1F"/></radialGradient>
+          </defs>
+          <path d="M40 3v12" stroke="#E7B24A" stroke-width="3" stroke-linecap="round"/>
+          <path d="M27 22h26l7 10H20z" fill="#E7B24A"/>
+          <path d="M20 32Q8 62 22 84H58Q72 62 60 32z" fill="rgba(255,255,255,.14)"/>
+          <g clip-path="url(#lcClip)"><path d="M20 32Q8 62 22 84H58Q72 62 60 32z" fill="url(#lcGlow)"/></g>
+          <path d="M20 32Q8 62 22 84H58Q72 62 60 32z" fill="none" stroke="#FFE9A8" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="21" y="84" width="38" height="8" rx="3" fill="#E7B24A"/>
+          <path d="M30 92h20l-4 9H34z" fill="#E7B24A"/>
+        </svg>
+        <div class="lantern-txt">
+          <div class="lantern-title">قنديل الأيام</div>
+          <div class="lantern-sub" id="lanternSub"></div>
+          <div class="lantern-dots" id="lanternDots"></div>
+          <button class="cert-btn" id="btnCert" style="display:none">شهادتي</button>
+        </div>
+      </div>
+      <div class="sky-card" id="skyCard">
+        <div class="sky-head"><span class="sky-title">سماء النور</span><span class="sky-count" id="skyCount"></span></div>
+        <svg id="skySvg" viewBox="0 0 340 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+        <p class="sky-note">كلّ آيةٍ نجمة، تُضيء حين تسمعها وتحفظها.</p>
+      </div>
+    </section>
+
+    <!-- اختيار سورة كاملة -->
+    <section class="view" id="view-surahs">
+      <div class="browse-head">
+        <button class="back-btn" data-go="home" aria-label="الرئيسية">→</button>
+        <div class="seg" role="tablist">
+          <button class="seg-btn" data-go="surahs" role="tab">سورة كاملة</button>
+          <button class="seg-btn" data-go="ayahs" role="tab">آيات محدّدة</button>
+        </div>
+      </div>
+      <div class="intro small">
+        <h1>اختر سورة</h1>
+        <p>اضغط سورة لنبدأ.</p>
+      </div>
+      <button class="start-card" id="startCard" type="button" hidden aria-label="ابدأ بسورة قصيرة: الكوثر"><span class="sc-star" aria-hidden="true"></span><span class="sc-t">ابدأ بسورة قصيرة</span><span class="sc-s">سورة الكوثر · ٣ آيات فقط</span></button>
+      <div class="surah-grid" id="surahGrid"></div>
+      <div class="pgr" id="surahPager"></div>
+    </section>
+
+    <!-- اختيار آيات محدّدة -->
+    <section class="view" id="view-ayahs">
+      <div class="browse-head">
+        <button class="back-btn" data-go="home" aria-label="الرئيسية">→</button>
+        <div class="seg" role="tablist">
+          <button class="seg-btn" data-go="surahs" role="tab">سورة كاملة</button>
+          <button class="seg-btn" data-go="ayahs" role="tab">آيات محدّدة</button>
+        </div>
+      </div>
+      <div class="intro small">
+        <h1>اختر الآيات</h1>
+        <p>اختر سورة. ثم اضغط أول آية، وبعدها آخر آية.</p>
+      </div>
+      <div class="surah-strip" id="ayahSurahStrip"></div>
+      <div class="ayah-pick-card">
+        <div class="ayah-pick-title">
+          <span id="ayahPickSurahName">—</span>
+          <button class="mini-btn" id="btnPickAll">السورة كاملة</button>
+        </div>
+        <div class="ayah-pick-grid" id="ayahPickGrid"></div>
+        <div class="pgr" id="ayahPager"></div>
+        <div class="ayah-pick-summary" id="ayahPickSummary"></div>
+      </div>
+      <button class="start-btn shine-sweep" id="btnAyahStart">ابدأ الحفظ</button>
+    </section>
+
+    <!-- شاشة السورة (تجربة الطفل) -->
+    <section class="view" id="view-surah">
+      <div class="back-row">
+        <button class="back-btn" id="btnBackHome"><span class="hold-fill"></span><span class="bk">→</span></button>
+        <div class="surah-title" id="surahTitle" role="heading" aria-level="1">—</div>
+      </div>
+
+      <div class="mushaf-frame">
+        <iframe id="mushafFrame" class="mushaf-iframe" title="صفحة المصحف" loading="eager"></iframe>
+      </div>
+      <div class="meta-row">
+      <div class="ayah-badge-row"><span class="ayah-badge" id="ayahBadge">الآية ١ من ١</span></div>
+      <button class="rep-toggle" id="btnRepToggle" aria-expanded="false" aria-controls="repPanel">⚙ التكرار والمدى</button>
+      <div class="rep-panel" id="repPanel">
+      <div class="range-picker">
+        <span class="range-label">حفظ من آية</span>
+        <input type="number" id="rangeFromInput" class="range-input" min="1">
+        <span class="range-label">إلى</span>
+        <input type="number" id="rangeToInput" class="range-input" min="1">
+        <button class="range-reset" id="btnRangeReset" title="عرض السورة كاملة">↺ الكل</button>
+      </div>
+      <div class="rep-picker" id="repPicker">
+        <div class="rep-grp"><span class="rep-lb">كرّر الآية</span><button class="rep-b" id="rpAm" aria-label="أقلّ">−</button><b class="rep-v" id="rpAv">3</b><button class="rep-b" id="rpAp" aria-label="أكثر">+</button><button class="rep-b rep-inf" id="rpAi" title="بلا حدّ">∞</button></div>
+        <div class="rep-grp"><span class="rep-lb">كرّر السورة</span><button class="rep-b" id="rpSm" aria-label="أقلّ">−</button><b class="rep-v" id="rpSv">1</b><button class="rep-b" id="rpSp" aria-label="أكثر">+</button><button class="rep-b rep-inf" id="rpSi" title="بلا حدّ">∞</button></div>
+      </div>
+      </div>
+      </div>
+
+      <div class="repeat-track" id="repeatTrack"></div>
+
+      <div class="voice-bar" id="voiceBar"></div>
+      <div class="orb-row">
+        <button class="ctrl-btn small" id="btnPrev" title="الآية السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="2.6" height="14" rx="1"/><path d="M19 5v14L9 12z"/></svg></button>
+        <div class="orb-wrap" id="orbWrap" data-state="idle">
+          <svg class="orb-ring" viewBox="0 0 200 200" aria-hidden="true"><g id="ringSegs"></g><circle id="ringProg" cx="100" cy="100" r="92"/></svg>
+          <button class="orb" id="btnPlay" title="تشغيل / إيقاف"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <button class="ctrl-btn small" id="btnNext" title="الآية التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="16.4" y="5" width="2.6" height="14" rx="1"/><path d="M5 5v14l10-7z"/></svg></button>
+      </div>
+      <div class="status-line orb-label" id="statusLine">اضغط للاستماع</div>
+      <div class="controls-row">
+        <button class="ctrl-btn small" id="btnRepeatAyah" title="إعادة الآية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M20 3.5v5.6h-5.6z"/></svg></button>
+        <button class="ctrl-btn small" id="btnWord" title="لعبة الكلمة الناقصة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3.5a2.2 2.2 0 0 1 4.4 0V6H19v4.6h-2.5a2.2 2.2 0 1 0 0 4.4H19V19.6h-4.6V17a2.2 2.2 0 1 0-4.4 0v2.6H5.4V15H8a2.2 2.2 0 1 0 0-4.4H5.4V6H10z" transform="translate(0 .4)"/></svg></button>
+        <button class="ctrl-btn small" id="btnStory" title="قصة السورة" style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5C17 4.6 14 5 12 6.5z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 6.5v13" stroke="#fff" stroke-width="2.2"/></svg></button>
+        <button class="ctrl-btn small" id="btnPRec" title="سجّل هذه الآية بصوت الأهل" style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.2"/></svg></button>
+        <button class="ctrl-btn small" id="btnRec" title="سجّل صوتك" style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      </div>
+
+      <div class="surah-complete" id="surahComplete" style="display:none;">
+        <svg class="medal-badge" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 120 120" width="84" height="84"><use href="#badge-medal" xlink:href="#badge-medal"/></svg>
+        <h3>ما شاء الله!</h3>
+        <p>أنهيت الاستماع والترديد لهذه السورة.</p>
+        <button class="pill-btn" id="btnCompleteHome">العودة للسور</button>
+      </div>
+
+      <audio id="ayahAudio"></audio>
+    </section>
+
+    <!-- لعبة الحروف -->
+    <section class="view" id="view-letters">
+      <div class="browse-head">
+        <button class="back-btn" data-go="home" aria-label="الرئيسية">→</button>
+        <div class="seg" role="tablist">
+          <button class="seg-btn active" id="lettersTabLearn" role="tab">تعرّف</button>
+          <button class="seg-btn" id="lettersTabQuiz" role="tab">اختبرني</button>
+          <button class="seg-btn" id="lettersTabBalloon" role="tab">بالونات</button>
+          <button class="seg-btn" id="lettersTabRead" role="tab">أقرأ</button>
+        </div>
+      </div>
+      <div id="lettersBody"></div>
+    </section>
+
+    <!-- الأرقام -->
+    <section class="view" id="view-numbers">
+      <div class="browse-head">
+        <button class="back-btn" data-go="home" aria-label="الرئيسية">→</button>
+        <div class="seg" role="tablist">
+          <button class="seg-btn active" id="numTabDigits" role="tab">أعدّ</button>
+          <button class="seg-btn" id="numTabAdd" role="tab">أجمع</button>
+          <button class="seg-btn" id="numTabSub" role="tab">أطرح</button>
+          <button class="seg-btn" id="numTabMul" role="tab">أضرب</button>
+          <button class="seg-btn" id="numTabMeasure" role="tab">قياس</button>
+          <button class="seg-btn" id="numTabPlay" role="tab">ألعاب</button>
+        </div>
+      </div>
+      <div id="numbersBody"></div>
+    </section>
+
+    <!-- الأذكار -->
+    <section class="view" id="view-adhkar">
+      <div class="browse-head">
+        <button class="back-btn" data-go="home" aria-label="الرئيسية">→</button>
+        <div class="seg" role="tablist">
+          <button class="seg-btn active" id="adkTabList" role="tab">أذكاري</button>
+          <button class="seg-btn" id="adkTabQuiz" role="tab">متى أقول؟</button>
+        </div>
+      </div>
+      <div id="adhkarBody"></div>
+    </section>
+
+    <!-- اسألني في الآيات -->
+    <section class="view" id="view-ayq">
+      <div class="browse-head">
+        <button class="back-btn" data-go="home" aria-label="الرئيسية">→</button>
+      </div>
+      <div id="ayqBody"></div>
+    </section>
+
+    <!-- ألعاب الدماغ -->
+    <section class="view" id="view-brain">
+      <div class="browse-head">
+        <button class="back-btn" data-go="home" aria-label="رجوع">→</button>
+      </div>
+      <div id="brainBody"></div>
+    </section>
+
+    <!-- قصص الأنبياء -->
+    <section class="view" id="view-prophets">
+      <div class="browse-head">
+        <button class="back-btn" data-go="home" aria-label="الرئيسية">→</button>
+      </div>
+      <div id="prophetsBody"></div>
+    </section>
+
+    <!-- مكتبة الطفل المسلم -->
+    <section class="view" id="view-door">
+      <div class="browse-head">
+        <button class="back-btn" data-go="home" aria-label="الرئيسية">→</button>
+      </div>
+      <div class="intro door-intro"><h1 id="doorTitle">—</h1><p id="doorSub"></p></div>
+      <div id="doorBody"></div>
+    </section>
+
+    <!-- المسابقات -->
+    <section class="view" id="view-quiz">
+      <div class="browse-head">
+        <button class="back-btn" data-go="home" aria-label="الرئيسية">→</button>
+        <div class="seg" role="tablist" id="quizSeg"></div>
+      </div>
+      <div class="intro door-intro"><h1>🏆 المسابقات</h1><p id="quizSub"></p></div>
+      <div id="quizBody"></div>
+    </section>
+
+    <!-- القاعدة النورانية -->
+    <section class="view" id="view-noor">
+      <div class="browse-head"><button class="back-btn" data-go="home" aria-label="الرئيسية">→</button></div>
+      <div class="intro door-intro"><h1>📖 القاعدة النورانية</h1><p id="noorSub">نتعلّم قراءة القرآن خطوة خطوة</p></div>
+      <div id="noorBody"></div>
+    </section>
+
+    <section class="view" id="view-library">
+      <div class="browse-head">
+        <button class="back-btn" data-go="home" aria-label="الرئيسية">→</button>
+      </div>
+      <div id="libBody"></div>
+    </section>
+
+    <div class="leave-dlg" id="leaveDlg" role="dialog" aria-modal="true" aria-labelledby="leaveTitle">
+      <div class="leave-card">
+        <h3 id="leaveTitle">ستغادر التطبيق</h3>
+        <p>سيُفتح موقع خارجي في صفحة جديدة. هذا للأهل فقط.</p>
+        <div class="leave-host" id="leaveHost"></div>
+        <a class="leave-go" id="leaveGo" href="#" target="_blank" rel="noopener noreferrer">متابعة إلى الموقع</a>
+        <button type="button" class="leave-stay" id="leaveStay">البقاء في أثر</button>
+      </div>
+    </div>
+
+    <!-- شاشة PIN لولي الأمر -->
+    <section class="view" id="view-pin">
+      <div class="pin-wrap">
+        <h2 id="pinTitle" tabindex="-1">الإعدادات — ولي الأمر</h2>
+        <p id="pinSub">أدخل الرمز السري (٤ أرقام)</p>
+        <div class="pin-dots" id="pinDots" role="img" aria-label="أدخل الرمز السري المكوّن من ٤ أرقام"></div>
+        <div class="pin-pad" id="pinPad"></div>
+        <button class="back-btn" id="btnPinBack" aria-label="رجوع">→</button>
+        <div class="pin-hint" id="pinHint"></div>
+        <button type="button" class="back-btn pin-forgot" id="btnForgot">نسيت الرمز؟</button>
+        <div class="forgot-box" id="forgotBox" role="group" aria-labelledby="forgotQ" hidden>
+          <p id="forgotQ"></p>
+          <div class="pin-change-row">
+            <input type="text" id="forgotAns" inputmode="numeric" maxlength="3" autocomplete="off" aria-labelledby="forgotQ">
+            <button type="button" class="save-btn" id="forgotOk">تحقق</button>
+          </div>
+          <small>لا يُعرض الرمز القديم؛ بعد الإجابة تختار رمزًا جديدًا.</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- حزمة العمل دون إنترنت -->
+    <section class="view" id="view-packs">
+      <div class="back-row">
+        <button class="back-btn" id="btnPacksBack">→</button>
+        <div class="surah-title" role="heading" aria-level="1">ملفات التنزيل</div>
+      </div>
+      <div class="section-card" id="packsCard"></div>
+    </section>
+
+    <!-- لوحة ولي الأمر -->
+    <section class="view" id="view-dashboard">
+      <div class="back-row">
+        <button class="back-btn" id="btnDashBack">→</button>
+        <div class="surah-title">الإعدادات</div>
+      </div>
+      <div class="set-tabs" id="setTabs" role="tablist">
+        <button data-g="child" class="on">الطفل</button><button data-g="sound">الصوت</button><button data-g="prog">التقدّم</button><button data-g="device">الجهاز</button><button data-g="parent">ولي الأمر</button>
+      </div>
+      <div class="section-card set-card" id="digitsCard" data-grp="child" data-sub="rep"></div>
+
+      <div class="section-card growth-card" data-grp="prog" data-sub="grow">
+        <h3>نموّ الحفظ</h3>
+        <div class="growth-row">
+          <div class="growth-svg-box">
+            <svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 120 120" width="64" height="64"><use href="#mascot-qumayr-outline" xlink:href="#mascot-qumayr-outline"/></svg>
+            <svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 120 120" width="64" height="64" class="growth-fill">
+              <clipPath id="growthClip"><rect id="growthClipRect" x="0" y="120" width="120" height="120"/></clipPath>
+              <g clip-path="url(#growthClip)"><use href="#mascot-qumayr" xlink:href="#mascot-qumayr"/></g>
+            </svg>
+          </div>
+          <div class="growth-text">
+            <div class="growth-pct" id="growthPct">٠٪</div>
+            <p>كلّما حُفظت آيات أكثر، اكتمل «ضوء الحفظ» — <span id="growthCount">٠ من ٠</span> آية.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card glass-card" id="installCard" data-grp="device">
+        <h3>تثبيت التطبيق</h3>
+        <p class="muted" id="installDesc" style="margin:0 0 12px;">ثبّت «أثر» على شاشة جوال الطفل الرئيسية ليفتح كأي تطبيق عادي، بضغطة واحدة وبلا متصفح.</p>
+        <button class="pill-btn shine-sweep" id="btnInstallApp" style="width:100%;justify-content:center;">أضف إلى الشاشة الرئيسية</button>
+      </div>
+
+      <div data-grp="child" data-sub="rep" class="section-card">
+        <h3>عدد مرات التكرار</h3>
+        <div class="repeat-options" id="repeatOptions"></div>
+        <div class="pin-change-row" style="margin-top:10px;">
+          <input type="number" id="customRepeatInput" min="1" max="50" placeholder="عدد مخصّص">
+          <button class="save-btn" id="btnApplyCustomRepeat">تطبيق</button>
+        </div>
+        <p class="muted" style="margin:8px 0 0;">اختر «∞ حتى الإيقاف» ليتكرّر الاستماع بلا حدّ حتى يضغط الطفل إيقافًا أو ينتقل للآية التالية بنفسه.</p>
+      </div>
+
+      <div class="section-card" id="extraSettings" data-grp="child" data-sub="exp"></div>
+      <div class="section-card" id="extraSettings2" data-grp="child" data-sub="opt"></div>
+      <div class="section-card" id="plusDisplay" data-grp="child" data-sub="view"></div>
+      <div class="section-card" id="plusSound" data-grp="sound"></div>
+      <div class="section-card" id="plusData" data-grp="parent" data-sub="sec"></div>
+      <div class="section-card" id="profilesCard" data-grp="parent" data-sub="prof"></div>
+      <div class="section-card" id="voicesCard" data-grp="sound"></div>
+      <div class="section-card" id="offlineCard" data-grp="device"></div>
+
+      <div data-grp="parent" data-sub="sec" class="section-card">
+        <div class="row-between">
+          <h3 style="margin:0;">تغيير الرمز السري</h3>
+        </div>
+        <div class="pin-change-row">
+          <input type="text" id="newPinInput" maxlength="4" placeholder="رقم جديد من ٤ خانات" inputmode="numeric">
+          <button class="save-btn" id="btnSavePin">حفظ</button>
+        </div>
+      </div>
+
+      <div data-grp="prog" data-sub="list" class="section-card">
+        <h3>متابعة تقدّم الحفظ</h3>
+        <div id="progressList"></div>
+        <div class="prog-pager" id="progPager"></div>
+        <div class="legend">
+          <span><i style="background:#D8D3C4;"></i> لم يبدأ</span>
+          <span><i style="background:var(--gold);"></i> تم التدريب</span>
+          <span><i style="background:var(--success);"></i> تم الحفظ</span>
+          <span><i style="background:var(--review);"></i> يحتاج مراجعة</span>
+        </div>
+      </div>
+
+      <!-- تفاصيل سورة (شبكة الآيات) -->
+      <div class="section-card" id="surahDetailCard" data-grp="prog" data-sub="detail" style="display:none;">
+        <div class="row-between">
+          <h3 id="detailSurahName" style="margin:0;">—</h3>
+          <button class="back-btn" id="btnCloseDetail" style="width:32px;height:32px;font-size:14px;">✕</button>
+        </div>
+        <p class="muted">اضغط على رقم الآية لتغيير حالتها.</p>
+        <div class="ayah-status-grid" id="ayahStatusGrid"></div>
+      </div>
+
+      <div class="section-card" id="refCard" data-grp="parent" data-sub="ref">
+        <h3>مراجع الأحاديث للأهل</h3>
+        <p class="muted" style="margin:0 0 10px;">كل آية وحديث في كتب المكتبة راجعناه في هذه المراجع. للبحث والتحقق، ولا تُفتح إلا من لوحة ولي الأمر.</p>
+        <div class="ref-links">
+          <a href="https://dorar.net/hadith" target="_blank" rel="noopener noreferrer"><b>الدرر السنية</b><small>موسوعة الحديث: بحث مع حكم المحدّثين</small></a>
+          <a href="https://sunnah.com/bukhari" target="_blank" rel="noopener noreferrer"><b>صحيح البخاري</b><small>sunnah.com</small></a>
+          <a href="https://sunnah.com/muslim" target="_blank" rel="noopener noreferrer"><b>صحيح مسلم</b><small>sunnah.com</small></a>
+          <a href="https://sunnah.com/riyadussalihin" target="_blank" rel="noopener noreferrer"><b>رياض الصالحين</b><small>للإمام النووي — sunnah.com</small></a>
+          <a href="https://quran.com" target="_blank" rel="noopener noreferrer"><b>القرآن الكريم</b><small>quran.com</small></a>
+        </div>
+      </div>
+
+      <div class="section-card priv-card" data-grp="parent" data-sub="priv">
+        <h3>الخصوصية</h3>
+        <ul class="priv-list">
+          <li><b>لا تتبّع ولا حسابات.</b> لا نجمع أي بيانات عن طفلك، ولا نطلب اسمًا أو بريدًا.</li>
+          <li><b>على الجهاز فقط:</b> التقدّم، والإعدادات، وأسماء الأبناء، والرمز السري، وتسجيلات صوت الطفل. لا تُرسَل إلى أي جهة، وتُمسَح بمسح بيانات الموقع من المتصفح.</li>
+          <li><b>من خوادم خارجية عند أول استخدام:</b> صوت الآيات من <span dir="ltr">everyayah.com</span>، وخطوط المصحف وصفحاته من <span dir="ltr">cdn.jsdelivr.net</span> (ومرآتيه <span dir="ltr">fastly.jsdelivr.net</span> و<span dir="ltr">gcore.jsdelivr.net</span>) و<span dir="ltr">raw.githubusercontent.com</span>. قد تطّلع هذه الخوادم على عنوان الاتصال (IP) فقط، ثم يُحفظ ما نُزِّل على الجهاز.</li>
+          <li><b>روابط المراجع</b> لا تُفتح إلا من هنا، وبعد تأكيدك.</li>
+        </ul>
+      </div>
+
+      <div class="section-card" id="supCard" data-grp="parent" data-sub="sup">
+        <h3>معلومات الدعم</h3>
+        <p class="muted" style="margin:0 0 8px">للأهل فقط: إن واجه التطبيق مشكلة، أرسلوا هذا السطر لمن يدعمكم.</p>
+        <p class="muted" id="supErr" dir="ltr" style="margin:0;word-break:break-all;font-size:12px">—</p>
+        <button type="button" class="repeat-chip" id="supClr" style="margin-top:8px">مسح السجل</button>
+      </div>
+
+      <div class="section-card about-card" data-grp="parent" data-sub="ref">
+        <h3>عن التطبيق</h3>
+        <p class="muted">أثر — أول تطبيقات سلسلة «أثر»، لتحفيظ جزء عمّ للأطفال من عمر ٣ سنوات فما فوق.</p>
+        <p class="copyright">جميع الحقوق محفوظة © 2026 ARAFAT ALRAJHI</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="sig">ARAFAT ALRAJHI © 2026 — أثر</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="bedtimeVeil" aria-hidden="true"></div>
+<div id="sheet"><div class="sheet-card"><button class="sheet-x" id="sheetX" aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></button><div id="sheetBody"></div></div></div>
+<div id="endOverlay" role="dialog" aria-live="polite">
+  <div class="end-card">
+    <svg class="end-medal" viewBox="0 0 120 120" width="110" height="110"><use href="#badge-medal" xlink:href="#badge-medal"/></svg>
+    <h2 id="endTitle">انتهى وردنا اليوم</h2>
+    <p id="endSub">بارك الله فيك</p>
+    <button class="pill-btn shine-sweep" id="btnEndHome">العودة للرئيسية</button>
+  </div>
+</div>
+
+<script src="next/home/app.js?v=c024873c6e"></script>
+<link rel="stylesheet" href="next/home/world.css?v=c5ff002052">
+<link rel="stylesheet" href="next/home/sky.css?v=08d5f2dff0">
+<script src="next/home/sky.js?v=de05aa5462" defer></script>
+<script src="next/home/audio.js?v=c04f7bc1f7" defer></script>
+<link rel="stylesheet" href="next/home/journey.css?v=cf3543ecaa">
+<script src="next/home/journey.js?v=b97bdb032e" defer></script>
+<link rel="stylesheet" href="next/home/scene.css?v=e333d539e5">
+<script src="next/home/scene.js?v=71669afab1" defer></script>
+<script src="next/home/world.js?v=be7129370d" defer></script>
+<link rel="stylesheet" href="next/home/screens.css?v=a90ae06c69">
+<script src="next/home/screens.js?v=90d6c1a8b2" defer></script>
+<link rel="stylesheet" href="next/home/skin/home.css">
+<link rel="stylesheet" href="next/home/skin/hifz.css">
+<link rel="stylesheet" href="next/home/skin/letters.css">
+<link rel="stylesheet" href="next/home/skin/adhkar.css">
+<link rel="stylesheet" href="next/home/skin/ask.css">
+<link rel="stylesheet" href="next/home/skin/library.css">
+<link rel="stylesheet" href="next/home/skin/activities.css">
+<link rel="stylesheet" href="next/home/skin/parent.css">
+<link rel="stylesheet" href="next/home/skin/typography.css">
+<script src="next/home/skin/home.js" defer></script>
+<script src="next/home/skin/hifz.js" defer></script>
+<script src="next/home/skin/adhkar.js" defer></script>
+<script src="next/home/skin/library.js" defer></script>
+<script src="next/home/skin/activities.js" defer></script>
+<script src="next/home/fx.js?v=d39bb6dc47" defer></script>
+<link rel="stylesheet" href="next/shared/reward.css">
+<script src="next/shared/reward.js" defer></script>
+<script src="next/shared/nav.js" defer></script>
+<script>
+(function(){
+  var tabs=document.getElementById("setTabs"); if(!tabs) return; var cur;
+  var view=document.getElementById("view-dashboard");
+  var SUBS={child:[["rep","التكرار"],["exp","الجلسة"],["opt","خيارات"],["view","العرض"]],prog:[["grow","النمو"],["list","السور"]],parent:[["sec","الرمز"],["prof","الملفات"],["priv","الخصوصية"],["ref","المراجع"],["sup","دعم"]]};
+  var subCur={child:"rep",prog:"grow",parent:"sec"},subBar=document.createElement("div");
+  subBar.className="sub-tabs";subBar.setAttribute("role","tablist");subBar.setAttribute("aria-label","أقسام");
+  tabs.parentNode.insertBefore(subBar,tabs.nextSibling);
+  subBar.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;subCur[cur]=b.dataset.s;var d=document.getElementById("surahDetailCard");if(d&&b.dataset.s!=="detail")d.style.display="none";show(cur)});
+  function detailOpen(){var d=document.getElementById("surahDetailCard");return !!d&&d.style.display!=="none"&&d.style.display!==""}
+  function show(g){
+    try{localStorage.setItem("athar_set_tab",g)}catch(e){}
+    [].forEach.call(tabs.children,function(b){b.classList.toggle("on",b.dataset.g===g);b.setAttribute("role","tab");b.setAttribute("aria-selected",b.dataset.g===g?"true":"false")});
+    cur=g;
+    var list=SUBS[g]||[],sub=subCur[g]||(list[0]&&list[0][0]);
+    if(g==="prog"&&detailOpen())sub="detail";else if(sub==="detail")sub="list";
+    subBar.innerHTML="";
+    list.forEach(function(x){var b=document.createElement("button");b.type="button";b.dataset.s=x[0];b.textContent=x[1];b.setAttribute("role","tab");b.setAttribute("aria-selected",x[0]===sub?"true":"false");subBar.appendChild(b)});
+    [].forEach.call(view.querySelectorAll(":scope > *:not(.back-row):not(.set-tabs):not(.sub-tabs)"),function(c){
+      var grp=c.dataset.grp||"child",sb=c.dataset.sub||(list[0]?(g==="child"?"view":list[0][0]):"");
+      c.classList.toggle("grp-hide",grp!==g||(list.length>0&&sb!==sub))});
+    view.scrollTop=0;
+  }
+  tabs.addEventListener("click",function(e){var b=e.target.closest("button");if(b)show(b.dataset.g)});
+  var g="child"; try{g=localStorage.getItem("athar_set_tab")||"child"}catch(e){}
+  cur=g;show(g);
+  new MutationObserver(function(){show(cur)}).observe(view,{attributes:true,attributeFilter:["class"]});
+  var dc=document.getElementById("surahDetailCard");if(dc)new MutationObserver(function(){if(cur==="prog")show("prog")}).observe(dc,{attributes:true,attributeFilter:["style"]});
+  function digits(){
+    var c=document.getElementById("digitsCard"),cur="ar";
+    try{cur=localStorage.getItem("athar_num_fmt")==="en"?"en":"ar"}catch(e){}
+    c.innerHTML='<h3>شكل الأرقام</h3><div class="set-row"><div class="chips"><button data-f="ar" class="'+(cur==="ar"?"on":"")+'">١ ٢ ٣ (عربية)</button><button data-f="en" class="'+(cur==="en"?"on":"")+'">1 2 3 (إنجليزية)</button></div></div><p class="muted" style="margin:6px 0 0">يظهر في شاشة الأرقام. يُطبَّق عند فتحها.</p>';
+    c.onclick=function(e){var b=e.target.closest("button");if(!b)return;try{localStorage.setItem("athar_num_fmt",b.dataset.f)}catch(x){}digits()};
+  }
+  digits();
+  (function(){var c=document.getElementById("supCard");if(!c)return;var e=document.getElementById("supErr");
+  function r(){var t="—";try{var o=JSON.parse(localStorage.getItem("athar_last_error")||"null");if(o)t=new Date(o.t).toISOString().slice(0,16).replace("T"," ")+" | "+o.s+":"+o.l+" | "+o.m}catch(x){}e.textContent=t}
+  r();new MutationObserver(r).observe(c,{attributes:true,attributeFilter:["class"]});
+  document.getElementById("supClr").onclick=function(){try{localStorage.removeItem("athar_last_error")}catch(x){}r()}})();
+})();
+</script>
+<link rel="stylesheet" href="next/home/pathlan.css?v=edf4df7851">
+<script src="next/home/pathline.js?v=2c18c63445" defer></script>
+</body>
+</html>

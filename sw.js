@@ -17,7 +17,7 @@
    من تعديلات.
    ═══════════════════════════════════════════════════════════════ */
 
-const CACHE_VERSION = 'v144';
+const CACHE_VERSION = 'v145';
 const CACHE_NAME = 'athar-quran-u-' + CACHE_VERSION;
 // [موقع موحَّد] /valley/ تطبيق مستقلّ بعامله وذاكرته: لا نعترض أي طلب منه ولا نخزّنه
 const VALLEY_PATH = new URL('valley/', self.registration.scope).pathname;
@@ -537,6 +537,7 @@ self.addEventListener('fetch', function(event){
   if(req.method !== 'GET') return;
   var url = new URL(req.url);
   if(url.origin === self.location.origin && url.pathname.indexOf(VALLEY_PATH) === 0) return;
+  if(url.origin === self.location.origin && url.pathname.indexOf('/preview/') !== -1) return; // نسخة الاختبار المعزولة لها عامل خدمة خاص
   // صوتيات الآيات: تُخدَم من الذاكرة إن كانت محفوظة (مع دعم طلبات Range
   // التي يرسلها مشغّل الصوت)، وإلا تمرّ للشبكة كما هي.
   if(url.hostname === 'everyayah.com'){

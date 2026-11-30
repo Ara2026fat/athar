@@ -1,0 +1,324 @@
+/* أثر — إعادة التصميم · الوكيل 8: المسابقات، القاعدة النورانية، ألعاب الدماغ، بطاقة الإنجاز، الشهادة.
+   كل القواعد مقيّدة بحاويات هذا المجال: #view-quiz / #view-noor / #view-brain / .wg.ge / #endOverlay / #sheet .cert-wrap.
+   يُحمَّل بعد screens.css. المتغيّرات من tokens.css مع قيم احتياطية. ARAFAT ALRAJHI © 2026 */
+
+:root{
+  --a8-ink:var(--at-ink,#1f2a44);
+  --a8-paper:var(--at-paper,#fffaf0);
+  --a8-night:var(--at-night,#121a41);
+  --a8-dawn:var(--at-dawn,#ffd9a0);
+  --a8-leaf:var(--at-leaf,#2e8b57);
+  --a8-leaf-deep:var(--at-leaf-deep,#1f6f4a);
+  --a8-gold:var(--at-gold,#e0a800);
+  --a8-sky:var(--at-sky,#62b6f6);
+  --a8-r1:var(--at-r1,12px);
+  --a8-r2:var(--at-r2,20px);
+  --a8-r3:var(--at-r3,28px);
+  --a8-sh1:var(--at-sh1,0 2px 8px rgba(31,42,68,.10));
+  --a8-sh2:var(--at-sh2,0 10px 28px rgba(31,42,68,.16));
+  --a8-ease:var(--at-ease,cubic-bezier(.2,.8,.2,1));
+}
+
+/* ============================================================
+   1) المسابقات — «ساحة التحدّي»: رايات على حبل + تذاكر
+   ============================================================ */
+#view-quiz{--qz:#1f6f4a;--qz-soft:#e3f1e8}
+#view-quiz:has(#quizSeg .seg-btn:nth-child(2).active){--qz:#2b6cb0;--qz-soft:#e4eefa}
+#view-quiz:has(#quizSeg .seg-btn:nth-child(3).active){--qz:#8a5c00;--qz-soft:#fbf0d6}
+#view-quiz:has(#quizSeg .seg-btn:nth-child(4).active){--qz:#a23b55;--qz-soft:#fbe6ea}
+#view-quiz:has(#quizSeg .seg-btn:nth-child(5).active){--qz:#2d3a7a;--qz-soft:#e6e9fa}
+#view-quiz:has(#quizSeg .seg-btn:nth-child(6).active){--qz:#1f6a70;--qz-soft:#e0f1f2}
+
+/* الحبل والرايات */
+html #view-quiz .browse-head #quizSeg{
+  position:relative;display:flex;flex-wrap:nowrap;align-items:flex-start;gap:5px;
+  padding:20px 2px 0;margin:2px 0 0;background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
+html #view-quiz #quizSeg::before{
+  content:"";position:absolute;left:0;right:0;top:4px;height:16px;pointer-events:none;
+  border-bottom:3px solid rgba(31,42,68,.55);border-radius:0 0 50% 50%/0 0 100% 100%}
+html #view-quiz #quizSeg .seg-btn{
+  flex:1 1 0;min-width:0;min-height:72px;padding:9px 1px 16px;margin:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  background:var(--a8-paper);color:var(--a8-ink);border:0;border-radius:4px 4px 0 0;
+  clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%);
+  box-shadow:inset 0 6px 0 var(--f,var(--a8-leaf));
+  font:800 15px/1.1 "Tajawal","Baloo Bhaijan 2",sans-serif;text-shadow:none;
+  transition:transform 200ms var(--a8-ease),min-height 200ms var(--a8-ease),background-color 200ms var(--a8-ease)}
+html #view-quiz #quizSeg .seg-btn:nth-child(1){--f:#1f6f4a}
+html #view-quiz #quizSeg .seg-btn:nth-child(2){--f:#2b6cb0}
+html #view-quiz #quizSeg .seg-btn:nth-child(3){--f:#c78a00}
+html #view-quiz #quizSeg .seg-btn:nth-child(4){--f:#a23b55}
+html #view-quiz #quizSeg .seg-btn:nth-child(5){--f:#2d3a7a}
+html #view-quiz #quizSeg .seg-btn:nth-child(6){--f:#1f6a70}
+html #view-quiz #quizSeg .seg-btn .seg-ic{
+  width:30px;height:30px;margin-top:4px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+html #view-quiz #quizSeg .seg-btn .seg-ic svg{width:20px;height:20px}
+html #view-quiz #quizSeg .seg-btn .seg-tx{font-size:15px;white-space:nowrap;color:inherit}
+html #view-quiz #quizSeg .seg-btn.active{
+  background:var(--f);color:#fff;min-height:82px;transform:translateY(4px);box-shadow:none}
+html #view-quiz #quizSeg .seg-btn:active{transform:translateY(2px) scale(.97)}
+html #view-quiz #quizSeg .seg-btn:focus-visible{outline:3px solid var(--a8-gold);outline-offset:-3px}
+
+/* سطر الوصف تحت الرايات */
+html #view-quiz .door-intro{display:block;margin:16px 16px 6px;padding:0;text-align:start}
+html #view-quiz .door-intro h1{display:none}
+html #view-quiz .door-intro p#quizSub{
+  margin:0;padding-inline-start:12px;border-inline-start:5px solid var(--qz);
+  font:700 17px/1.5 "Tajawal",sans-serif;color:var(--a8-ink)}
+
+/* التذاكر */
+html #view-quiz #quizBody{display:flex;flex-direction:column;gap:14px;padding:8px 14px 28px;grid-template-columns:none}
+html #view-quiz #quizBody>.choice-tile{
+  all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:row;align-items:stretch;
+  width:100%;min-height:92px;cursor:pointer;overflow:hidden;border-radius:var(--a8-r2);
+  background:linear-gradient(rgba(31,42,68,.12),rgba(31,42,68,.12)) bottom/100% 3px no-repeat,var(--a8-paper);
+  color:var(--a8-ink);text-align:start;-webkit-tap-highlight-color:transparent;
+  -webkit-mask:radial-gradient(circle 9px at calc(100% - 88px) 0,#0000 97%,#000),radial-gradient(circle 9px at calc(100% - 88px) 100%,#0000 97%,#000);
+  -webkit-mask-composite:source-in;
+  mask:radial-gradient(circle 9px at calc(100% - 88px) 0,#0000 97%,#000),radial-gradient(circle 9px at calc(100% - 88px) 100%,#0000 97%,#000);
+  mask-composite:intersect;
+  transition:transform 180ms var(--a8-ease),background-color 180ms var(--a8-ease)}
+html #view-quiz #quizBody>.choice-tile::before{
+  all:unset;content:"";position:absolute;right:88px;top:14px;bottom:14px;width:0;border-right:3px dotted rgba(31,42,68,.25)}
+html #view-quiz #quizBody>.choice-tile::after{display:none}
+html #view-quiz #quizBody>.choice-tile:active{transform:translateY(2px)}
+html #view-quiz #quizBody>.choice-tile:focus-visible{outline:3px solid var(--qz);outline-offset:2px}
+html #view-quiz #quizBody>.choice-tile .choice-icon{
+  all:unset;box-sizing:border-box;flex:none;width:88px;display:grid;place-items:center;background:var(--qz)}
+html #view-quiz #quizBody>.choice-tile .choice-icon .sc-ie{
+  width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;margin:0;
+  box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+html #view-quiz #quizBody>.choice-tile .choice-icon .sc-ie svg{width:30px;height:30px;filter:none}
+html #view-quiz #quizBody>.choice-tile .choice-txt{
+  all:unset;box-sizing:border-box;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:12px 18px 14px 6px}
+html #view-quiz #quizBody>.choice-tile .ct1{
+  all:unset;display:block;font:800 20px/1.25 "Baloo Bhaijan 2","Tajawal",sans-serif;color:var(--a8-ink)!important;text-shadow:none!important}
+html #view-quiz #quizBody>.choice-tile .ct2{
+  all:unset;display:block;font:500 14px/1.5 "Tajawal",sans-serif;color:var(--a8-ink)!important;opacity:.8;text-shadow:none!important}
+html #view-quiz #quizBody>.choice-tile .choice-chev{
+  all:unset;flex:none;align-self:center;width:24px;height:24px;margin-inline-end:12px;display:block}
+html #view-quiz #quizBody>.choice-tile .choice-chev path{stroke:var(--qz);stroke-width:3.2}
+
+/* ============================================================
+   2) القاعدة النورانية — «كرّاسة وطريق»
+   ============================================================ */
+#view-noor{
+  background-color:var(--a8-paper);
+  background-image:linear-gradient(transparent 33px,rgba(46,139,87,.13) 34px,transparent 35px);
+  background-size:100% 34px;
+  min-height:calc(100dvh - 40px);padding-bottom:28px}
+html #view-noor .door-intro{display:block;margin:6px 16px 4px;padding:0}
+html #view-noor .door-intro h1{display:none}
+html #view-noor #noorSub{
+  margin:0;padding:6px 12px;display:inline-block;background:var(--a8-paper);border-radius:var(--a8-r1);
+  font:700 16px/1.5 "Tajawal",sans-serif;color:var(--a8-ink)}
+
+html #view-noor #noorBody{display:flex;flex-direction:column;gap:0;padding:6px 14px 8px;grid-template-columns:none}
+html #view-noor #noorBody>*{grid-column:auto}
+
+/* الأزرار الرئيسية في الكرّاسة */
+html #view-noor #noorBody>.pill-btn{
+  all:unset;box-sizing:border-box;display:flex!important;align-items:center;justify-content:center;
+  width:100%;min-height:60px;margin:6px 0 16px!important;padding:12px 20px!important;border-radius:var(--a8-r2);cursor:pointer;
+  background:var(--a8-leaf-deep);color:#fff;box-shadow:0 5px 0 #14503a;
+  font:800 20px/1.3 "Baloo Bhaijan 2","Tajawal",sans-serif!important;text-align:center;
+  transition:transform 160ms var(--a8-ease),box-shadow 160ms var(--a8-ease)}
+html #view-noor #noorBody>.pill-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #14503a}
+html #view-noor #noorBody>.pill-btn:focus-visible{outline:3px solid var(--a8-gold);outline-offset:3px}
+
+/* الطريق: عُقدة + بطاقة */
+html #view-noor #noorBody>.choice-tile{
+  all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:row;align-items:center;gap:12px;
+  width:100%;min-height:78px;padding:9px 0;cursor:pointer;color:var(--a8-ink);text-align:start;
+  -webkit-tap-highlight-color:transparent;transition:transform 180ms var(--a8-ease)}
+html #view-noor #noorBody>.choice-tile::before{display:none}
+html #view-noor #noorBody>.choice-tile::after{
+  all:unset;content:"";position:absolute;right:25px;top:0;bottom:0;width:3px;
+  background:repeating-linear-gradient(to bottom,var(--a8-leaf) 0 7px,transparent 7px 13px);opacity:.85}
+html #view-noor #noorBody>.pill-btn + .choice-tile::after,
+html #view-noor #noorBody>.choice-tile:first-child::after{top:50%}
+html #view-noor #noorBody>.choice-tile:not(:has(+ .choice-tile))::after{bottom:50%}
+html #view-noor #noorBody>.choice-tile.locked::after{background:repeating-linear-gradient(to bottom,#9aa3b5 0 4px,transparent 4px 11px);opacity:.7}
+html #view-noor #noorBody>.choice-tile:active{transform:translateY(2px)}
+html #view-noor #noorBody>.choice-tile:focus-visible{outline:3px solid var(--a8-leaf-deep);outline-offset:2px;border-radius:var(--a8-r2)}
+
+html #view-noor #noorBody>.choice-tile .choice-icon{
+  all:unset;box-sizing:border-box;position:relative;z-index:2;flex:none;width:52px;height:52px;border-radius:50%;
+  display:grid;place-items:center;background:#fff;border:3px solid var(--a8-leaf);
+  font:800 20px/1 "Baloo Bhaijan 2","Tajawal",sans-serif!important;color:var(--a8-ink)!important}
+html #view-noor #noorBody>.choice-tile .choice-icon .sc-ie{width:28px;height:28px;margin:0;display:block}
+html #view-noor #noorBody>.choice-tile .choice-icon .sc-ie svg{width:100%;height:100%;filter:none}
+html #view-noor #noorBody>.choice-tile.locked .choice-icon{border:3px dashed #9aa3b5;background:#f3f1ea}
+html #view-noor #noorBody>.choice-tile:has(.sc-bd b[style*="100%"]) .choice-icon{background:var(--a8-dawn);border-color:var(--a8-gold)}
+
+html #view-noor #noorBody>.choice-tile .choice-txt{
+  all:unset;box-sizing:border-box;flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;
+  padding:10px 14px;background:#fff;border:2px solid rgba(46,139,87,.4);border-radius:var(--a8-r2);box-shadow:var(--a8-sh1)}
+html #view-noor #noorBody>.choice-tile.locked .choice-txt{background:rgba(255,255,255,.7);border:2px dashed rgba(31,42,68,.3);box-shadow:none}
+html #view-noor #noorBody>.choice-tile .ct1{
+  all:unset;display:block;font:800 17px/1.35 "Baloo Bhaijan 2","Tajawal",sans-serif;color:var(--a8-ink)!important;text-shadow:none!important}
+html #view-noor #noorBody>.choice-tile .ct2{
+  all:unset;display:block;font:500 13.5px/1.5 "Tajawal",sans-serif;color:var(--a8-ink)!important;opacity:.82;text-shadow:none!important}
+html #view-noor #noorBody>.choice-tile .choice-chev{display:none}
+html #view-noor #noorBody>.choice-tile .sc-bd{
+  all:unset;display:flex;align-items:center;gap:10px;margin-top:2px;font:700 13px/1 "Tajawal",sans-serif;color:var(--a8-ink)!important;white-space:nowrap;
+  background:none;border:0;box-shadow:none}
+html #view-noor #noorBody>.choice-tile .sc-bd i{display:block!important;flex:1;height:8px;border-radius:99px;background:rgba(31,42,68,.12);overflow:hidden}
+html #view-noor #noorBody>.choice-tile .sc-bd i b{display:block;height:100%;width:var(--p,0%);border-radius:99px;background:linear-gradient(90deg,var(--a8-leaf),var(--a8-gold))}
+html #view-noor #noorBody>.choice-tile .sc-lamp{
+  position:absolute;left:12px;top:50%;margin-top:-14px;width:28px;height:28px;right:auto;opacity:.85;z-index:3}
+html #view-noor #noorBody>.choice-tile.locked .choice-txt{padding-left:46px}
+
+/* أزرار ثانوية */
+html #view-noor #noorBody>.lq-say{
+  all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+  width:100%;min-height:52px;margin:12px 0 0!important;padding:8px 18px;cursor:pointer;border-radius:var(--a8-r2);
+  background:var(--a8-paper);border:2.5px solid var(--a8-leaf-deep);color:var(--a8-leaf-deep);
+  font:800 17px/1.3 "Baloo Bhaijan 2","Tajawal",sans-serif;text-align:center;
+  transition:transform 160ms var(--a8-ease),background-color 160ms var(--a8-ease)}
+html #view-noor #noorBody>.lq-say:active{transform:translateY(2px);background:#e8f3ec}
+html #view-noor #noorBody>.lq-say:focus-visible{outline:3px solid var(--a8-gold);outline-offset:2px}
+
+/* الدرس: اللوح الأخضر */
+html #view-noor #noorBody>.us-text{
+  margin:8px 0 12px;padding:18px 18px 20px;text-align:start;border-radius:var(--a8-r2);
+  background:#17503a;color:var(--a8-paper);border:7px solid #b98a4b;box-shadow:var(--a8-sh2),inset 0 0 0 2px rgba(255,255,255,.12);
+  font:500 19px/1.95 "Tajawal",sans-serif}
+html #view-noor #noorBody>.us-text b{font:800 24px/1.5 "Baloo Bhaijan 2","Tajawal",sans-serif;color:var(--a8-dawn)}
+html #view-noor #noorBody>.lq-opts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:14px 0}
+
+/* بطاقات الحروف (للدروس والاختبار) */
+html #view-noor #noorBody .letter-tile.noor-it{
+  all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-width:96px;min-height:96px;padding:8px 12px 12px;cursor:pointer;aspect-ratio:auto;
+  background:#fff;color:var(--a8-ink);border:2.5px solid rgba(31,42,68,.18);border-bottom:8px solid var(--c,var(--a8-leaf));
+  border-radius:var(--a8-r2);box-shadow:var(--a8-sh1);text-align:center;-webkit-tap-highlight-color:transparent;
+  transition:transform 160ms var(--a8-ease),border-color 160ms var(--a8-ease),background-color 160ms var(--a8-ease)}
+html #view-noor #noorBody .letter-tile.noor-it .lt-ch{color:var(--a8-ink)!important;text-shadow:none!important;font-weight:700}
+html #view-noor #noorBody .letter-tile.noor-it small{font:700 13px/1.3 "Tajawal",sans-serif;color:var(--a8-ink)!important;opacity:.8}
+html #view-noor #noorBody .letter-tile.noor-it:active{transform:translateY(3px)}
+html #view-noor #noorBody .letter-tile.noor-it:focus-visible{outline:3px solid var(--a8-leaf-deep);outline-offset:3px}
+html #view-noor #noorBody .letter-tile.noor-ay{width:100%;flex-direction:row;justify-content:center}
+html #view-noor #noorBody .letter-tile.noor-it.ok{background:#e4f4ea;border-color:var(--at-ok,#1f8a4c);border-bottom-color:var(--at-ok,#1f8a4c);outline:0}
+html #view-noor #noorBody .letter-tile.noor-it.bad{background:#fbeaea;border-color:var(--at-bad,#b3382c);border-style:dashed;border-bottom-color:var(--at-bad,#b3382c);filter:none;opacity:1}
+html #view-noor #noorBody .letter-tile.noor-it.bad::after{display:none}
+
+/* نصيحة ولي الأمر: ملصقة على الورق */
+html #view-noor #noorBody>.us-parent{
+  margin:14px 0 0;padding:12px 14px;border-radius:var(--a8-r1);background:#fff7de;border:2px dashed var(--a8-gold);
+  color:var(--a8-ink);text-align:start;font:500 14px/1.8 "Tajawal",sans-serif}
+html #view-noor #noorBody>.us-parent b{display:block;font:800 15px/1.4 "Baloo Bhaijan 2","Tajawal",sans-serif;color:#7a5600}
+
+/* «جرّب نفسك» ذهبي: الدعوة الأساسية داخل الدرس */
+html #view-noor #noorBody>.us-text ~ .pill-btn,
+html #view-noor #noorBody>.lq-opts ~ .pill-btn{background:var(--a8-gold);color:var(--a8-ink);box-shadow:0 5px 0 #a47700}
+html #view-noor #noorBody>.us-text ~ .pill-btn:active,
+html #view-noor #noorBody>.lq-opts ~ .pill-btn:active{box-shadow:0 1px 0 #a47700}
+html #view-noor #noorBody>.lq-q{
+  margin:14px 0 6px;text-align:center;font:800 26px/1.4 "Baloo Bhaijan 2","Tajawal",sans-serif;color:var(--a8-ink)}
+
+/* حركات القواعد: رمز بديل عن أيقونة النغمة (يضعه skin/activities.js) */
+.a8-hk{display:block;width:100%;height:100%}
+
+/* ============================================================
+   3) ألعاب الدماغ — «ليل الفوانيس»
+   ============================================================ */
+#view-brain{
+  background:
+    radial-gradient(1.5px 1.5px at 14% 18%,rgba(255,217,160,.9) 98%,transparent),
+    radial-gradient(1.5px 1.5px at 78% 12%,rgba(255,217,160,.8) 98%,transparent),
+    radial-gradient(2px 2px at 88% 46%,rgba(255,255,255,.7) 98%,transparent),
+    radial-gradient(1.5px 1.5px at 8% 62%,rgba(255,255,255,.6) 98%,transparent),
+    radial-gradient(1.5px 1.5px at 62% 84%,rgba(255,217,160,.7) 98%,transparent),
+    radial-gradient(ellipse at 50% -10%,#2a3a8a,transparent 60%),
+    var(--a8-night);
+  color:#f4f1ff;min-height:calc(100dvh - 40px);padding-bottom:28px}
+html #view-brain .sc-title .sc-tt,html #view-brain .sc-tt{color:var(--a8-dawn);text-shadow:none}
+html #view-brain .br-title{margin:10px 0 2px;color:var(--a8-dawn);font:800 28px/1.3 "Baloo Bhaijan 2","Tajawal",sans-serif}
+html #view-brain .br-msg{color:#dfe6ff;font:700 18px/1.6 "Tajawal",sans-serif}
+html #view-brain .br-msg.win{color:var(--a8-dawn);font:800 26px/1.4 "Baloo Bhaijan 2","Tajawal",sans-serif}
+html #view-brain .dots-prog i{background:rgba(255,255,255,.22)}
+html #view-brain .dots-prog i.on{background:var(--a8-gold)}
+html #view-brain .dots-prog i.cur{background:var(--a8-dawn);box-shadow:0 0 0 3px rgba(255,217,160,.3)}
+
+/* فوانيس الذاكرة */
+html #view-brain .br-lamp{
+  border-radius:30px;border:3px solid rgba(255,217,160,.55);opacity:.5;
+  box-shadow:inset 0 0 0 5px rgba(18,26,65,.45);transition:transform 180ms var(--a8-ease),opacity 180ms var(--a8-ease),box-shadow 180ms var(--a8-ease)}
+html #view-brain .br-lamp.lit{opacity:1;transform:scale(1.05);border-color:var(--a8-dawn);box-shadow:0 0 34px 10px var(--c),inset 0 0 0 5px rgba(255,255,255,.35)}
+html #view-brain .br-lamp:focus-visible{outline:3px solid var(--a8-dawn);outline-offset:4px}
+/* أزواج متطابقة */
+html #view-brain .br-card{
+  border:3px solid var(--a8-dawn);border-radius:var(--a8-r1);color:var(--a8-dawn);
+  background:radial-gradient(circle at 50% 40%,#34479d,#222f73);box-shadow:var(--a8-sh1);font:800 30px/1 "Baloo Bhaijan 2","Tajawal",sans-serif}
+html #view-brain .br-card.up,html #view-brain .br-card.ok{background:var(--a8-paper);color:var(--a8-ink);border-color:var(--a8-paper)}
+html #view-brain .br-card.ok{box-shadow:0 0 0 4px var(--at-ok,#1f8a4c)}
+/* من لا يشبه */
+html #view-brain .br-opt{
+  width:80px;height:80px;border:3px solid var(--a8-dawn);border-radius:var(--a8-r2);background:var(--a8-paper);box-shadow:var(--a8-sh1)}
+html #view-brain .br-opt.good{background:#e4f4ea;box-shadow:0 0 0 4px var(--at-ok,#1f8a4c)}
+/* طريق الكنز */
+html #view-brain .br-grid{background:rgba(255,217,160,.18);border:2px solid rgba(255,217,160,.5);border-radius:var(--a8-r2);padding:6px}
+html #view-brain .br-cell{background:var(--a8-paper);border-radius:var(--a8-r1)}
+html #view-brain .br-prog{color:#dfe6ff}
+html #view-brain .br-prog span{background:var(--a8-paper);color:var(--a8-ink);box-shadow:none}
+html #view-brain .br-arrow{
+  width:66px;height:58px;border:3px solid var(--a8-dawn);border-radius:var(--a8-r1);background:var(--a8-paper);box-shadow:var(--a8-sh1)}
+html #view-brain .br-arrow:focus-visible{outline:3px solid var(--a8-dawn);outline-offset:3px}
+/* أزرار الخروج والتحكّم على الليل */
+html #view-brain .lq-say,html #view-brain .pill-btn,html #view-brain .mini-btn{
+  all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:52px;min-width:84px;
+  margin:10px 3px 0;padding:8px 14px;border-radius:99px;cursor:pointer;
+  background:rgba(255,255,255,.08);border:2.5px solid var(--a8-dawn);color:var(--a8-dawn);
+  font:800 17px/1.2 "Baloo Bhaijan 2","Tajawal",sans-serif;text-align:center;text-shadow:none;
+  transition:transform 160ms var(--a8-ease),background-color 160ms var(--a8-ease)}
+html #view-brain .pill-btn{background:var(--a8-gold);color:var(--a8-ink);border-color:var(--a8-gold)}
+html #view-brain .lq-say:active,html #view-brain .pill-btn:active{transform:translateY(2px)}
+html #view-brain .lq-say:focus-visible,html #view-brain .pill-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* ============================================================
+   4) بطاقة الإنجاز — الوسام (مشتركة بين كل الأنشطة)
+   ============================================================ */
+.wg.ge{
+  position:relative;isolation:isolate;overflow:hidden;margin:14px 8px 8px;padding:22px 16px 20px;
+  border-radius:var(--a8-r3);background:radial-gradient(ellipse at 50% 0%,#2a3a8a,var(--a8-night) 70%);
+  color:#f4f1ff;box-shadow:var(--a8-sh2)}
+.wg.ge::before{
+  content:"";position:absolute;z-index:-1;left:50%;top:-30px;width:340px;height:340px;margin-left:-170px;pointer-events:none;opacity:.22;
+  background:repeating-conic-gradient(from 0deg,var(--a8-dawn) 0 7deg,transparent 7deg 20deg);
+  -webkit-mask:radial-gradient(circle,#000 0,transparent 68%);mask:radial-gradient(circle,#000 0,transparent 68%);
+  animation:a8Rays 40s linear infinite}
+@keyframes a8Rays{to{transform:rotate(360deg)}}
+.wg.ge .ge-title{margin:4px 0 4px;color:var(--a8-dawn);font:800 34px/1.35 "Baloo Bhaijan 2","Tajawal",sans-serif}
+.wg.ge .ge-sub{margin:0 0 10px;color:#dfe6ff;font:500 17px/1.8 "Tajawal",sans-serif}
+.wg.ge .ge-stars{gap:8px;margin:10px 0 6px}
+.wg.ge .ge-stars svg{width:68px;height:68px}
+.wg.ge .ge-stars .st-f{fill:rgba(255,255,255,.14);stroke:rgba(255,255,255,.4);stroke-width:1.6}
+.wg.ge .ge-stars svg.on .st-f{fill:var(--a8-gold);stroke:var(--a8-dawn);filter:drop-shadow(0 0 8px rgba(255,217,160,.7))}
+.wg.ge .ge-add{
+  display:inline-block;min-height:0;margin-top:10px;padding:6px 18px;border-radius:99px;background:var(--a8-dawn);color:var(--a8-ink);
+  font:800 17px/1.5 "Tajawal",sans-serif}
+.wg.ge .ge-add:empty{display:none}
+.wg.ge .ps-lesson{margin:12px 0 4px;background:var(--a8-paper);color:var(--a8-ink);border:0;text-align:start}
+.wg.ge .ps-lesson small{color:#6a5a2a}
+@media (prefers-reduced-motion:reduce){.wg.ge::before{animation:none}}
+
+/* غطاء نهاية الورد */
+#endOverlay .end-card h2{color:var(--a8-dawn);font-family:"Baloo Bhaijan 2","Tajawal",sans-serif}
+#endOverlay #btnEndHome{min-height:56px}
+
+/* ============================================================
+   5) شهادة المواظبة — إطار ورقي حول اللوحة المرسومة
+   ============================================================ */
+#sheet .cert-wrap{padding:10px;border-radius:var(--a8-r2);background:var(--a8-paper);border:3px solid var(--a8-gold);box-shadow:var(--a8-sh1)}
+#sheet .cert-canvas{border-radius:var(--a8-r1);box-shadow:none;border:2px solid rgba(224,168,0,.5)}
+#sheet .cert-actions .pill-btn{min-height:56px;padding:10px 28px;border-radius:99px;background:var(--a8-leaf-deep);color:#fff;
+  font:800 18px/1.2 "Baloo Bhaijan 2","Tajawal",sans-serif}
+
+/* ============================================================
+   حركة أقل عند الطلب
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  html #view-quiz #quizSeg .seg-btn,html #view-quiz #quizBody>.choice-tile,html #view-noor #noorBody>.choice-tile,
+  html #view-noor #noorBody .letter-tile.noor-it,html #view-brain .br-lamp{transition:none}
+}

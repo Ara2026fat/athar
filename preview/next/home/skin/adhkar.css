@@ -1,0 +1,171 @@
+/* أذكاري الصغيرة: «السكينة». سماءٌ هادئة تتبدّل مع وقت اليوم، وقبّة المحراب لذكر اليوم، وقناديل صغيرة للأذكار.
+   كل القواعد مقيّدة بـ #view-adhkar وببطاقة الذكر #sheet (.dk-panel) فقط. لا نصّ يُعدَّل ولا صوت يُمسّ.
+   الوقت: html[data-adk-time] = dawn | day | dusk | night (يضبطه adhkar.js؛ دونه يبقى «النهار»). */
+
+/* ---------- متغيّرات الوقت (النهار افتراضي) ---------- */
+html{
+  --adk-sky1:#bfe3fa; --adk-sky2:#e6f3fb; --adk-paper:var(--at-paper,#fffaf0);
+  --adk-fg:var(--at-ink,#1f2a44); --adk-fg2:#46506b;
+  --adk-chip:rgba(255,255,255,.86); --adk-line:rgba(31,42,68,.14);
+  --adk-dome1:#2f78b7; --adk-dome2:#1f5f94; --adk-dome-fg:#fff;
+  --adk-orb:#ffe27a; --adk-orb-glow:rgba(255,226,122,.55);
+  --adk-card:#fffbef; --adk-gold:var(--at-gold,#e0a800); --adk-leaf:var(--at-leaf-deep,#1f6f4a);
+  --adk-seg:rgba(255,255,255,.62); --adk-seg-fg:var(--at-ink,#1f2a44);
+  --adk-star:0;
+}
+html[data-adk-time="dawn"]{
+  --adk-sky1:var(--at-dawn,#ffd9a0); --adk-sky2:#ffeccf; --adk-paper:#fff8ec;
+  --adk-dome1:#ffcf86; --adk-dome2:#ffe9bf; --adk-dome-fg:var(--at-ink,#1f2a44);
+  --adk-orb:#ffb347; --adk-orb-glow:rgba(255,179,71,.5);
+}
+html[data-adk-time="dusk"]{
+  --adk-sky1:#cbc0f0; --adk-sky2:#f9d9d0; --adk-paper:#fff4ea;
+  --adk-dome1:#4f4699; --adk-dome2:#7a4f8d; --adk-dome-fg:#fff;
+  --adk-orb:#ff9d7a; --adk-orb-glow:rgba(255,157,122,.5);
+}
+html[data-adk-time="night"]{
+  --adk-sky1:var(--at-night,#121a41); --adk-sky2:#1b2757; --adk-paper:#202c62;
+  --adk-fg:#fff6e0; --adk-fg2:#cfd6f2;
+  --adk-chip:rgba(255,255,255,.09); --adk-line:rgba(255,255,255,.2);
+  --adk-dome1:#2c3b86; --adk-dome2:#3b4c9c; --adk-dome-fg:#fff;
+  --adk-orb:#fff1c2; --adk-orb-glow:rgba(255,241,194,.38);
+  --adk-card:#1d2759;
+  --adk-seg:rgba(255,255,255,.1); --adk-seg-fg:#fff6e0;
+  --adk-star:1;
+}
+
+/* ---------- خلفية الشاشة: السماء تنساب إلى ورق دافئ ---------- */
+html:has(#view-adhkar.active),html:has(#view-adhkar.active) body{
+  background:linear-gradient(180deg,var(--adk-sky1) 0,var(--adk-sky2) 260px,var(--adk-paper) 620px) fixed,var(--adk-paper);
+}
+html #view-adhkar.view{position:relative;color:var(--adk-fg)}
+/* نجوم هادئة (ليلًا وفجرًا فقط) */
+html #view-adhkar.view::before{content:"";position:absolute;inset-inline:0;top:-4px;height:230px;pointer-events:none;opacity:var(--adk-star);z-index:0;
+  background:
+    radial-gradient(1.6px 1.6px at 12% 22%,#fff 98%,transparent),radial-gradient(1.2px 1.2px at 27% 60%,#fff 98%,transparent),
+    radial-gradient(1.8px 1.8px at 41% 14%,#ffe9a8 98%,transparent),radial-gradient(1.2px 1.2px at 58% 48%,#fff 98%,transparent),
+    radial-gradient(1.6px 1.6px at 73% 20%,#fff 98%,transparent),radial-gradient(1.2px 1.2px at 88% 56%,#ffe9a8 98%,transparent),
+    radial-gradient(1.4px 1.4px at 94% 12%,#fff 98%,transparent),radial-gradient(1.2px 1.2px at 6% 70%,#fff 98%,transparent)}
+html #view-adhkar.view>*{position:relative;z-index:1}
+/* سحب الخلفية العامة لا تناسب الليل */
+html[data-adk-time="night"] #app:has(#view-adhkar.active)::before{opacity:0}
+
+/* ---------- الرأس والتبويبان ---------- */
+html #view-adhkar.view .sc-title{color:var(--adk-fg);text-shadow:none}
+html #view-adhkar.view .back-btn{border:2px solid var(--adk-line);box-shadow:var(--at-sh1,0 2px 8px rgba(31,42,68,.10))}
+html #view-adhkar.view .seg{background:var(--adk-seg);border:1.5px solid var(--adk-line);box-shadow:none;border-radius:var(--at-r3,28px);padding:5px;gap:6px}
+html #view-adhkar.view .seg-btn{min-height:56px;border-radius:calc(var(--at-r3,28px) - 5px);color:var(--adk-seg-fg);background:none;box-shadow:none;text-shadow:none;
+  transition:background .25s var(--at-ease,cubic-bezier(.2,.8,.2,1)),color .25s}
+html #view-adhkar.view .seg-btn.active{background:var(--adk-leaf);color:#fff;box-shadow:var(--at-sh1,0 2px 8px rgba(31,42,68,.10))}
+
+/* ---------- ذكر اليوم: قبّة المحراب ---------- */
+html #view-adhkar.view .adk-hero{position:relative;overflow:hidden;flex-direction:column;justify-content:flex-end;gap:2px;text-align:center;min-height:150px;
+  margin-top:4px;padding:20px 20px 12px;border:0;border-radius:96px 96px var(--at-r2,20px) var(--at-r2,20px)/84px 84px var(--at-r2,20px) var(--at-r2,20px);
+  background:radial-gradient(120% 70% at 50% 0,var(--adk-orb-glow),transparent 62%),linear-gradient(180deg,var(--adk-dome1),var(--adk-dome2));
+  color:var(--adk-dome-fg);box-shadow:var(--at-sh2,0 10px 28px rgba(31,42,68,.16)),inset 0 0 0 2px rgba(255,255,255,.28)}
+html #view-adhkar.view .adk-hero,html #view-adhkar.view .adk-hero *{color:var(--adk-dome-fg);text-shadow:none}
+html #view-adhkar.view .adk-hero::before{content:"";position:absolute;inset:9px 9px auto;height:62px;border-radius:84px 84px 0 0;border:1.5px solid rgba(255,255,255,.35);border-bottom:0;pointer-events:none}
+html #view-adhkar.view .adk-hero:active{transform:scale(.98)}
+html #view-adhkar.view .adk-hero-e{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 4px;border-radius:50%;animation:none;
+  background:rgba(255,255,255,.2);box-shadow:0 0 0 7px rgba(255,255,255,.1),0 0 26px var(--adk-orb-glow)}
+html #view-adhkar.view .adk-hero-e:has(.sc-ie){width:56px;height:56px;padding:10px}
+html #view-adhkar.view .adk-hero-t{width:100%}
+html #view-adhkar.view .adk-hero-t b{font-size:22px;line-height:1.4}
+html #view-adhkar.view .adk-hero-t small{font-size:14px;font-weight:700;opacity:.95}
+html #view-adhkar.view .adk-hero-t small:first-child{display:inline-block;margin-bottom:2px;padding:1px 14px;border-radius:99px;background:rgba(255,255,255,.2);font-size:13px}
+
+/* ---------- التقدّم: خيط وخرزة ---------- */
+html #view-adhkar.view .adk-prog{margin:12px 2px 0;color:var(--adk-fg);font-size:15px}
+html #view-adhkar.view .adk-prog i{height:10px;background:var(--adk-line);border-radius:99px;overflow:visible;position:relative}
+html #view-adhkar.view .adk-prog i b{background:var(--adk-gold);border-radius:99px;position:relative;transition:width .5s var(--at-ease,cubic-bezier(.2,.8,.2,1))}
+html #view-adhkar.view .adk-prog i b::after{content:"";position:absolute;inset-inline-end:-2px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--adk-gold);box-shadow:0 0 0 4px rgba(224,168,0,.28)}
+html #view-adhkar.view .adk-prog i b[style*="width:0%"]::after{display:none}
+
+/* ---------- عناوين المجموعات: سطر خرز ---------- */
+html #view-adhkar.view .adk-gh{display:flex;align-items:center;gap:10px;margin:14px 2px 8px;color:var(--adk-fg);font-size:19px}
+html #view-adhkar.view .adk-gh span{margin:0;display:grid;place-items:center;width:34px;height:34px;flex:none}
+html #view-adhkar.view .adk-gh::after{content:"";flex:1;height:0;border-top:3px dotted var(--adk-line)}
+
+/* ---------- قناديل الأذكار ---------- */
+html #view-adhkar.view .adk-grid{gap:12px}
+html #view-adhkar.view .adk-tile{--tint:var(--c,#2e8b57);min-height:104px;padding:12px 8px 10px;gap:6px;justify-content:center;
+  border:1.5px solid var(--adk-line);border-radius:var(--at-r2,20px) var(--at-r2,20px) var(--at-r1,12px) var(--at-r1,12px);
+  background:var(--adk-chip);color:var(--adk-fg);box-shadow:var(--at-sh1,0 2px 8px rgba(31,42,68,.10));filter:none;
+  transition:transform .22s var(--at-ease,cubic-bezier(.2,.8,.2,1)),box-shadow .22s}
+html #view-adhkar.view .adk-tile::before{content:"";position:absolute;top:0;inset-inline:26%;height:4px;border-radius:0 0 6px 6px;background:var(--tint)}
+html #view-adhkar.view .adk-tile:active{transform:scale(.97);box-shadow:none}
+html #view-adhkar.view .adk-tile .adk-e{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;
+  background:rgba(31,42,68,.06);background:color-mix(in srgb,var(--tint) 20%,transparent)}
+html #view-adhkar.view .adk-tile .adk-e:has(.sc-ie){width:54px;height:54px;padding:9px}
+html #view-adhkar.view .adk-tile .adk-w{color:var(--adk-fg)!important;text-shadow:none!important;font-size:15px;line-height:1.45}
+/* ذكرتُه: قنديل مضاء */
+html #view-adhkar.view .adk-tile:has(.adk-star){border-color:var(--adk-gold);box-shadow:0 0 0 3px rgba(224,168,0,.22),var(--at-sh1,0 2px 8px rgba(31,42,68,.10))}
+html #view-adhkar.view .adk-star{top:8px;left:8px;display:flex;align-items:center;gap:1px;font-size:17px;color:var(--adk-gold)}
+html #view-adhkar.view .adk-star small{color:var(--adk-fg)!important;font-size:12px}
+
+/* ---------- ترقيم الصفحات ---------- */
+html #view-adhkar.view .fp-nav{border:2px solid var(--adk-line);background:var(--adk-chip);color:var(--adk-fg);box-shadow:var(--at-sh1,0 2px 8px rgba(31,42,68,.10))}
+html #view-adhkar.view .fp-dots i{background:var(--adk-line)}
+html #view-adhkar.view .fp-dots i.on{background:var(--adk-leaf)}
+html[data-adk-time="night"] #view-adhkar.view .fp-dots i.on{background:var(--adk-gold)}
+
+/* ---------- «متى أقول؟» ---------- */
+html #view-adhkar.view .dots-prog i{background:var(--adk-line)}
+html #view-adhkar.view .dots-prog i.on{background:var(--adk-leaf)}
+html[data-adk-time="night"] #view-adhkar.view .dots-prog i.on{background:var(--adk-gold)}
+html #view-adhkar.view .dots-prog i.cur{background:var(--adk-gold)}
+html #view-adhkar.view .dots-prog.stars::after{color:#7a5200;background:#fff3c4}
+html #view-adhkar.view .dk-scene,html #view-adhkar.view .dk-scene.big{background:radial-gradient(circle,var(--adk-orb-glow),transparent 70%);box-shadow:0 0 0 10px rgba(224,168,0,.12),0 0 0 22px rgba(224,168,0,.06)}
+html #view-adhkar.view .dk-scene .dk-e{display:grid;place-items:center;width:100%;height:100%}
+html #view-adhkar.view .dk-scene .dk-e .sc-ie{width:58%;height:58%;margin:0}
+html #view-adhkar.view .dk-scene .dk-e .sc-ie svg{width:100%;height:100%}
+html #view-adhkar.view .lq-q{color:var(--adk-fg);font-family:'Baloo Bhaijan 2','Tajawal',sans-serif}
+html #view-adhkar.view .lq-say{min-height:48px;background:var(--adk-chip);color:var(--adk-fg);border:2px solid var(--adk-line);box-shadow:var(--at-sh1,0 2px 8px rgba(31,42,68,.10));font-weight:800}
+html #view-adhkar.view .adk-opts{gap:12px}
+html #view-adhkar.view .adk-opt{--tint:var(--c,#2e8b57);position:relative;min-height:60px;padding:14px 18px 14px 16px;border:1.5px solid var(--adk-line);border-radius:var(--at-r2,20px);
+  background:var(--adk-chip);color:var(--adk-fg)!important;text-shadow:none!important;text-align:right;font-size:19px;box-shadow:var(--at-sh1,0 2px 8px rgba(31,42,68,.10));filter:none;
+  border-inline-start:8px solid var(--tint)}
+html #view-adhkar.view .adk-opt:active{transform:scale(.98);box-shadow:none}
+html #view-adhkar.view .adk-opt.ok{outline:0;border-color:var(--at-ok,#1f8a4c);background:#e4f5ea;color:#14532d!important;box-shadow:0 0 0 4px rgba(31,138,76,.28)}
+html #view-adhkar.view .adk-opt.bad{opacity:.65;border-color:var(--at-bad,#b3382c);filter:none}
+
+/* ---------- بطاقة الذكر (النافذة المنبثقة) ---------- */
+html #sheet .sheet-card:has(.dk-panel){background:var(--adk-card);border:0;border-radius:var(--at-r3,28px);color:var(--adk-fg);
+  box-shadow:var(--at-sh2,0 10px 28px rgba(31,42,68,.16)),inset 0 0 0 2px var(--adk-line)}
+html #sheet .sheet-card:has(.dk-panel) .sheet-x{background:var(--at-bad,#b3382c);border:2px solid rgba(255,255,255,.55);box-shadow:var(--at-sh1,0 2px 8px rgba(31,42,68,.10));width:48px;height:48px}
+html #sheet .dk-panel{position:relative;padding-top:10px;color:var(--adk-fg)}
+html #sheet .dk-panel .dk-scene{position:relative;background:radial-gradient(circle,var(--adk-orb-glow),transparent 68%),var(--adk-chip);
+  box-shadow:0 0 0 9px rgba(224,168,0,.14),0 0 0 20px rgba(224,168,0,.07);animation:adkBreathe 6s ease-in-out infinite}
+html #sheet .dk-panel .dk-e{animation:none}
+html #sheet .dk-panel .dk-when{margin:24px 0 8px;color:var(--adk-fg2);font-size:16px}
+html #sheet .dk-panel .dk-text{position:relative;padding:18px 10px;color:var(--adk-fg);font-size:30px;line-height:1.95}
+html #sheet .dk-panel .dk-text::before,html #sheet .dk-panel .dk-text::after{content:"";position:absolute;inset-inline:18%;height:0;border-top:2px dotted rgba(224,168,0,.7)}
+html #sheet .dk-panel .dk-text::before{top:4px} html #sheet .dk-panel .dk-text::after{bottom:4px}
+html #sheet .dk-panel .dk-src{color:var(--adk-fg2);font-size:13px}
+html #sheet .dk-panel .lq-say{min-height:56px;padding-inline:26px;background:var(--adk-chip);color:var(--adk-fg);border:2px solid var(--adk-leaf);box-shadow:none;font-size:17px}
+html #sheet .dk-panel .dk-dots{gap:14px;margin:14px 0 6px}
+html #sheet .dk-panel .dk-dots i{width:28px;height:28px;background:transparent;border:2.5px solid var(--adk-gold);transition:background .25s,transform .25s var(--at-ease,cubic-bezier(.2,.8,.2,1)),box-shadow .25s}
+html #sheet .dk-panel .dk-dots i.on{background:var(--adk-gold);transform:scale(1.15);box-shadow:0 0 0 5px rgba(224,168,0,.3)}
+html #sheet .dk-panel>.pill-btn{min-height:56px;padding-inline:34px;background:var(--adk-gold);color:var(--at-ink,#1f2a44);font-size:19px;font-weight:800;text-shadow:none;box-shadow:var(--at-sh1,0 2px 8px rgba(31,42,68,.10));border:0}
+html #sheet .dk-panel>.pill-btn:disabled{background:var(--at-ok,#1f8a4c);color:#fff;opacity:1}
+html #sheet .dk-panel .lt-nav{gap:12px;margin-top:12px}
+html #sheet .dk-panel .lt-nav .lq-say{border-color:var(--adk-line);min-height:52px}
+
+@keyframes adkBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@media (prefers-reduced-motion:reduce){
+  html #sheet .dk-panel .dk-scene{animation:none}
+  html #view-adhkar.view *,html #sheet .dk-panel *{transition:none!important}
+}
+/* الشاشات القصيرة: يبقى الحدّ الأدنى للمس 48px ويُضغط الباقي */
+@media (max-height:700px){
+  html #view-adhkar.view .adk-hero{min-height:0;padding-top:18px}
+  html #view-adhkar.view .adk-hero-e,html #view-adhkar.view .adk-hero-e:has(.sc-ie){width:48px;height:48px;padding:8px;margin-bottom:2px}
+  html #view-adhkar.view .adk-tile{min-height:92px;padding:10px 6px 8px;gap:4px}
+  html #view-adhkar.view .adk-tile .adk-e,html #view-adhkar.view .adk-tile .adk-e:has(.sc-ie){width:48px;height:48px;padding:8px}
+  html #view-adhkar.view .adk-opt{min-height:52px;padding-block:8px}
+}
+@media (max-height:640px){
+  html #sheet .dk-panel .dk-text{font-size:24px;padding-block:12px}
+  html #sheet .dk-panel .dk-when{margin:10px 0 4px}
+  html #sheet .dk-panel>.pill-btn{min-height:48px}
+}
