@@ -176,3 +176,27 @@
   border:1.5px solid rgba(255,255,255,.7)!important;
   box-shadow:0 10px 28px rgba(30,50,25,.28),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(224,165,38,.35)!important;
 }
+
+/* ===== مراجعة بصرية (جولة التدقيق) ===== */
+/* حروف السبورة والأرقام تتحرك مع صورة الباب نفسها (كانت ثابتة بينما الصورة تتمايل) */
+#homeWorld .wb .d3o{animation:wd3 5.2s ease-in-out infinite alternate;transform-origin:50% 94%}
+#homeWorld .wb#wb-math .d3o{animation-delay:-3.4s;animation-duration:4.6s}
+#homeWorld .wb#wb-quiz .d3o{animation-delay:-.6s}
+#homeWorld .wb .d3o b{text-shadow:0 1px 0 rgba(40,28,70,.55);-webkit-text-stroke:.4px rgba(40,28,70,.35)}
+#homeWorld .wb#wb-noor .d3o b{text-shadow:0 0 3px rgba(255,251,230,.45);-webkit-text-stroke:0;font-weight:700}
+@media (prefers-reduced-motion:reduce){#homeWorld .wb .d3o{animation:none}}
+
+/* الأرضية تحت المقبض: انعكاس رأسي لأسفل الخريطة نفسها يبدأ من حافتها تمامًا، فلا يظهر خط فاصل بألوان مختلفة */
+#homeWorld .hs-ground{top:var(--mb,auto);height:auto;bottom:0;transform:none;filter:none;
+  background:var(--hs-map,none) center bottom/cover no-repeat,#8a9a4a;overflow:hidden;
+  -webkit-mask-image:none;mask-image:none}
+#homeWorld .hs-ground::before{content:"";position:absolute;left:0;right:0;top:-1px;bottom:0;
+  background:var(--hs-map,none) 50% 100%/var(--gw,105%) auto no-repeat;transform:scaleY(-1);filter:blur(1.5px)}
+#homeWorld .hs-ground::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(60,70,30,0),rgba(60,70,30,.28))}
+
+/* بقع السحاب البيضاء المموّهة وخطوط لمعان الماء كانت تطفو فوق الخريطة (فوق الباب وعلى العشب) بلا انتماء للرسم:
+   نُخفي اللمعان، ونُخفي السحاب ليلًا/مساءً ونُخفّفه نهارًا */
+#homeWorld #wScene .gl{display:none!important}
+#homeWorld.w-night #wScene .cl,#homeWorld.w-evening #wScene .cl{display:none!important}
+#homeWorld #wScene .cl{opacity:.35}
