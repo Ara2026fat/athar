@@ -283,3 +283,11 @@
 #homeWorld .wb .nw{left:-16px!important;top:-12px!important}
 #homeWorld .wb .lb{font-size:18px!important}
 #homeWorld .ath-say{transform:translateX(-50%) scale(.68)!important;transform-origin:50% 100%;bottom:calc(100% + 14px*var(--k,1))!important}
+
+/* بلا هالة بيضاء: ظل خفيف يثبّت الباب على الأرض، وكبسولات الأسماء بلون الرق، وحذف شارة «جديد» */
+#homeWorld.w-mapon .wb:not(.ghost),#homeWorld.w-mapon.w-evening .wb:not(.ghost),#homeWorld.w-mapon.w-night .wb:not(.ghost){
+  filter:drop-shadow(0 5px 5px rgba(30,25,10,.32))!important}
+#homeWorld .wb::before,#homeWorld .wb.flash::before{background:none!important;box-shadow:none!important}
+#homeWorld .wb .nw{display:none!important}
+#homeWorld .wb .lb{background:rgba(236,214,166,.78)!important;color:#3a2a10!important;box-shadow:0 2px 8px rgba(60,40,10,.18)!important}
+#homeWorld.w-night .wb .lb{background:rgba(14,18,48,.58)!important;color:#fff!important}
