@@ -161,3 +161,10 @@
 
 /* تخفيف الزحام: ألواح أسماء الأيام تحت القناديل تختفي بصريًا؛ القنديل المضاء يغني عنها (التفاصيل داخل «رحلتي اليوم») */
 #homeWorld #wLanterns .al-tx,#homeWorld #wLanterns .al-pl,#homeWorld #wLanterns .al-dt{display:none!important}
+
+/* ثلاثة أشرطة صارت اثنين: التاريخ انتقل إلى الشريط السفلي، والتوقيع نص خفيف بلا شريط */
+#homeWorld #wDate{display:none!important}
+.hw-on footer.sig,#app.hw-on footer.sig,footer.sig{background:none!important;border:0!important;box-shadow:none!important;color:rgba(255,255,255,.92)!important;text-shadow:0 1px 3px rgba(0,0,0,.55);font-size:11px;letter-spacing:.2px}
+#homeWorld .hs-tx small{white-space:nowrap;font-size:12px}
+#homeWorld .hs-dots i{width:8px;height:8px}
+#homeWorld .hs-dots{gap:4px}

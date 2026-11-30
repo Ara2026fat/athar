@@ -100,14 +100,16 @@ function syncHandle(){
  var its=$("misList")?$("misList").querySelectorAll(".mis-it"):[],n=its.length,done=0,i,h="";
  for(i=0;i<n;i++){var d=its[i].classList.contains("done");if(d)done++;h+='<i class="'+(d?"on":"")+'"></i>'}
  dots.innerHTML=h;
- sub.textContent=n?(nm(done)+" من "+nm(n)+" مهام"):"";
- sub.hidden=!n;
+ var wd=$("wDate"),sp=wd?wd.querySelectorAll("span"):[],dt=sp.length>1?sp[0].textContent+" "+sp[1].textContent:(sp[0]?sp[0].textContent:"");
+ sub.textContent=dt||(n?(nm(done)+" من "+nm(n)+" مهام"):"");
+ sub.hidden=!sub.textContent;
  var f=24*(n?done/n:0);
  fill.setAttribute("y",String(41-f));fill.setAttribute("height",String(f+(done?1:0)));
  handle.setAttribute("aria-label","رحلتي اليوم"+(n?"، "+nm(done)+" من "+nm(n)+" مهام":""));
 }
 var ml=$("misList");
 if(ml)new MutationObserver(syncHandle).observe(ml,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
+var wdo=$("wDate");if(wdo)new MutationObserver(syncHandle).observe(wdo,{childList:true,subtree:true,characterData:true});
 syncHandle();gateText();
 
 function reserve(){return HANDLE+GAP+6}
