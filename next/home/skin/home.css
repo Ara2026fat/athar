@@ -277,3 +277,9 @@
   border:0!important;border-radius:16px;background:rgba(255,250,236,.62)!important;
   -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);box-shadow:0 2px 10px rgba(40,50,20,.14)!important;color:#2a2410}
 #homeWorld.w-night .wb .lb{background:rgba(14,18,48,.55)!important;color:#fff}
+
+/* مراجعة: شارة «حصة اليوم» أعلى، «جديد» بعيدة عن الكتب، خط الأسماء +20%، وفقاعة «المس لنبدأ» أصغر */
+#homeWorld .wb .bd{top:-28px!important}
+#homeWorld .wb .nw{left:-16px!important;top:-12px!important}
+#homeWorld .wb .lb{font-size:18px!important}
+#homeWorld .ath-say{transform:translateX(-50%) scale(.68)!important;transform-origin:50% 100%;bottom:calc(100% + 14px*var(--k,1))!important}
