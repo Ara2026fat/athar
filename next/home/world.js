@@ -69,13 +69,13 @@ return '<svg class="art" viewBox="0 0 120 96" width="120" height="96" aria-hidde
 var LOCKSVG='<svg viewBox="0 0 24 24" fill="none" stroke="#28522F" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="#28522F"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
 var NEWK=["lib"];   /* أبواب أُضيفت حديثًا: شارة «جديد» حتى يفتحها الطفل أو يبدأ فيها */
 var B=[
-{k:"valley",d:"doorValley",x:149,y:236,w:126,h:100,l:"الوادي",ax:195,ay:318},
-{k:"hifz",d:"doorHifz",x:290,y:296,w:148,h:119,l:"أحفظ القرآن",ax:300,ay:480},
-{k:"noor",d:"doorLang",x:38,y:274,w:148,h:119,l:"القاعدة النورانية",ax:140,ay:470},
-{k:"math",d:"doorMath",x:20,y:520,w:148,h:119,l:"عالم الأرقام",ax:140,ay:610},
-{k:"lib",d:"doorLib",x:16,y:372,w:148,h:119,l:"مكتبتي",ax:130,ay:530},
-{k:"quiz",d:"doorQuiz",x:286,y:440,w:148,h:119,l:"المسابقات",ax:300,ay:560},
-{k:"adhkar",d:"doorAdhkar",x:150,y:410,w:148,h:119,l:"أذكاري",ax:225,ay:560}
+{k:"valley",d:"doorValley",x:105,y:164,w:180,h:136,l:"الوادي",ax:195,ay:334},
+{k:"hifz",d:"doorHifz",x:246,y:330,w:128,h:102,l:"أحفظ القرآن",ax:310,ay:460},
+{k:"noor",d:"doorLang",x:16,y:346,w:128,h:102,l:"القاعدة النورانية",ax:80,ay:476},
+{k:"lib",d:"doorLib",x:16,y:460,w:128,h:102,l:"مكتبتي",ax:80,ay:590},
+{k:"adhkar",d:"doorAdhkar",x:246,y:444,w:128,h:102,l:"أذكاري",ax:310,ay:574},
+{k:"math",d:"doorMath",x:16,y:574,w:128,h:102,l:"عالم الأرقام",ax:80,ay:690},
+{k:"quiz",d:"doorQuiz",x:246,y:558,w:128,h:102,l:"المسابقات",ax:310,ay:688}
 ];
 /* مواضع الأبواب فوق اللوحات الثلاث: إحداثيات (بكسل الصورة الأصلية ٨٠٠×١٤١٧) لمركز كل باب، تُحوَّل إلى إحداثيات العالم */
 var LAYS={
@@ -83,13 +83,7 @@ var LAYS={
 2:{valley:[400,686],noor:[160,686],hifz:[641,686],lib:[160,925],adhkar:[400,925],quiz:[641,925],math:[160,1159]},
 3:{valley:[400,686],noor:[160,686],hifz:[641,686],lib:[160,925],adhkar:[400,925],quiz:[641,925],math:[160,1159]}
 };
-function applyLay(n){
-var L=LAYS[n];if(!L)return;var k=390*1.05/800;
-B.forEach(function(b){var c=L[b.k];if(!c)return;
-var cx=c[0]*k-9.75,cy=704-(1417-c[1])*k;
-b.x=Math.round(cx-b.w/2);b.y=Math.round(cy-b.h/2);b.ax=Math.round(cx);b.ay=Math.min(690,Math.round(cy+b.h/2+30));
-var el=D.getElementById("wb-"+b.k);if(el){el.style.left=b.x+"px";el.style.top=b.y+"px"}});
-}
+function applyLay(n){B.forEach(function(b){var el=D.getElementById("wb-"+b.k);if(el){el.style.left=b.x+"px";el.style.top=b.y+"px";el.style.width=b.w+"px";el.style.height=b.h+"px"}})}
 var HOME={ax:292,ay:722},AH=152;
 var POSE={idle:[.27,.6],hello:[.22,.6],think:[.25,.6],joy:[.2,.85]};
 var CN=['ذهبي','أزرق','أخضر','وردي','بنفسجي'];
