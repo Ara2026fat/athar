@@ -233,3 +233,31 @@
 #app.hw-on header{padding-inline:18px!important}
 #app.hw-on header .rw-day i{width:15px!important;height:15px!important}
 #app.hw-on header .rw-chip svg{width:20px!important;height:20px!important}
+
+/* ===== الخلفية المرسومة بالشريطين (w-paint) ===== */
+#wPaint{display:none}
+#homeWorld.w-paint #wPaint{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:url(../img/map/paint.webp) 50% 0/cover no-repeat,#8fc15a}
+#homeWorld.w-paint.w-evening #wPaint{filter:sepia(.45) saturate(1.35) hue-rotate(-14deg) brightness(.88)}
+#homeWorld.w-paint.w-night #wPaint{filter:saturate(.7) hue-rotate(185deg) brightness(.42) contrast(1.1)}
+#homeWorld.w-paint .w-map,#homeWorld.w-paint .hs-ground,#homeWorld.w-paint .w-sky,#homeWorld.w-paint .w-glow,#homeWorld.w-paint .w-hill{display:none!important}
+#homeWorld.w-paint .w-stage{z-index:1}
+#app.hw-on.hw-paint header{background:none!important;border:0!important;border-image:none!important;filter:none!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;min-height:0!important;margin:0!important;transform:none!important;
+  position:fixed!important;top:var(--pt)!important;height:var(--ph)!important;left:var(--pl)!important;right:auto!important;width:var(--pw)!important;
+  padding:0 8px!important;gap:4px!important;align-items:center!important;box-sizing:border-box!important}
+#app.hw-on.hw-paint header .brand-mark{width:30px!important;height:30px!important}
+#app.hw-on.hw-paint header .brand-mark img{width:28px!important;height:28px!important}
+#app.hw-on.hw-paint header .brand-text{font-size:18px!important}
+#app.hw-on.hw-paint header .gear-btn{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important}
+#app.hw-on.hw-paint header .gear-btn svg{width:18px!important;height:18px!important}
+#app.hw-on.hw-paint header .rw-chip{height:32px!important;min-height:32px!important;padding-inline:2px!important}
+#app.hw-on.hw-paint header .rw-day i{width:13px!important;height:13px!important}
+#homeWorld.w-paint .hs-handle{background:none!important;border:0!important;border-image:none!important;filter:none!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;top:var(--bt)!important;bottom:auto!important;height:var(--bh)!important;
+  left:var(--pl)!important;width:var(--pw)!important;transform:none!important;padding:0 8px!important;gap:6px!important}
+#homeWorld.w-paint .hs-ln{width:30px!important;height:30px!important;padding:3px 5px 2px!important}
+#homeWorld.w-paint .hs-up{width:32px!important;height:32px!important;padding:6px!important}
+#homeWorld.w-paint .hs-tx b{font-size:15px!important;line-height:1.1}
+#homeWorld.w-paint .hs-tx small{font-size:10.5px!important;line-height:1.1}
+#app.hw-paint footer.sig{position:fixed!important;left:0;right:0;bottom:var(--fb,10px)!important;margin:0!important;padding:0!important;text-align:center;font-size:10px!important;z-index:5;pointer-events:none}

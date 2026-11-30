@@ -164,3 +164,29 @@ relayout();
 setTimeout(relayout,300);
 }
 })();
+
+/* ===== خلفية مرسومة بالشريطين (عمودية فقط): الشريطان جزء من الصورة، والواجهة تُوضع فوق لوحَي الرق ===== */
+(function(){
+ var D=document,W=window,$=function(i){return D.getElementById(i)},world=$("homeWorld");
+ if(!world)return;
+ var app=$("app"),hd=D.querySelector("header");if(!app||!hd)return;
+ var pt=D.createElement("div");pt.id="wPaint";pt.setAttribute("aria-hidden","true");world.insertBefore(pt,world.firstChild);
+ function fit(){
+  var W=world.clientWidth,H=world.clientHeight;if(!W||!H)return;
+  var on=W/H<=.62;
+  world.classList.toggle("w-paint",on);app.classList.toggle("hw-paint",on);
+  if(!on)return;
+  var wr=world.getBoundingClientRect(),s=Math.max(W/1456,H/2580),iw=1456*s,ox=(W-iw)/2,ih=2580*s;/* cover، أعلى الصورة ملتصق بأعلى العالم */
+  var oy=0;
+  function X(x){return ox+x*s}function Y(y){return oy+y*s}
+  var st=world.style;
+  st.setProperty("--pt",Math.round(wr.top+Y(40))+"px");st.setProperty("--ph",Math.round((165-40)*s)+"px");
+  st.setProperty("--pl",Math.max(0,Math.round(X(205)))+"px");st.setProperty("--pw",Math.round((1270-205)*s)+"px");
+  st.setProperty("--bt",Math.round(Y(2412))+"px");st.setProperty("--bh",Math.round((2528-2412)*s)+"px");
+  app.style.setProperty("--fb",Math.round(wr.bottom>0?(D.documentElement.clientHeight-(wr.top+Y(2370)))+3:10)+"px");app.style.setProperty("--pt",Math.round(wr.top+Y(40))+"px");app.style.setProperty("--ph",Math.round((165-40)*s)+"px");
+  app.style.setProperty("--pl",Math.max(0,Math.round(X(205)))+"px");app.style.setProperty("--pw",Math.round((1270-205)*s)+"px");
+ }
+ W.addEventListener("resize",fit);W.addEventListener("orientationchange",fit);
+ if(W.ResizeObserver)new ResizeObserver(fit).observe(world);
+ fit();setTimeout(fit,400);setTimeout(fit,1500);
+})();
