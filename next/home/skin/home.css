@@ -168,3 +168,11 @@
 #homeWorld .hs-tx small{white-space:nowrap;font-size:12px}
 #homeWorld .hs-dots i{width:8px;height:8px}
 #homeWorld .hs-dots{gap:4px}
+
+/* الشريطان من عالم المشهد: زجاج دافئ شفاف فوق الرسم بدل أزرار لعبة مسطّحة بظل صلب */
+#app.hw-on header,#homeWorld .hs-handle{
+  background:linear-gradient(180deg,rgba(255,250,236,.78),rgba(255,244,214,.62))!important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25);
+  border:1.5px solid rgba(255,255,255,.7)!important;
+  box-shadow:0 10px 28px rgba(30,50,25,.28),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(224,165,38,.35)!important;
+}
