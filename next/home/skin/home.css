@@ -218,9 +218,8 @@
 #app.hw-on header{padding-inline:16px!important;gap:6px!important}
 #app.hw-on header .brand-mark{width:38px!important;height:38px!important}
 #app.hw-on header .brand-mark img{width:34px!important;height:34px!important}
-#app.hw-on header .gear-btn{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important}
+#app.hw-on header .gear-btn,#app.hw-on header .rw-chip{min-height:48px!important}
 #app.hw-on header .gear-btn svg{width:22px!important;height:22px!important}
-#app.hw-on header .rw-chip{min-height:40px!important;height:40px!important;padding-inline:4px!important}
 #homeWorld .hs-handle{padding:0 14px!important;gap:6px!important;align-items:center}
 #homeWorld .hs-ln{width:38px!important;height:38px!important;padding:4px 6px 3px!important}
 #homeWorld .hs-up{width:40px!important;height:40px!important;padding:8px!important}
@@ -249,12 +248,13 @@
 #app.hw-on.hw-paint header .brand-mark{width:30px!important;height:30px!important}
 #app.hw-on.hw-paint header .brand-mark img{width:28px!important;height:28px!important}
 #app.hw-on.hw-paint header .brand-text{font-size:18px!important}
-#app.hw-on.hw-paint header .gear-btn{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important}
-#app.hw-on.hw-paint header .gear-btn svg{width:18px!important;height:18px!important}
-#app.hw-on.hw-paint header .rw-chip{height:32px!important;min-height:32px!important;padding-inline:2px!important}
+#app.hw-on.hw-paint header .gear-btn{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;padding:8px!important;box-sizing:border-box!important;background-clip:content-box!important;margin-block:-8px}
+#app.hw-on.hw-paint header .gear-btn svg:first-of-type{width:18px!important;height:18px!important}
+#app.hw-on.hw-paint header .gear-btn svg:nth-of-type(2){display:none!important}
+#app.hw-on.hw-paint header .rw-chip{height:48px!important;min-height:48px!important;padding-inline:2px!important;margin-block:-8px}
 #app.hw-on.hw-paint header .rw-day i{width:13px!important;height:13px!important}
 #homeWorld.w-paint .hs-handle{background:none!important;border:0!important;border-image:none!important;filter:none!important;box-shadow:none!important;
-  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;top:var(--bt)!important;bottom:auto!important;height:var(--bh)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;top:calc(var(--bt) + var(--bh)/2 - 24px)!important;bottom:auto!important;height:48px!important;
   left:var(--pl)!important;width:var(--pw)!important;transform:none!important;padding:0 8px!important;gap:6px!important}
 #homeWorld.w-paint .hs-ln{width:30px!important;height:30px!important;padding:3px 5px 2px!important}
 #homeWorld.w-paint .hs-up{width:32px!important;height:32px!important;padding:6px!important}
