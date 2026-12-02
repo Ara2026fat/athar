@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أثر — مراجعة النصوص العقدية</title>
+<style>
+:root{--g:#2A8067;--p:#FDF7E8;--ink:#1d2b26;--m:#6b7a73;--r:#b3382c;--line:#e3d9bd;--o:#b8741a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--p);color:var(--ink);font:18px/1.75 "Noto Naskh Arabic","Amiri",system-ui,sans-serif;padding:14px;max-width:760px;margin-inline:auto}
+h1{color:var(--g);font-size:25px;margin:.2em 0 .2em}
+h2{color:var(--g);font-size:20px;margin:22px 0 4px;border-bottom:2px solid var(--line)}
+.sm{font-size:15px;color:var(--m)}
+.top{position:sticky;top:0;background:var(--p);padding:8px 0;z-index:5;border-bottom:1px solid var(--line)}
+.bar{height:10px;background:#eee4c8;border-radius:6px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;width:0;background:var(--g)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+.card.done{border-color:#9fd1c1}.card.chg{border-color:var(--o)}
+.hd{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-weight:700}
+.no{background:var(--g);color:#fff;border-radius:8px;padding:0 9px;font-size:15px}
+.tag{font-size:13px;border-radius:8px;padding:0 8px;background:#f6e9cf;color:var(--o)}
+.lb{font-size:14px;color:var(--m);margin:8px 0 2px;font-weight:700}
+.cur{background:#faf2dd;border-radius:10px;padding:8px 10px}
+textarea{width:100%;font:inherit;font-size:17px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink);min-height:62px;resize:vertical}
+.ch{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ch button{flex:1 1 90px;font:inherit;font-size:16px;font-weight:700;padding:9px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.ch button.on.ok{background:var(--g);color:#fff;border-color:var(--g)}
+.ch button.on.keep{background:#5b6b64;color:#fff}
+.ch button.on.chg{background:var(--o);color:#fff;border-color:var(--o)}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.act button,.fl button{font:inherit;font-weight:700;padding:11px 14px;border-radius:12px;border:0;background:var(--g);color:#fff;cursor:pointer;flex:1 1 140px}
+.act button.s,.fl button{background:#fff;color:var(--g);border:1px solid var(--g)}
+.fl{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.fl button{flex:0 0 auto;padding:5px 12px;font-size:15px}.fl button.on{background:var(--g);color:#fff}
+#out{display:none;width:100%;min-height:200px}
+</style></head><body>
+<h1>مراجعة النصوص العقدية والأحاديث</h1>
+<div class="sm">لكل بند: النص الحالي، ثم المقترح (يمكنك تعديله مباشرة)، ثم قرارك وملاحظتك. اكتب أو أملِ ملاحظتك بميكروفون لوحة المفاتيح. كل شيء يُحفظ تلقائيًا على جهازك. في الأخير اضغط «نسخ الملاحظات» والصقها لي.</div>
+<div class="top">
+  <div id="prog" class="sm"></div><div class="bar"><i id="pb"></i></div>
+  <div class="fl" id="fl"></div>
+  <div class="act"><button id="cp">نسخ الملاحظات</button><button class="s" id="dl">تنزيل ملف</button><button class="s" id="rs">مسح كل شيء</button></div>
+</div>
+<textarea id="out" readonly></textarea>
+<div id="list"></div>
+<script>
+const D=[
+// ---------- عقيدة الوادي (42) — معتمدة ----------
+["الوادي — عقيدة وأدب",[
+[1,"akhlaq.ghish — مسموعة","أخفيتَه عن عين الناس، ويدُ الله فوق الكومة تعلم ما تحتها.","أخفيتَه عن عين الناس… والله يعلم ما تحت الكومة."],
+[2,"akhlaq.hasad — مسموعة","حسدُك لا ينقص ما عنده شيئًا، ولكنّه ينقص ما عندك أنت.","الحسد يأكل قلبك قبل أن يضرّ أحدًا… فادعُ له بالبركة."],
+[3,"akhlaq.sabr — مسموعة","لن تعود اللعبة، وسيضيع الأجر معها.","لن تعود اللعبة بالبكاء. والمؤمن يحزن ويصبر ويقول: الحمد لله على كل حال."],
+[4,"seerah.sahabah — مسموعة","لولا أنّهم حفظوه لك… ما وصلك من دينك حرفٌ واحد.","حفظ الله دينه، وجعل الصحابة سببًا في وصوله إليك بإذنه. فاحمد الله ثم اذكرهم بالخير."],
+[5,"adhkar.rain — هدف الدرس","أن يربط الطفل نزول المطر بربّه لا بالسحاب، فيرى يد الله في السماء.","أن يربط الطفل نزول المطر بربّه لا بالسحاب، فيرى فضل الله ورحمته."],
+[6,"adab.rukub — هدف الدرس","أن يرى الطفل يد الله فيما سخّره له، فلا يأخذ نعمة الركوب بلا شكر.","أن يرى الطفل فضل الله فيما سخّره له، فلا يأخذ نعمة الركوب بلا شكر."],
+[7,"akhlaq.sabr — مسموعة","ما أصابك لم يكن ليخطئك… واختاره لك مَن يحبّك.","ما أصابك لم يكن ليخطئك… والله يدبّر لك الخير وإن لم تَرَه الآن."],
+[8,"akhlaq.tawbah — هدف الدرس","أن يعلم الطفل أنّ بابًا واحدًا لا يُغلق في وجهه أبدًا، مهما أخطأ.","أن يعلم الطفل أنّ باب التوبة مفتوح له ما دام يعيش، فلا ييأس من رحمة الله. (ويُوحَّد العنوان: «باب التوبة»)"],
+[9,"adhkar.masjid — مسموعة","بين الأذان والإقامة دعوةٌ لا تُردّ. فماذا ستطلب من ربّك غدًا؟","تبقى كما هي (لفظ الحديث)، وكذلك في rev.msj.3 وrev.sal.2."],
+[10,"adhkar.salatnabi — مسموعة","كلّما ذُكر اسمه، تُهديه سلامًا من قلبك، ويبلغه.","كلّما ذُكر اسمه، تُهديه سلامًا من قلبك، وتبلّغه إيّاه ملائكة الله."],
+[11,"adhkar.istiqadh — مسموعة","نمتَ فأماتك، ثم أيقظك. فأوّل ما تقوله: الحمد لله الذي أحيانا.","نمتَ فتوفّاك الله، ثم أيقظك. فأوّل ما تقوله: الحمد لله الذي أحيانا."],
+[12,"adhkar.fadl — مسموعة","لسانٌ لا يذكر الله، كجسدٍ يمشي وقد مات صاحبه.","قال النبي ﷺ: مثل الذي يذكر ربّه والذي لا يذكر ربّه مثل الحيّ والميّت؛ فاختر أن تكون من الأحياء. (ويُعدَّل هدف الدرس بما يوافقه)"],
+[13,"akhlaq.kasal — مسموعة","والكسل تثاقلٌ عمّا يجب عليك، ووُصف به المنافقون.","والكسل عن الصلاة وُصف به المنافقون، فنستعين بالله ونسارع إليها.",1],
+[14,"akhlaq.haya — مسموعة","فماذا تفعل إذا غاب الناس كلّهم؟ رقيبُك يجب أن يكون أقوى من عيونهم.","فماذا تفعل إذا غاب الناس كلّهم؟ تذكّر أنّ الله يراك دائمًا. (وفي الهدف: «مراقبة الله»)"],
+[15,"adab.walidayn — مسموعة","دفئ بيتك كلّه","دفئ بيتٌ بالبرّ والرحمة."],
+[16,"akhlaq.ghish — هدف الدرس","سنعرف ما الغشّ، ولماذا يُخرج صاحبه من دائرة النبي ﷺ.","سنعرف ما الغشّ، ولماذا قال النبي ﷺ: «من غشّ فليس منّي». وفي الشرح: «ليس منّي» كلمة شديدة جدًّا، أي ليس على طريقتي وهديي، وهي وعيد عظيم يُخيف ولا يُهوَّن.",1],
+[17,"adhkar.rain — مسموعة","هذا يُقال بعد أن يتوقّف المطر. وأمّا عند نزوله فتدعو أن ينفع.","هذا نقوله بعد نزول المطر شكرًا لله على فضله. وعند بدء نزوله نقول: اللهم صيّبًا نافعًا. (مع تعديل الهدف والخلاصة)"],
+[18,"akhlaq.hasad — مسموعة","وإذا أعجبك شيءٌ فادعُ له بالبركة، فإنّ العين حقّ.","وإذا أعجبك شيءٌ فادعُ له بالبركة؛ فالعين حقّ بإذن الله، والله وحده هو الحافظ."],
+[19,"akhlaq.tawbah — مسموعة","كلّ بابٍ في الدنيا يُغلق بوقت، إلا بابًا واحدًا ينتظرك متى عدت.","كلّ بابٍ في الدنيا يُغلق بوقت، إلا بابَ التوبة، ينتظرك ما دمتَ حيًّا."],
+[20,"adhkar.sabah — مسموعة","نمتَ ولا تدري أتستيقظ، فأوّل ما تفتح عينيك، هي نعمةٌ لم تكن لك.","نمتَ ولا تدري أتستيقظ… فأوّل ما تفتح عينيك نعمةٌ أعادها الله إليك."],
+[21,"adhkar.maani — مسموعة","كلمةٌ تقولها مئة مرّة ولا تعرف معناها، كم ضاع عليك من أجرٍ ومعنى.","كلمةٌ تقولها مئة مرّة… فإذا عرفتَ معناها ازداد قلبك حضورًا."],
+[22,"akhlaq.kasal — الآية (النساء ١٤٢)","﴿إِنَّ الْمُنَافِقِينَ يُخَادِعُونَ اللَّهَ وَهُوَ خَادِعُهُمْ…﴾","تبقى الآية كاملة بصوت الحصري، وتُضاف جملة شرح: «يخادعون الله بإظهار الإيمان وإخفاء النفاق، والله يجازيهم على خداعهم.»",1],
+[23,"akhlaq.kasal — مسموعة","أحسنت، سبقتَ ثقلك.","أحسنت، نهضتَ بتوفيق الله."],
+[24,"akhlaq.amanah — مسموعة","ما ائتُمنتَ عليه… سيُسألُ عنه صاحبُه، ويُسألُ عنه أنت.","ما ائتُمنتَ عليه… سيسألك الله عنه يوم القيامة."],
+[25,"akhlaq.haya — هدف الدرس","أن يستحيي الطفل من الله كما يستحيي من أحبّ الناس إليه، بل أشدّ.","أن يستحيي الطفل من ربّه الذي يراه في كل حال."],
+[26,"akhlaq.haya — مسموعة","أن تستحيي من الناس أدبٌ، وأن تستحيي من الله إيمان.","الحياء من الإيمان، فاستحيِ من الله قبل الناس."],
+[27,"akhlaq.ghadab — هدف الدرس","أن يشعر الطفل أنّه أقوى من غضبه، وأنّ إمساك نفسه عبادة.","أن يشعر الطفل أنّه قادر بعون الله على كظم غضبه، وأنّ إمساك نفسه عبادة."],
+[28,"akhlaq.ghadab — مسموعة","أحسنت، أطفأتَ النار قبل أن تحرق.","أحسنت، هدأتَ بعون الله قبل أن يشتدّ الغضب."],
+[29,"adab.food وقاعدة المكافآت — مسموعة","أثمرت شجرتنا (وأمثالها في كل الدروس)","أوصاف اللعبة تبقى. «X ينتظر ذكرك/يدك» تتحوّل إلى دعوة («هيّا نذكر الله»). جمل «أحسنت» تُقرن بـ«بتوفيق الله/والحمد لله». تُعرض قائمة الجمل قبل التوليد."],
+[30,"akhlaq.sidq — مسموعة","حين لا يراك أحد… هناك مَن يراك.","حين لا يراك أحد… الله يراك."],
+[31,"akhlaq.gheebah — مسموعة","هي نقل الأحاديث بين الناس للإفساد بينهم. قال صلى الله عليه وسلم: لا يدخل الجنّة نمّام.","هي نقل الأحاديث للإفساد، وقال النبي ﷺ: «لا يدخل الجنّة نمّام»، فلنبتعد عنها. (نفس الأسلوب في الكِبر والغش والجار)",1],
+[32,"adhkar.mubtala — مسموعة","وأنت لا تدري: لعلّه أقرب إلى الله منك، وابتلاؤه رفعةٌ له.","وأنت لا تدري: لعلّه أقرب إلى الله منك، وقد يكون ابتلاؤه رفعةً له."],
+[33,"aqeedah.arkan — مسموعة","ستّةٌ لا تراها بعينك، ومع ذلك قلبُك يعرفها أكثر ممّا تعرف عينُك.","ستّةٌ لا تراها بعينك، ومع ذلك يطمئنّ بها قلبك بتوفيق الله."],
+[34,"aqeedah.iman — نص","إيمانُك نبتةٌ في قلبك… إن سقيتَها نمت، وإن تركتَها ذبلت","إيمانُك نبتةٌ في قلبك… إن سقيتَها بالطاعة نمت بإذن الله، وإن تركتَها ذبلت"],
+[35,"misc.aada — هدف الدرس","ما في صدره من ميلٍ إلى الخطأ عدوٌّ يُقاوم، لا قدرٌ يُستسلم له","ما في صدره من ميلٍ إلى الخطأ عدوٌّ يُجاهَد بتوفيق الله، ولا يُحتجّ عليه بالقدر"],
+[36,"ibadah.khushu — نص","أحسنت، وكلّما شرد قلبك فأعِده، فذلك جهادك.","أحسنت، وكلّما شرد قلبك فأعِده، واستعن بالله على ذلك."],
+[37,"misc.izzah — المهمة","اترك اليوم ذنبًا واحدًا، وافعل طاعةً واحدة، لأجل أمّتك.","اترك اليوم ذنبًا واحدًا، وافعل طاعةً واحدة، لله، وسل الله أن ينفع بها أمّتك."],
+[38,"seerah.khatam — مسموعة","لا رسول بعده… فمن يُبلّغ الناس؟ لعلّك أنت. / … إذًا؟ أنت.","لا رسول بعده، فالبلاغ بعده لمن وفّقه الله من أمّته، فاسأل الله أن تكون منهم. (وتُعدَّل النسختان tad2 و1066)"],
+[39,"seerah.yateem — مسموعة","ثم صار خيرَ من مشى على الأرض","ثم جعله الله سيّد ولد آدم ﷺ."],
+[40,"aqeedah.shirk — مسموعة","ذنبٌ واحد لا يُغفر إن متَّ عليه","ذنبٌ واحد لا يغفره الله لمن مات عليه بلا توبة، وهو الشرك."],
+[41,"misc.izzah — هدف الدرس","أن يشعر الطفل أنّ له يدًا في عزّ أمّته، وأنّ تركه لذنبٍ واحد عملٌ في ميزانها.","أن يعلم الطفل أنّ العزّ والنصر من الله، وأنّ طاعته سببٌ يرجو به توفيق الله لأمّته."],
+[42,"misc.izzah — مسموعة","تنتظر من يُصلح الأمّة… وهي تنتظرك أنت.","لا تنتظر أن يُصلح غيرُك… ابدأ بنفسك، والله هو الموفّق."]
+],"ok"],
+// ---------- التطبيق الرئيسي — مقترحة، تنتظر قرارك ----------
+["التطبيق الرئيسي — بانتظار قرارك",[
+["أ1","الرحلات اليومية","أنجزتَ كل رحلة اليوم! +٤ نجوم","وفّقك الله، أنجزتَ رحلات اليوم! +٤ نجوم"],
+["أ2","التقدّم","ما شاء الله، أنت تتقدّم","ما شاء الله، تتقدّم بتوفيق الله"],
+["أ3","الانتباه","رائع، أنت تنتبه جيدًا","ما شاء الله، ما أجمل انتباهك"]
+],""],
+// ---------- الأحاديث — مقترحة ----------
+["الأحاديث والأدعية — بانتظار قرارك",[
+["ح1","src.bayt.in — دخول البيت (أبو داود ٥٠٩٦: إسناده ضعيف)","بسم الله ولجنا، وبسم الله خرجنا، وعلى ربّنا توكّلنا","نحذف الحديث الضعيف ونعلّم الثابت (مسلم ٢٠١٨): «نذكر الله عند دخول البيت فنقول: بسم الله، ثم نسلّم على أهلنا.»"],
+["ح2","src.has.hadith — العين","(فليدعُ له بالبركة) بين علامتي تنصيص","«إذا رأى أحدكم من أخيه ما يعجبه فليبرِّكه، فإنّ العين حقّ» (أحمد، صححه الألباني). ثم الشرح: فليبرِّكه أي يقول: ما شاء الله، بارك الله فيه."],
+["ح3","src.souq.dua — دعاء السوق (الترمذي، ابن ماجه)","الحديث كما هو","يبقى، وتُكتب نسبته «رواه الترمذي وابن ماجه» دون «صحيح». ويدخل قائمة العالم.",1],
+["ح4","src.souq.wind — دعاء الريح","اللهم إني أسألك خيرها وأعوذ بك من شرها","اللهم إنّي أسألك خيرها وخير ما فيها وخير ما أُرسلت به، وأعوذ بك من شرّها وشرّ ما فيها وشرّ ما أُرسلت به."],
+["ح5","src.suj.seven.b — بين السجدتين","ربّ اغفر لي، وارحمني، واهدني، وارزقني، واجبرني، وعافني (تركيب من روايات)","نقل رواية واحدة كاملة: «ربّ اغفر لي وارحمني واجبرني وارفعني وارزقني واهدني» (ابن ماجه). ويُراجع تخريجها عند العالم.",1],
+["ح6","src.thw.wear — خلع الثوب","«بسم الله» عند الخلع على أنها حديث","تُحذف، أو لا تُعدّ حديثًا (أصلها حديث الخلاء، الترمذي ٦٠٦)."],
+["ح7","src.thw.new — لبس الجديد","تُبلي ويُخلف الله تعالى (أبو داود ٤٠٢٠)","سليمة، تبقى كما هي."],
+["ح8","ملاحظة: src.tash.full.b","أعوذ بالله من عذاب جهنم…","يُصحَّح إلى لفظ مسلم: «اللهم إنّي أعوذ بك من عذاب جهنم…»"],
+["ح9","ملاحظة: src.sab.wudu — التسمية قبل الوضوء","الحديث (أبو داود ١٠١) مختلف في درجته","تبقى كسنّة وفق القول المعتمد، ويُعرض الحكم على العالم.",1],
+["ح10","ملاحظة: src.eid.b","وما سواهما من الأعياد فمن البدع","هذه خلاصة فقهية وليست من الحديث، فتُفصل عنه وتُكتب كشرح مستقل."]
+],""]
+];
+const K="athar_review_v1";let S={};
+try{S=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+const items=[];D.forEach(g=>g[1].forEach(r=>items.push({id:String(r[0]),g:g[0],w:r[1],cur:r[2],prop:r[3],sch:!!r[4],def:g[2]})));
+function st(it){const s=S[it.id]||{};return{d:s.d!==undefined?s.d:it.def,p:s.p!==undefined?s.p:it.prop,n:s.n||""}}
+let filt="all";
+const FL=[["all","الكل"],["todo","بانتظار قراري"],["chg","فيها تغيير"],["sch","للعالم"]];
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function render(){
+  const L=document.getElementById("list");L.innerHTML="";let lastG="";
+  items.forEach(it=>{
+    const s=st(it);
+    if(filt==="todo"&&s.d)return;
+    if(filt==="chg"&&!(s.d==="chg"||s.d==="keep"||s.n||s.p!==it.prop))return;
+    if(filt==="sch"&&!it.sch)return;
+    if(it.g!==lastG){L.appendChild(el("h2","",it.g));lastG=it.g}
+    const c=el("div","card"+(s.d==="ok"?" done":"")+(s.d==="chg"||s.d==="keep"?" chg":""));
+    const h=el("div","hd");h.appendChild(el("span","no",it.id));h.appendChild(el("span","",it.w));
+    if(it.sch)h.appendChild(el("span","tag","يُعرض على عالم"));
+    c.appendChild(h);
+    c.appendChild(el("div","lb","النص الحالي"));c.appendChild(el("div","cur",it.cur));
+    c.appendChild(el("div","lb","المقترح (يمكنك تعديله)"));
+    const ta=el("textarea");ta.value=s.p;ta.oninput=()=>{(S[it.id]=S[it.id]||{}).p=ta.value;save();stat()};c.appendChild(ta);
+    const ch=el("div","ch");
+    [["ok","موافق"],["keep","أبقِه كما هو"],["chg","غيّره (اشرح)"]].forEach(([k,t])=>{
+      const b=el("button",k+(s.d===k?" on":""),t);
+      b.onclick=()=>{const o=S[it.id]=S[it.id]||{};o.d=(st(it).d===k?"":k);save();const y=scrollY;render();scrollTo(0,y)};
+      ch.appendChild(b)});
+    c.appendChild(ch);
+    c.appendChild(el("div","lb","ملاحظتي (اكتب أو أملِ بالميكروفون)"));
+    const nt=el("textarea");nt.value=s.n;nt.placeholder="ملاحظتك هنا…";nt.oninput=()=>{(S[it.id]=S[it.id]||{}).n=nt.value;save();stat()};c.appendChild(nt);
+    L.appendChild(c)});
+  stat();
+}
+function stat(){
+  let ok=0,keep=0,chg=0,none=0,notes=0;
+  items.forEach(it=>{const s=st(it);if(s.d==="ok")ok++;else if(s.d==="keep")keep++;else if(s.d==="chg")chg++;else none++;if(s.n)notes++});
+  document.getElementById("prog").textContent=`موافق ${ok} · أبقِه ${keep} · غيّره ${chg} · بانتظار قرارك ${none} · ملاحظات ${notes} (من ${items.length})`;
+  document.getElementById("pb").style.width=(100*(items.length-none)/items.length)+"%";
+}
+function report(){
+  const L=["مراجعة النصوص — ملاحظاتي",""];let n=0;
+  items.forEach(it=>{const s=st(it);const edited=s.p!==it.prop;
+    if(s.d==="ok"&&!s.n&&!edited)return;
+    n++;
+    const lab={ok:"موافق",keep:"أبقِه كما هو",chg:"غيّره",["" ]:"لم أقرّر"}[s.d];
+    L.push(`[${it.id}] ${it.w}`);L.push(`القرار: ${lab}`);
+    if(edited)L.push(`صياغتي: ${s.p}`);
+    if(s.n)L.push(`ملاحظتي: ${s.n}`);L.push("")});
+  const ok=items.filter(it=>st(it).d==="ok"&&!st(it).n&&st(it).p===it.prop).map(it=>it.id);
+  L.push(`موافق بلا تغيير: ${ok.join("، ")||"لا شيء"}`);
+  return L.join("\n")}
+document.getElementById("cp").onclick=async()=>{
+  const t=report(),o=document.getElementById("out");o.value=t;o.style.display="block";
+  try{await navigator.clipboard.writeText(t);document.getElementById("cp").textContent="تم النسخ ✓"}catch(e){o.select();document.getElementById("cp").textContent="حدّد النص أدناه وانسخه"}
+  setTimeout(()=>document.getElementById("cp").textContent="نسخ الملاحظات",2500)};
+document.getElementById("dl").onclick=()=>{
+  const b=new Blob([report()],{type:"text/plain;charset=utf-8"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(b);a.download="athar-review-notes.txt";a.click()};
+document.getElementById("rs").onclick=()=>{if(confirm("مسح كل قراراتك وملاحظاتك؟")){S={};save();render()}};
+const F=document.getElementById("fl");
+FL.forEach(([k,t])=>{const b=el("button",k===filt?"on":"",t);b.onclick=()=>{filt=k;[...F.children].forEach(x=>x.className="");b.className="on";render()};F.appendChild(b)});
+F.firstChild.className="on";
+render();
+</script></body></html>
