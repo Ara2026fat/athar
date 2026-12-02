@@ -9,7 +9,7 @@
    - audio/index.json يُخزَّن بحذر (فشله لا يُفشل التثبيت)، وحزم sp_*.bin
      لا يعترضها العامل: تخزّنها الصفحة في athar-packs-v1.
    ═══════════════════════════════════════════════════════════════ */
-const CACHE = "athar-shell-v12-r10";
+const CACHE = "athar-shell-v12-r11";
 const KIDC = "athar-kid-v1";   /* أصوات أثر الجديدة: تُخزَّن عند أول طلب (الدرس) لا دفعة واحدة، ولا تُحذف عند تحديث الصدفة */
 const SHELL = ["./", "./index.html"];
 const OPTIONAL = ["./audio/index.json", "./sequence.json", "./img/map/map_day.webp", "./img/map/map_sun.webp", "./img/map/map_night.webp"];   /* قد لا توجد: لا تُفشل التثبيت */

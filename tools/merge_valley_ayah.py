@@ -15,7 +15,8 @@ def vhash(t):
     for c in vnorm(t): x = (((x << 5) + x) ^ ord(c)) & 0xFFFFFFFF
     return format(x, "x")
 def main():
-    argv = sys.argv[1:]; tag = "ayah1"
+    argv = sys.argv[1:]; tag = "ayah1"; voice = "sacred"
+    if "--voice" in argv: i = argv.index("--voice"); voice = argv[i + 1]; del argv[i:i + 2]
     if "--tag" in argv: i = argv.index("--tag"); tag = argv[i + 1]; del argv[i:i + 2]
     zf = zipfile.ZipFile(argv[0]); meta = json.loads(zf.read("usul-index.json")); raw = zf.read("sp_usul.bin")
     ip = os.path.join(root, "valley/audio/index.json"); idx = json.load(open(ip, encoding="utf-8"))
@@ -26,7 +27,7 @@ def main():
         open(a, "wb").write(raw[off:off + ln])
         r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", a, "-ac", "1", "-ar", "22050", "-b:a", "32k", b])
         data = open(b, "rb").read() if r.returncode == 0 else raw[off:off + ln]
-        ne[vhash("sacred|" + text)] = [0, len(out), len(data)]; out += data
+        ne[vhash(voice + "|" + text)] = [0, len(out), len(data)]; out += data
     shutil.rmtree(tmp)
     open(os.path.join(root, "valley/audio", pack), "wb").write(bytes(out))
     if pack not in idx["packs"]: idx["packs"].append(pack)
