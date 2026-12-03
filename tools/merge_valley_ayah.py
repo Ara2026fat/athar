@@ -14,6 +14,17 @@ def vhash(t):
     x = 5381
     for c in vnorm(t): x = (((x << 5) + x) ^ ord(c)) & 0xFFFFFFFF
     return format(x, "x")
+def voices_of(text):
+    """--voice auto: كل أدوار الوادي (athar/narrator/sacred) التي نصّها هذا النص في ATHAR_DATA."""
+    global _VMAP
+    if "_VMAP" not in globals():
+        h = open(os.path.join(root, "valley/index.html"), encoding="utf-8").read()
+        D = json.loads(re.search(r"const ATHAR_DATA = (\{.*\});\s*$", h, re.M).group(1))
+        _VMAP = {}
+        for v in D["audio"].values():
+            if isinstance(v, dict) and v.get("voice") in ("athar", "narrator", "sacred"):
+                _VMAP.setdefault(v["text"], set()).add(v["voice"])
+    return sorted(_VMAP.get(text, []))
 def main():
     argv = sys.argv[1:]; tag = "ayah1"; voice = "sacred"
     if "--voice" in argv: i = argv.index("--voice"); voice = argv[i + 1]; del argv[i:i + 2]
@@ -27,7 +38,10 @@ def main():
         open(a, "wb").write(raw[off:off + ln])
         r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", a, "-ac", "1", "-ar", "22050", "-b:a", "32k", b])
         data = open(b, "rb").read() if r.returncode == 0 else raw[off:off + ln]
-        ne[vhash(voice + "|" + text)] = [0, len(out), len(data)]; out += data
+        vs = voices_of(text) if voice == "auto" else [voice]
+        if not vs: print("!! لا دور في الوادي لهذا النص:", text); continue
+        for vv in vs: ne[vhash(vv + "|" + text)] = [0, len(out), len(data)]
+        out += data
     shutil.rmtree(tmp)
     open(os.path.join(root, "valley/audio", pack), "wb").write(bytes(out))
     if pack not in idx["packs"]: idx["packs"].append(pack)
