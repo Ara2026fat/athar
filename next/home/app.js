@@ -1558,7 +1558,7 @@
     var T = MIS_TASKS.filter(function(t){ return t.k === kind; })[0];
     var after = misRank(d.total);
     setTimeout(function(){
-      showToast(all ? "أنجزتَ كل رحلة اليوم! +٤ نجوم 🌟" : "⭐ نجمة جديدة: " + T.t);
+      showToast(all ? "وفّقك الله، أنجزتَ رحلات اليوم! +٤ نجوم 🌟" : "⭐ نجمة جديدة: " + T.t);
       burst(["⭐", "✨"], 10);
       if(after > before) setTimeout(function(){ showToast("رتبة جديدة: " + MIS_RANKS[after][1] + " " + MIS_RANKS[after][2]); burst(["🎉", MIS_RANKS[after][1]], 16); sfx("done"); }, 2300);
     }, 600);
