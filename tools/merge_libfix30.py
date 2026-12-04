@@ -14,6 +14,7 @@ def app_hash(t):
     for c in t: x = (((x << 5) + x) ^ ord(c)) & 0xFFFFFFFF
     return format(x, "x")
 def main():
+    TAG = sys.argv[2] if len(sys.argv) > 2 else "30"
     zp = sys.argv[1]; zf = zipfile.ZipFile(zp); meta = json.loads(zf.read("usul-index.json")); raw = zf.read("sp_usul.bin")
     si = json.load(open(os.path.join(root, "story-index.json"), encoding="utf-8"))
     val, app, none = {}, {}, []
@@ -30,8 +31,8 @@ def main():
         p = os.path.join(tmp, name)
         with zipfile.ZipFile(p, "w") as z: z.writestr("sp_usul.bin", raw); z.writestr("usul-index.json", json.dumps(m, ensure_ascii=False))
         return p
-    pv = mk("athar-libfix30v-voice.zip", val, {h: meta["texts"][h] for h in val})
-    pa = mk("athar-libfix30-voice.zip", app, {k: "" for k in app})
-    subprocess.check_call([sys.executable, os.path.join(root, "tools/merge_valley_ayah.py"), pv, "--tag", "rev30", "--voice", "auto"])
+    pv = mk("athar-libfix%sv-voice.zip" % TAG, val, {h: meta["texts"][h] for h in val})
+    pa = mk("athar-libfix%s-voice.zip" % TAG, app, {k: "" for k in app})
+    subprocess.check_call([sys.executable, os.path.join(root, "tools/merge_valley_ayah.py"), pv, "--tag", "rev" + TAG, "--voice", "auto"])
     subprocess.check_call([sys.executable, os.path.join(root, "tools/merge_review.py"), pa])
 if __name__ == "__main__": main()
