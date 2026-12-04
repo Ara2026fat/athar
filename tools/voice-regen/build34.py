@@ -23,7 +23,7 @@ CAT=['q']*len(nm)+['praise']*len(cc)
 BOOKS=[["١ أرقام وحساب وألعاب (التطبيق)",0,len(nm)],["٢ عبارات التشجيع القصيرة (c001–c091)",len(nm),len(LINES)]]
 TINFO=[[BOOKS[0][0],2,"التطبيق: أرقام، ريالات، ساعات، أثقل وأخفّ، جدول الضرب (sp_nm وsp_mq)"],[BOOKS[1][0],4,"ملفات c001–c091 المنفردة (VCL) — أصواتها متباينة"]]
 J=lambda o:json.dumps(o,ensure_ascii=False)
-s=open(os.path.join(R,'tools/libfix/38.html'),encoding='utf8').read()
+s=open(os.path.join(R,'tools/libfix/39.html'),encoding='utf8').read()
 s=re.sub(r'const LINES=\[.*?\];',lambda m:'const LINES='+J(LINES)+';',s,count=1,flags=re.S)
 s=re.sub(r'const BOOKS=\[.*?\];',lambda m:'const BOOKS='+J(BOOKS)+';',s,count=1,flags=re.S)
 s=re.sub(r'const DRAFT=\[.*?\];',lambda m:'const DRAFT='+J(DRAFT)+';',s,count=1,flags=re.S)
