@@ -1,0 +1,50 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>توليد صوت فيديو السلسلة</title>
+<style>
+:root{--g:#28522F;--p:#FFF7E6;--o:#C9974C;--i:#3A2E24}
+*{box-sizing:border-box}body{margin:0;background:var(--p);color:var(--i);font:17px/1.7 "Noto Naskh Arabic","Amiri",serif;padding:16px;max-width:900px;margin:auto}
+h1{background:var(--g);color:var(--p);border:3px solid var(--o);border-radius:14px;text-align:center;padding:10px;font-size:26px}
+.box{background:#fff;border:2px solid var(--o);border-radius:12px;padding:12px;margin:12px 0}
+label{display:block;font-weight:700;margin-top:6px}
+input,select,textarea{width:100%;font:inherit;padding:8px;border:1px solid #bda77a;border-radius:8px;background:#fffdf6}
+textarea{min-height:120px}input[type=range]{padding:0}
+button{font:inherit;font-weight:700;background:var(--g);color:var(--p);border:0;border-radius:10px;padding:8px 16px;cursor:pointer;margin:4px 0 4px 8px}
+button:disabled{opacity:.5}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+.st{font-size:15px;color:#6b5a45}.ok{color:#1E6F5C;font-weight:700}.er{color:#B4472B;font-weight:700}
+audio{width:100%;margin-top:6px}[dir=ltr]{direction:ltr;text-align:left}
+</style><body>
+<h1>توليد صوت فيديو سلسلة أثر</h1>
+<div class="box">
+<label>مفتاح ElevenLabs (لا يُحفظ، يبقى في هذه الصفحة فقط)</label><input id="k" type="password" dir="ltr" autocomplete="off" placeholder="sk_…">
+<div class="row"><div><label>معرّف الصوت</label><input id="v" dir="ltr" value="RIABj9MssSQsHdV3UfTu"></div>
+<div><label>النموذج</label><select id="m" dir="ltr"><option value="eleven_multilingual_v2">eleven_multilingual_v2</option><option value="eleven_v3">eleven_v3</option><option value="eleven_turbo_v2_5">eleven_turbo_v2_5</option></select></div></div>
+<label>الثبات: <span id="sv">0.5</span></label><input id="s" type="range" min="0.1" max="1" step="0.05" value="0.5">
+<button id="all">توليد المقاطع كلها بالتتابع</button><button id="zip" disabled>تنزيل الكل zip</button> <span class="st" id="msg"></span>
+</div>
+<div id="list"></div>
+<script>
+const CLIPS=[{"n": "01", "label": "افتتاحية", "text": "سلسلةُ أثرٍ التعليمية: خمسةٌ وستون كتابًا تقريبًا، ونحوُ خمسةِ آلافٍ وثلاثِمئةِ صفحة، بمقاسٍ مربعٍ واحدٍ وعشرين سنتيمترًا. وهي على ثلاثِ مراحل: البَذرةُ لعمرِ ثلاثٍ إلى أربعِ سنوات، والغُصنُ لخمسٍ إلى ستّ، والثمرةُ لسبعِ سنواتٍ فأكثر."}, {"n": "02", "label": "أذكاري (التجريبي)", "text": "نبدأ بالكتابِ التجريبيّ «أذكاري»: أربعةٌ وثمانون صفحة، فيه اثنان وخمسون ذكرًا من أذكارِ اليوم، يصحبُ فيه أثرٌ أختَه جَنى. وله تسعةُ أقسام: صباحيَ الجميل، ثم أخرجُ وأعود، ثم في بيتِ الله، ثم على المائدة، ثم مع الناس، ثم مشاعري، ثم تحتَ السماء، ثم ليلتي، وأخيرًا: أذكرُ اللهَ دائمًا."}, {"n": "03", "label": "الأذكار والدعاء", "text": "في قسمِ الأذكارِ والدعاءِ ثلاثةُ كتب: أذكاريَ الصغيرة، وأذكارُ يومي من الصباحِ إلى المساء، وذكرٌ ودعاءٌ واستغفار."}, {"n": "04", "label": "لغتي", "text": "وفي لغتي ثلاثةُ كتب: حروفي لأتعرّفَ على الحروف، ثم أشكالُ حروفي وحركاتُها، ثم أقرأُ كلماتِ القرآن."}, {"n": "05", "label": "رحلة الوادي", "text": "ورحلةُ الوادي ستةُ كتب، تبدأ من يومي: من الاستيقاظِ إلى المائدة، وتصلُ إلى النيّةِ والأحكامِ والإحسان، في ثلاثةٍ وتسعين درسًا."}, {"n": "06", "label": "دليل المعلمة", "text": "ودليلُ المعلمةِ ثلاثةُ كتب، لكلِّ مستوى كتاب: المستوى الأول من ثلاثٍ إلى أربعِ سنوات، والثاني من أربعٍ إلى خمس، والثالث من خمسٍ إلى ستّ."}, {"n": "07", "label": "أوراق العمل", "text": "وأوراقُ عملِ الروضةِ ثلاثةُ كتب: تتبّعُ الحرف، وعدّ، وتلوين، وبطاقةُ البيت. ولكلِّ مستوى ثلاثون أسبوعًا."}, {"n": "08", "label": "القرآن الكريم", "text": "وللقرآنِ الكريمِ ستةُ كتب: مصحفي الصغير من الأولِ إلى الثالث، ثم مصحفي الرابع: من الأعلى إلى القارعة، ثم مصحفي الخامس: من النبأِ إلى الطارق، ثم أحبُّ القرآن."}, {"n": "09", "label": "عالم الأرقام", "text": "وعالَمُ الأرقامِ كتابان: أَعُدُّ وأَلعب، وأَحسُبُ وأَقيس."}, {"n": "10", "label": "قصص الأنبياء", "text": "وقصصُ الأنبياءِ سبعةُ كتب: أنبياءُ اللهِ سبعُ قصصٍ قصيرة، ثم قصصُ الأنبياءِ من واحدٍ إلى ستّة، من آدمَ إلى عيسى عليهمُ السلام."}, {"n": "11", "label": "مكتبة الطفل المسلم", "text": "ومكتبةُ الطفلِ المسلمِ اثنان وثلاثون كتابًا في خمسِ مجموعات. العقيدةُ والعبادة: أُحِبُّ ربّي، والأصولُ الثلاثةُ وأركانُ الإيمان، وأسئلتي عن ديني، وقلبي مع الله، وأتطهّرُ وأُصلّي، ومسجدي ونظافتي وقيامي، وأركانُ الإسلام. والسيرةُ والصحابة: أُحِبُّ نبيّي صلّى اللهُ عليه وسلّم، وسيرةُ نبيّي، وصحابةُ رسولِ الله. والحكايات: حكاياتُ الصحابةِ والصحابيات، والحكاياتُ النبويّة، وحكاياتُ الصدقِ والرحمةِ والعبادة. والقرآنُ والأخلاق: عِبَرٌ من القرآن، وأخلاقي، والحياءُ والرحمةُ والتعاون، وأبي وأمّي والصدقُ والرفق. وأخيرًا الآدابُ والحقوقُ وحياتي اليومية: آدابي، وحقوقي وواجباتي، وآدابُ طعامي ونومي، وبيتي وجسمي، وألوانُ الكونِ وأيامي، وركنُ الكبار."}, {"n": "12", "label": "ترتيب الإصدار", "text": "وترتيبُ الإصدار: أولًا الكتابُ التجريبيّ «أذكاري». ثم عُدّةُ المستوى الأولِ كاملة: الإخلاصُ والكوثرُ والنصر، وحروفي، والأرقام، وأُحِبُّ ربّي، وبيتي وجسمي، وآدابُ طعامي ونومي، ودليلُ المعلمةِ وأوراقُ العملِ للمستوى الأول. ثم باقي البَذرةِ والمستوى الثاني، ثم الغُصن، ثم الثمرة."}, {"n": "13", "label": "الخاتمة", "text": "والمراجعةُ الشرعيةُ شرطٌ قبل كلِّ طباعة، والنصُّ يُركَّبُ متجهًا، والصورُ بدقةِ أربعةِ كيه. سلسلةُ أثرٍ التعليمية."}];
+const $=i=>document.getElementById(i),blobs={};
+$("s").oninput=()=>$("sv").textContent=$("s").value;
+const L=$("list");
+CLIPS.forEach(c=>{const d=document.createElement("div");d.className="box";d.innerHTML='<b>'+c.n+' · '+c.label+'</b><textarea id="t'+c.n+'"></textarea><button id="g'+c.n+'">توليد</button><a id="d'+c.n+'" hidden><button type="button">تنزيل '+c.n+'.mp3</button></a><span class="st" id="u'+c.n+'"></span><audio id="a'+c.n+'" controls hidden></audio>';L.appendChild(d);$("t"+c.n).value=c.text;$("g"+c.n).onclick=()=>gen(c.n)});
+async function gen(n){const k=$("k").value.trim();if(!k){alert("أدخل مفتاح ElevenLabs أولًا");return false}
+const u=$("u"+n);u.className="st";u.textContent="جارٍ التوليد…";$("g"+n).disabled=true;
+try{const r=await fetch("https://api.elevenlabs.io/v1/text-to-speech/"+encodeURIComponent($("v").value.trim())+"?output_format=mp3_44100_128",{method:"POST",headers:{"xi-api-key":k,"Content-Type":"application/json",Accept:"audio/mpeg"},body:JSON.stringify({text:$("t"+n).value.trim(),model_id:$("m").value,voice_settings:{stability:+$("s").value,similarity_boost:.8,style:0,use_speaker_boost:true}})});
+if(!r.ok){let e="";try{e=(await r.text()).slice(0,160)}catch(_){}throw new Error(r.status+" "+e)}
+const b=await r.blob();blobs[n]=b;const url=URL.createObjectURL(b);const a=$("a"+n);a.src=url;a.hidden=false;const dl=$("d"+n);dl.href=url;dl.download=n+".mp3";dl.hidden=false;
+u.className="st ok";u.textContent=" تم ("+Math.round(b.size/1024)+" ك.ب)";$("zip").disabled=false;return true}
+catch(e){u.className="st er";u.textContent=" فشل: "+e.message;return false}finally{$("g"+n).disabled=false}}
+$("all").onclick=async()=>{$("all").disabled=true;for(const c of CLIPS){if(blobs[c.n])continue;$("msg").textContent="المقطع "+c.n+" من 13";const ok=await gen(c.n);if(!ok)break}$("msg").textContent="انتهى";$("all").disabled=false};
+const T=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc=u=>{let c=~0;for(let i=0;i<u.length;i++)c=T[(c^u[i])&255]^(c>>>8);return(~c)>>>0};
+async function makeZip(){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+for(const c of CLIPS){const b=blobs[c.n];if(!b)continue;const data=new Uint8Array(await b.arrayBuffer()),nm=enc.encode(c.n+".mp3"),cr=crc(data);
+const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint32(14,cr,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,nm.length,true);
+parts.push(h.buffer,nm,data);
+const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x0800,true);e.setUint32(16,cr,true);e.setUint32(20,data.length,true);e.setUint32(24,data.length,true);e.setUint16(28,nm.length,true);e.setUint32(42,off,true);cd.push(e.buffer,nm);
+off+=30+nm.length+data.length}
+const cdl=cd.reduce((a,x)=>a+x.byteLength,0),end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,cd.length/2,true);end.setUint16(10,cd.length/2,true);end.setUint32(12,cdl,true);end.setUint32(16,off,true);
+return new Blob([...parts,...cd,end.buffer],{type:"application/zip"})}
+$("zip").onclick=async()=>{const z=await makeZip(),a=document.createElement("a");a.href=URL.createObjectURL(z);a.download="series-voice.zip";a.click()};
+</script></body></html>
