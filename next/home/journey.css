@@ -11,20 +11,21 @@
 .jr .jr-dock{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:14px 14px 26px;border-radius:30px 30px 0 0;background:linear-gradient(#fff8e6f2,#f6ecd0f7);box-shadow:0 -10px 28px #0004;display:flex;flex-direction:column;gap:12px}
 .jr .jr-go{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:24px;padding:10px 14px;cursor:pointer;background:linear-gradient(#ffd75e,#f2b632);box-shadow:0 5px 0 #c98f12,0 10px 18px #0003;font-family:inherit;text-align:right;animation:jrp 2.4s ease-in-out infinite}
 @keyframes jrp{50%{transform:scale(1.02)}}
-.jr .jr-go img{width:70px;height:70px;object-fit:contain;filter:drop-shadow(0 3px 3px #0004);background:#fffbe8;border-radius:50%;padding:7px;border:3px solid #fff}
+.jr .jr-go img{width:76px;height:76px;object-fit:cover;border-radius:20px;border:3px solid #fff;box-shadow:0 3px 6px #0003}
 .jr .jr-go b{display:block;font-size:26px;color:#3a2c00;line-height:1.1}.jr .jr-go small{display:block;font-size:16px;color:#6b5210;font-weight:700}
 .jr .jr-go i{margin-right:auto;font-style:normal;font-size:30px;color:#3a2c00}
 .jr .jr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.jr .jr-it{border:0;border-radius:22px;background:#fffdf4;box-shadow:0 4px 0 var(--c),0 8px 14px #0002;padding:10px 4px 8px;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;border:3px solid var(--c);transition:transform .15s}
+.jr .jr-it{border:3px solid var(--c);border-radius:22px;background:#fffdf4;box-shadow:0 4px 0 var(--c),0 8px 14px #0002;padding:0;overflow:hidden;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:stretch;gap:0;transition:transform .15s}
 .jr .jr-it:active{transform:scale(.95)}
-.jr .jr-it img{width:62px;height:62px;object-fit:contain}
-.jr .jr-it span{font-size:15px;font-weight:800;color:#23312a;line-height:1.15;text-align:center}
+.jr .jr-it img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.jr .jr-it span{padding:5px 2px 6px;font-size:15px;font-weight:800;color:#23312a;line-height:1.15;text-align:center}
 /* صفحة تعريف الباب */
 .jr-land{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px 24px;text-align:center;color:#fff;direction:rtl;font-family:'Baloo Bhaijan 2','Tajawal',sans-serif;background:linear-gradient(165deg,var(--a),var(--b))}
 .jr-land.on{display:flex;animation:jrin .35s ease both}
 @keyframes jrin{from{opacity:0;transform:scale(1.04)}}
 .jr-land .jl-ring{width:min(62vw,250px);aspect-ratio:1;border-radius:50%;background:radial-gradient(#fffdf0,#f6ecd0);border:8px solid #fff;box-shadow:0 0 0 14px #ffffff33,0 18px 34px #0005;display:flex;align-items:center;justify-content:center;animation:jrb 3s ease-in-out infinite}
 .jr-land .jl-ring img{width:66%}
+.jr-land .jl-ring img[src*="/doors/"]{width:100%;height:100%;border-radius:50%;object-fit:cover}
 .jr-land h2{margin:6px 0 0;font-size:38px;text-shadow:0 3px 8px #0005}
 .jr-land p{margin:0;font-size:20px;line-height:1.6;max-width:320px;text-shadow:0 2px 6px #0004;font-family:'Tajawal',sans-serif;font-weight:700}
 .jr-land .jl-in{margin-top:10px;border:0;border-radius:99px;background:#ffd75e;color:#3a2c00;font-weight:800;font-size:26px;font-family:inherit;min-height:56px;padding:10px 52px;box-shadow:0 6px 0 #c98f12,0 12px 20px #0004;cursor:pointer}
