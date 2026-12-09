@@ -17,7 +17,7 @@
    من تعديلات.
    ═══════════════════════════════════════════════════════════════ */
 
-const CACHE_VERSION = 'v186';
+const CACHE_VERSION = 'v187';
 const CACHE_NAME = 'athar-quran-u-' + CACHE_VERSION;
 // [موقع موحَّد] /valley/ تطبيق مستقلّ بعامله وذاكرته: لا نعترض أي طلب منه ولا نخزّنه
 const VALLEY_PATH = new URL('valley/', self.registration.scope).pathname;
@@ -473,6 +473,7 @@ const CORE_ASSETS = [
   './next/home/fx.js',
   './next/home/audio.js',
   './next/home/journey.js',
+  './next/home/img/athar_back.webp',
   './next/home/scene.js',
   './next/home/pathline.js',
   './next/home/img/idle.webp',

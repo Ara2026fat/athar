@@ -42,10 +42,29 @@ function open(k,f){cur=by[k];cb=f||null;if(!cur)return;
 land.style.setProperty("--a",cur.a);land.style.setProperty("--b",cur.b);
 land.querySelector("img").src=ic(cur);land.querySelector("h2").textContent=cur.l;land.setAttribute("aria-label",cur.l);land.querySelector("p").textContent=cur.t;land.classList.add("on");try{land.querySelector(".jl-in").focus({preventScroll:true})}catch(e){}}
 function close(){land.classList.remove("on")}
+/* حركة الدخول الموحّدة: تكبير نحو الباب + أثر من الخلف يمشي داخلًا (~1.1ث)، تُتخطى بلمسة، وتُلغى مع تقليل الحركة */
+function walkIn(d,done){
+var rm=W.matchMedia&&W.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(rm||!D.body.animate){done();return}
+var o=D.createElement("div");o.setAttribute("aria-hidden","true");
+o.style.cssText="position:fixed;inset:0;z-index:99999;overflow:hidden;background:radial-gradient(circle at 50% 46%,"+d.a+","+d.b+");opacity:0";
+var door=new Image();door.src=ic(d);door.alt="";
+door.style.cssText="position:absolute;left:50%;top:44%;width:min(46vw,260px);height:auto;border-radius:22px;transform:translate(-50%,-50%);box-shadow:0 10px 34px rgba(0,0,0,.28)";
+var ath=new Image();ath.src="next/home/img/athar_back.webp";ath.alt="";
+ath.style.cssText="position:absolute;left:50%;bottom:0;height:min(34vh,300px);width:auto;transform:translate(-50%,0);filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))";
+o.appendChild(door);o.appendChild(ath);D.body.appendChild(o);
+var fin=false;function end(){if(fin)return;fin=true;try{o.remove()}catch(e){}done()}
+o.addEventListener("click",end);
+var T=1100;
+o.animate([{opacity:0},{opacity:1}],{duration:220,fill:"forwards"});
+door.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:"translate(-50%,-50%) scale(3.6)",opacity:0}],{duration:T,easing:"cubic-bezier(.5,0,.8,.4)",fill:"forwards"});
+var a=ath.animate([{transform:"translate(-50%,0) scale(1)",opacity:1},{transform:"translate(-50%,-34vh) scale(.42)",opacity:0}],{duration:T,easing:"ease-in",fill:"forwards"});
+a.onfinish=end;setTimeout(end,T+500)}
 function enter(){var d=cur,f=cb;if(!d)return;close();
 if(f){f();return}
+walkIn(d,function(){
 if(d.k==="valley"&&PV){location.href="valley/next.html";return}
-var el=$(d.d);W.__atharQuietTap=Date.now()+600;if(el)el.click()}
+var el=$(d.d);W.__atharQuietTap=Date.now()+600;if(el)el.click()})}
 W.AtharLand={open:open};
 if(DOCK)D.getElementById("homeWorld").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(b)open(b.getAttribute("data-k"))});
 land.querySelector(".jl-in").addEventListener("click",enter);land.querySelector(".jl-bk").addEventListener("click",close);
