@@ -2280,12 +2280,28 @@
         .then(function(j){ if(j && j.e) VST = j; }).catch(function(){});
     }catch(e){}
   }
+  var vClips = {};
   function vPackBlob(ref){
-    var name = VST.packs[ref[0]];
-    if(!vPacks[name]) vPacks[name] = fetch(name).then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }).catch(function(e){ delete vPacks[name]; throw e; });
-    return vPacks[name].then(function(buf){
-      return new Blob([buf.slice(ref[1], ref[1] + ref[2])], { type: "audio/mpeg" });
+    var name = VST.packs[ref[0]], key = ref.join(",");
+    function cut(buf){ return new Blob([buf.slice(ref[1], ref[1] + ref[2])], { type: "audio/mpeg" }); }
+    if(vPacks[name]) return vPacks[name].then(cut);
+    if(vClips[key]) return vClips[key];
+    /* نجلب القطعة المطلوبة فقط (Range) بدل تنزيل الملف كاملًا (بعض الملفات ١٥ ميغا)؛ وإن لم يدعم الخادم ذلك رجعنا للتنزيل الكامل */
+    var p = fetch(name, { headers: { Range: "bytes=" + ref[1] + "-" + (ref[1] + ref[2] - 1) } }).then(function(r){
+      if(r.status === 206) return r.arrayBuffer().then(function(buf){
+        if(buf.byteLength !== ref[2]) throw 0;
+        return new Blob([buf], { type: "audio/mpeg" });
+      });
+      if(!r.ok) throw 0;
+      var full = r.arrayBuffer(); vPacks[name] = full;
+      return full.then(cut);
+    }).catch(function(){
+      delete vClips[key];
+      if(!vPacks[name]) vPacks[name] = fetch(name).then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }).catch(function(e){ delete vPacks[name]; throw e; });
+      return vPacks[name].then(cut);
     });
+    vClips[key] = p;
+    return p;
   }
   function ttsSay(text, done){
     try{
@@ -3430,8 +3446,11 @@
       b.addEventListener("click", function(){
         if(locked) return;
         if(o.t === a.t){
-          locked = true; b.classList.add("ok"); sfx("done"); burst(["⭐", a.e], 8); speak(a.t);
-          setTimeout(function(){ adkQuiz(round + 1, right + (first ? 1 : 0)); }, 1500);
+          locked = true; b.classList.add("ok"); sfx("done"); burst(["⭐", a.e], 8);
+          /* ننتقل للسؤال التالي بعد انتهاء الذكر كاملًا (لا بعد مدّة ثابتة)، وفيه مهلة احتياط إن تعذّر الصوت */
+          var adv = false, go = function(){ if(adv || !body.contains(list)) return; adv = true; adkQuiz(round + 1, right + (first ? 1 : 0)); };
+          speak(a.t, function(){ setTimeout(go, 800); });
+          setTimeout(go, 14000);
         } else { first = false; b.classList.add("bad"); oops(); haptic(20); }
       });
       list.appendChild(b);
