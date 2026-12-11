@@ -63,10 +63,10 @@ const BOOKS=[["جمل اللباس", 0, 3]];let curB=0;const inBook=i=>i>=BOOKS[
 /* الدفعة الحالية: أول ١٠٠ جملة من هذا القسم لم تُدمج ولم تُنزَّل ولم تُحذف. لا يظهر غيرها في الصفحة */
 function bset(){if(_bs&&_bk===curB)return _bs;const s=new Set();try{for(let i=BOOKS[curB][1];i<BOOKS[curB][2]&&s.size<100;i++){const l=L[i];if(!l||l.merged||REJ.includes(i))continue;if(l._h==null)l._h=vHash(l.text);if(EXP.has(l._h))continue;s.add(i)}}catch(e){for(let i=BOOKS[curB][1];i<BOOKS[curB][2]&&s.size<100;i++)s.add(i);return s}_bs=s;_bk=curB;return s}
 const inB=i=>inBook(i)&&bset().has(i);
-const DRAFT=["صَلِّ كُلَّ صَلَاةٍ فِي أَوَّلِ وَقْتِهَا، وَلَا تَشْغَلْكَ عَنْهَا لُعْبَةٌ وَلَا نَوْمٌ.", "اجْتَنِبِ الْمَعَاصِيَ دَائِمًا، وَوَاظِبْ عَلَى الطَّاعَاتِ."];
+const DRAFT=LINES.slice();
 const $=id=>document.getElementById(id);
 const L=LINES.map(t=>({text:t,blob:null,sent:null,bytes:null,mark:null,custom:null,al:null,note:""}));
-const CAT=["teach", "teach"];const CATS={"dua": ["ذكر ودعاء", 3], "hadith": ["حديث نبوي", 3], "aya": ["آيات وسور", 3], "teach": ["تعليمات وشرح", 2], "q": ["سؤال وتحدٍّ", 2], "scene": ["مشهد وسرد (صوت أثر)", 1], "story": ["قصة", 3], "lib": ["كتب ومكتبة", 3], "praise": ["تشجيع وترحيب (طفولي)", 4]};const SLN={"1":"١ أثر","2":"٢ تعليمات","3":"٣ أذكار","4":"٤ شبيه أوس"};const TINFO=[["جمل اللباس", 2, "الوادي: توجيهات"]];const TVS=TINFO.map(t=>String(t[1]));BOOKS.forEach((b,k)=>{for(let i=b[1];i<b[2];i++)L[i].vs=TVS[k]});L.forEach((l,i)=>{l.cat=CAT[i]});
+const CAT=["teach", "teach", "teach"];const CATS={"dua": ["ذكر ودعاء", 3], "hadith": ["حديث نبوي", 3], "aya": ["آيات وسور", 3], "teach": ["تعليمات وشرح", 2], "q": ["سؤال وتحدٍّ", 2], "scene": ["مشهد وسرد (صوت أثر)", 1], "story": ["قصة", 3], "lib": ["كتب ومكتبة", 3], "praise": ["تشجيع وترحيب (طفولي)", 4]};const SLN={"1":"١ أثر","2":"٢ تعليمات","3":"٣ أذكار","4":"٤ شبيه أوس"};const TINFO=[["جمل اللباس", 2, "الوادي: توجيهات"]];const TVS=TINFO.map(t=>String(t[1]));BOOKS.forEach((b,k)=>{for(let i=b[1];i<b[2];i++)L[i].vs=TVS[k]});L.forEach((l,i)=>{l.cat=CAT[i]});L[0].vs="2";L[1].vs="2";L[2].vs="3";
 function vNorm(t){return String(t).replace(/[ً-ٰٟـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/[!؟?.,،:؛]+/g," ").replace(/\s+/g," ").replace(/^ | $/g,"")}
 function vHash(t){const n=vNorm(t);let x=5381;for(let i=0;i<n.length;i++)x=(((x<<5)+x)^n.charCodeAt(i))>>>0;return x.toString(16)}
 const D="[\\u064B-\\u065F\\u0670]*",LET="\\u0621-\\u064A\\u0671";
