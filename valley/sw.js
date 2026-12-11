@@ -9,16 +9,16 @@
    - audio/index.json يُخزَّن بحذر (فشله لا يُفشل التثبيت)، وحزم sp_*.bin
      لا يعترضها العامل: تخزّنها الصفحة في athar-packs-v1.
    ═══════════════════════════════════════════════════════════════ */
-const CACHE = "athar-shell-v12-r32";
+const CACHE = "athar-shell-v12-r33";
 const KIDC = "athar-kid-v1";   /* أصوات أثر الجديدة: تُخزَّن عند أول طلب (الدرس) لا دفعة واحدة، ولا تُحذف عند تحديث الصدفة */
-const SHELL = ["./", "./index.html"];
+const SHELL = ["./", "./index.html", "./rihlat.js", "./rihla.js"];
 const OPTIONAL = ["./audio/index.json", "./sequence.json", "./img/map/map_day.webp", "./img/map/map_sun.webp", "./img/map/map_night.webp"];   /* قد لا توجد: لا تُفشل التثبيت */
 /* [أصول] ذاكرة مستقلة عن رقم الصدفة: تبقى عند تحديث الصدفة، ويرفع رقمها فقط من يغيّر ملفًا داخل img/ أو fonts/ */
 const ASSETS = "athar-assets-v2";
 const PRECACHE = [
   "../next/assets/fonts/rubik-ar-lat-var.woff2", "../next/assets/fonts/salawat-noto.woff2",
   "../next/shared/reward.css", "../next/shared/reward.js", "../next/shared/nav.js",   /* نجوم أثر: وحدة مشتركة */
-  "./img/athar/idle.webp", "./img/athar/hello.webp", "./img/athar/joy.webp", "./img/athar/think.webp",
+  "./img/rihla/oasis_l1.webp", "./img/athar/idle.webp", "./img/athar/hello.webp", "./img/athar/joy.webp", "./img/athar/think.webp",
   "./img/athar/read.webp", "./img/athar/listen.webp", "./img/athar/cheer.webp",
   "./img/friends/aws_wave.webp", "./img/friends/baraa_wave.webp", "./img/friends/rayyan_wave.webp",
   "./img/friends/tamim_wave.webp", "./img/friends/ziyad_wave.webp",
