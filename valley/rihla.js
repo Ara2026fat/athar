@@ -14,12 +14,16 @@
   var R = root.ATHAR_RIHLAT, App = root.App, State = root.State;
   if (!on || !R || !App || !State) return;
 
-  /* شارة صغيرة تؤكّد أنك داخل نسخة الرحلات، وتعيدك للقديمة بضغطة */
+  /* شارة صغيرة تؤكّد أنك داخل نسخة الرحلات (على شاشة الدخول وشاشة الرحلة فقط، لا داخل الدرس) */
+  var BADGE_CSS = "font:600 11px/1.5 system-ui,sans-serif;color:#fff;background:rgba(20,60,40,.82);padding:3px 10px;border-radius:10px;text-decoration:none;direction:rtl;white-space:nowrap";
   try {
-    var bd = document.createElement("a");
-    bd.href = "?rihlat=0"; bd.textContent = "نسخة الرحلات التجريبية · اضغط للعودة إلى القديمة";
-    bd.style.cssText = "position:fixed;left:8px;bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:40;font:600 11px/1.5 system-ui,sans-serif;color:#fff;background:rgba(20,60,40,.8);padding:3px 10px;border-radius:10px;text-decoration:none;direction:rtl";
-    document.body.appendChild(bd);
+    var gate = document.getElementById("gate");
+    if (gate) {
+      var bd = document.createElement("a");
+      bd.href = "?rihlat=0"; bd.textContent = "نسخة الرحلات التجريبية · للعودة إلى القديمة اضغط هنا";
+      bd.style.cssText = BADGE_CSS + ";position:absolute;left:8px;top:calc(10px + env(safe-area-inset-top,0px));z-index:5";
+      gate.appendChild(bd);
+    }
   } catch (e) {}
 
   var PLACE = { home: "البيت", road: "الطريق", spring: "النبع", hill: "التلّة", masjid: "المسجد" };
@@ -239,6 +243,10 @@
     sheet = '<div class="rh-sheet"><h1>' + title + '</h1><div class="rh-sub">' + sub + '</div>' + btn + '</div>';
     html = '<div class="rh-rst"><img class="rh-bg" src="img/rihla/oasis_l1.webp" alt="">' + stage + '</div>' + top + sheet;
     el.innerHTML = html;
+    var obd = document.createElement("a");
+    obd.href = "?rihlat=0"; obd.textContent = "نسخة الرحلات التجريبية · للعودة إلى القديمة اضغط هنا";
+    obd.style.cssText = BADGE_CSS + ";position:absolute;left:50%;transform:translateX(-50%);top:calc(66px + env(safe-area-inset-top,0px));z-index:3;opacity:.9";
+    el.appendChild(obd);
     el.classList.add("on");
     layout();
     requestAnimationFrame(function () { el.classList.add("vis"); });
