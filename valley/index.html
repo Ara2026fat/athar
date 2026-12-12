@@ -188,6 +188,7 @@ body{font-family:Rubik,"Athar Salawat",system-ui,sans-serif;color:var(--ink);dis
 .srccard{background:linear-gradient(#FFFDF4,#F6EEDC);border:3.5px solid var(--wood);
   border-radius:20px;padding:14px 15px;font-size:16.5px;line-height:1.9;text-align:center}
 .srccard .ref{display:block;font-size:13.5px;color:#6B5C42;margin-top:7px}
+button.again{display:block;margin:12px auto 0;min-height:52px;padding:8px 26px;font-size:19px;font-weight:700;border:3px solid var(--wood)!important;border-radius:999px;background:#F6B93B!important;color:#3B2A1E!important;text-decoration:none!important;opacity:1!important;box-shadow:0 3px 0 #6A4630;cursor:pointer}
 .mission{background:linear-gradient(#FBEBD4,#F4DCB4);border:3.5px solid var(--wood);
   border-radius:22px;padding:16px;text-align:center;font-size:17.5px;line-height:1.8}
 .mission .who{font-size:13.5px;color:var(--soft);margin-top:9px}
@@ -2070,6 +2071,9 @@ source(b, stage, api) {
   const card = el("div", "srccard", `<p>${e.text}<span class="ref">${e.ref || ""}</span></p>`);
   readable(card, b.audio);
   box.append(card);
+  const again = el("button", "ghost again", "↻ أعد الذكر");
+  again.onclick = e => { e.stopPropagation(); A().say(b.audio); };
+  box.append(again);
   stage.append(box);
   api.nextBtn(box);
   A().say(b.audio, { onEnd: () => api.guide(".next", "next") });
