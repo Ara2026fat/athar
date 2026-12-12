@@ -8,11 +8,19 @@
   try {
     var m = /[?&]rihlat=([01])/.exec(location.search);
     if (m) localStorage.setItem("athar.rihlat", m[1]);
-    on = localStorage.getItem("athar.rihlat") === "1" &&
-      !/[?&]legacy=1/.test(location.search) && localStorage.getItem("athar.seq") !== "0";
+    /* اختيارك الصريح لنسخة الرحلات (?rihlat=1) يبقى فعّالًا حتى تطفئه بـ ?rihlat=0، ويتقدّم على خيار «المسار القديم» المحفوظ */
+    on = localStorage.getItem("athar.rihlat") === "1" && !/[?&]legacy=1/.test(location.search);
   } catch (e) {}
   var R = root.ATHAR_RIHLAT, App = root.App, State = root.State;
   if (!on || !R || !App || !State) return;
+
+  /* شارة صغيرة تؤكّد أنك داخل نسخة الرحلات، وتعيدك للقديمة بضغطة */
+  try {
+    var bd = document.createElement("a");
+    bd.href = "?rihlat=0"; bd.textContent = "نسخة الرحلات التجريبية · اضغط للعودة إلى القديمة";
+    bd.style.cssText = "position:fixed;left:8px;bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:40;font:600 11px/1.5 system-ui,sans-serif;color:#fff;background:rgba(20,60,40,.8);padding:3px 10px;border-radius:10px;text-decoration:none;direction:rtl";
+    document.body.appendChild(bd);
+  } catch (e) {}
 
   var PLACE = { home: "البيت", road: "الطريق", spring: "النبع", hill: "التلّة", masjid: "المسجد" };
   var AR = function (n) { return Number(n).toLocaleString("ar-EG"); };
