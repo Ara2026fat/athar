@@ -70,6 +70,34 @@
   App.showTomorrow = function () { show(); };
   /* الإرشاد القديم (سهم يدلّ على مكان في الخريطة) لا معنى له فوق شاشة الرحلة */
   if (root.Guide) { root.Guide.watch = function () {}; }
+  /* الدروس داخل الواحة نفسها: خلفية كل مكان = مشهد الواحة مقرَّبًا إلى محطته (لا غرف البيت والمسجد القديمة).
+     الإحداثيات على صورة الواحة (١٢٠٠×٢١٥٠)؛ المقياس ١ = الصورة كاملة. */
+  var OASIS = "img/rihla/oasis_l1.webp";
+  var FOCUS = { home: [900, 1650, 1], road: [700, 1010, 1.55], spring: [330, 640, 1.65], hill: [950, 820, 1.6], masjid: [380, 1150, 1.4] };
+  var VW = 400, VH = 720, TGT = [230, 262], sOasis = false;
+  function oasisApply(place) {
+    var f = FOCUS[place] || FOCUS.home, s = f[2];
+    var fx = f[0] * VW / 1200, fy = f[1] * VH / 2150;
+    var tx = Math.min(0, Math.max(VW * (1 - s), TGT[0] - s * fx));
+    var ty = Math.min(0, Math.max(VH * (1 - s), TGT[1] - s * fy));
+    if (s === 1) { tx = 0; ty = 0; }
+    ["pbBl", "pbA", "pbB"].forEach(function (id) { var e = document.getElementById(id); if (e) e.setAttribute("href", OASIS); });
+    ["pbA", "pbB"].forEach(function (id) { var e = document.getElementById(id); if (e) e.style.opacity = 1; });
+    /* التقريب على صورتَي الخلفية نفسيهما (لا على pbG: سكربت «نقطة الارتكاز» القديم يكتب فيه) */
+    ["pbA", "pbB"].forEach(function (id) { var e = document.getElementById(id); if (e) e.setAttribute("transform", "translate(" + tx.toFixed(1) + " " + ty.toFixed(1) + ") scale(" + s + ")"); });
+  }
+  /* تعريف World.stage يأتي من سكربت الخلفيات اللاحق في الصفحة، فنلفّه بعد اكتمال التحميل */
+  function patchStage() {
+    var World = root.World;
+    if (!World || !World.stage || World.stage.__rh) return;
+    var stage0 = World.stage, unstage0 = World.unstage, phase0 = World.phase, curPl = "home";
+    World.stage = function (place) { stage0.call(World, place); sOasis = true; curPl = place; var ap = document.getElementById("app"); if (ap) ap.classList.add("rh-oasis"); oasisApply(place); };
+    World.stage.__rh = 1;
+    var st = document.createElement("style"); st.textContent = "#app.rh-oasis #pbG{transform:none!important;transition:none!important;-webkit-mask-image:none!important;mask-image:none!important}#app.rh-oasis #placeBg image{transition:opacity .6s ease,transform 1.1s cubic-bezier(.34,.02,.32,1.04)}"; document.head.appendChild(st);
+    World.unstage = function () { sOasis = false; var ap = document.getElementById("app"); if (ap) ap.classList.remove("rh-oasis"); return unstage0.apply(World, arguments); };
+    World.phase = function () { var r = phase0.apply(World, arguments); if (sOasis) oasisApply(curPl); return r; };
+  }
+  if (document.readyState === "complete") setTimeout(patchStage, 0); else root.addEventListener("load", function () { setTimeout(patchStage, 0); });
   /* درسٌ أُغلق بلا إتمام («لاحقًا»): نعود إلى شاشة الرحلة لا إلى الخريطة */
   var runO = root.Director.run;
   root.Director.run = function (exp, cb) {
