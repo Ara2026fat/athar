@@ -12,8 +12,8 @@ let todo=true;const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catc
 const esc=s=>String(s==null?"":s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function draw(){const L=document.getElementById("list");L.innerHTML="";let n=0;
 D.forEach((x,i)=>{const st=S[i];if(st)n++;if(todo&&st)return;const c=document.createElement("div");c.className="c "+(st?st.t:"");const stt=st&&st.t==="ed"?st.s:x.st;
-let h=`<div class="s">${i+1}/${D.length} · ${x.t==="verse"?"بطاقة معلومة + آية":"معلومة (حديث) بلا سؤال"} · تغطي ${x.lines} سؤالًا</div><div class="st">${esc(stt)}</div>`;
-if(x.t==="verse"){h+=`<div class="s">${esc(x.ask)}</div>`+x.opts.map(o=>`<div class="o ${o.ok?"y":""}">﴿${esc(o.v)}﴾ <span class="r">[${esc(o.r)}]${o.ok?" ← الصحيحة":""}</span></div>`).join("")+`<div class="s">التصحيح: ${esc(x.ans)}</div>`}else{h+=`<div class="w">المصدر المطلوب التحقق منه: ${esc(x.src)}</div>`}
+let h=`<div class="s">${i+1}/${D.length} · ${x.t==="verse"?"معلومة + آية":"معلومة (حديث) بلا سؤال"} · تغطي ${x.lines} سؤالًا</div><div class="st">${esc(stt)}</div>`;
+if(x.t==="verse"){const o=x.opts[0];h+=`<div class="o y">﴿${esc(o.v)}﴾ <span class="r">[${esc(o.r)}]</span></div>`}else{h+=`<div class="w">المصدر المطلوب التحقق منه: ${esc(x.src)}</div>`}
 (x.warn||[]).forEach(w=>h+=`<div class="w">تنبيه: ${esc(w)}</div>`);if(x.note)h+=`<div class="s">ملاحظة: ${esc(x.note)}</div>`;
 c.innerHTML=h;
 const b=(t,f,cls)=>{const e=document.createElement("button");e.textContent=t;if(cls)e.className=cls;e.onclick=f;c.appendChild(e)};
