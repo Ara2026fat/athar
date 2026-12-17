@@ -1212,7 +1212,7 @@
   .ps-top{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--forest-dark);margin:2px 2px 8px;} .ps-top span{font-size:13px;color:var(--text-soft);}
   .ps-scene{aspect-ratio:16/10;border-radius:26px;overflow:hidden;border:3px solid rgba(255,238,185,.9);box-shadow:0 8px 0 rgba(0,0,0,.18);cursor:pointer;}
   .ps-text{font-family:'Baloo Bhaijan 2','Tajawal',sans-serif;font-weight:700;font-size:23px;line-height:1.95;text-align:center;color:var(--forest-dark);margin:16px 4px 8px;}
-  .ps-verse{margin:6px 2px 4px;} .ps-vt{font-family:'Amiri','Scheherazade New',serif;font-size:23px;line-height:2.1;text-align:center;color:#1F5D3A;background:#FFFDF4;border:2px solid rgba(255,238,185,.9);border-radius:18px;padding:8px 12px;direction:rtl;}
+  .ps-verse{margin:6px 2px 4px;} .ps-vt{font-family:'Amiri Quran','Amiri','Scheherazade New',serif;max-height:40vh;overflow-y:auto;font-size:23px;line-height:2.1;text-align:center;color:#1F5D3A;background:#FFFDF4;border:2px solid rgba(255,238,185,.9);border-radius:18px;padding:8px 12px;direction:rtl;}
   .ps-vr{font-size:12px;text-align:center;color:var(--text-soft);margin-top:4px;font-weight:700;}
   .ps-nav{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:10px;} .ps-nav .lq-say{margin:0;} .ps-nav .pill-btn{margin:0;}
   .ps-exit{display:block;margin:12px auto 20px;border:none;background:none;color:var(--text-soft);font-weight:700;text-decoration:underline;cursor:pointer;}
@@ -1289,7 +1289,7 @@
   .us-story-e{font-size:64px;line-height:1.2;text-align:center;padding:14px 0 2px;cursor:pointer;}
   .us-story-t{font-size:20px;line-height:2.05;padding:6px 8px 10px;}
   .us-text{font-family:'Baloo Bhaijan 2';font-size:21px;line-height:1.8;text-align:center;color:#3B2A55;padding:10px 6px 4px;}
-  .us-verse{margin:6px 2px 4px;border-radius:16px;background:#FFF8DD;border:2px dashed #E7B24A;padding:8px 10px;text-align:center;}
+  .us-verse{margin:6px 2px 4px;border-radius:16px;background:#FFF8DD;border:2px dashed #E7B24A;padding:8px 10px;text-align:center;max-height:44vh;overflow-y:auto;-webkit-overflow-scrolling:touch;}
   .us-wrap .dots-prog{margin:12px 0 8px;} .us-wrap .ps-nav{margin-top:4px;} .us-wrap .ps-exit{color:#fff;}
   .us-wrap .pill-btn:disabled{opacity:.45;}
 
