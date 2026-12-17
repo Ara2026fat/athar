@@ -1,8 +1,8 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مراجعة بطاقات العقيدة</title>
-<style>body{font-family:"Noto Naskh Arabic",system-ui,sans-serif;background:#f6f3ea;color:#111;margin:0;padding:12px 16px 90px;font-size:19px;line-height:2}
+<style>@font-face{font-family:"AQ";src:url("../../next/assets/fonts/amiri-quran.woff2") format("woff2")}body{font-family:"Noto Naskh Arabic",system-ui,sans-serif;background:#f6f3ea;color:#111;margin:0;padding:12px 16px 90px;font-size:19px;line-height:2}
 .top{position:sticky;top:0;background:#f6f3ea;padding:8px 0;z-index:5;border-bottom:1px solid #ccc;font-weight:700}
 .c{background:#fff;border:1px solid #d8d2bf;border-radius:14px;padding:12px 14px;margin:12px 0}.c.ok{border-color:#1f6f4a;background:#eef8f2}.c.no{border-color:#999;background:#f0f0f0}.c.ed{border-color:#b07a00;background:#fff7e0}
-.st{font-size:22px;font-weight:700}.o{border:1px solid #ccc;border-radius:10px;padding:6px 10px;margin:6px 0}.o.y{border-color:#1f6f4a;background:#e4f2ea}.r{font-size:14px;color:#555}.w{background:#fff0c9;border-radius:8px;padding:4px 10px;font-size:16px;margin:6px 0}.s{font-size:15px;color:#555}
+.st{font-size:26px;font-weight:700;line-height:2.1}.v{font-family:"AQ","Amiri Quran","Amiri",serif;font-size:32px;line-height:2.4;color:#0b3d2a;margin:6px 0}.o{border:1px solid #ccc;border-radius:10px;padding:6px 10px;margin:6px 0}.o.y{border-color:#1f6f4a;background:#e4f2ea}.r{font-size:14px;color:#555}.w{background:#fff0c9;border-radius:8px;padding:4px 10px;font-size:16px;margin:6px 0}.s{font-size:15px;color:#555}
 button{font:inherit;font-size:17px;padding:8px 14px;margin:4px 0 0 6px;border-radius:10px;border:1px solid #888;background:#fff;min-height:44px}button.g{background:#1f6f4a;color:#fff;border-color:#1f6f4a}
 textarea{font:inherit;width:100%;box-sizing:border-box;padding:8px;margin:4px 0;border:1px solid #888;border-radius:8px;min-height:80px}</style></head><body>
 <div class="top"><span id="cnt"></span> <button class="g" id="exp">انسخ قراراتي</button> <button id="fl">الكل / غير المراجَع</button></div><div id="list"></div>
@@ -12,9 +12,9 @@ let todo=true;const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catc
 const esc=s=>String(s==null?"":s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function draw(){const L=document.getElementById("list");L.innerHTML="";let n=0;
 D.forEach((x,i)=>{const st=S[i];if(st)n++;if(todo&&st)return;const c=document.createElement("div");c.className="c "+(st?st.t:"");const stt=st&&st.t==="ed"?st.s:x.st;
-let h=`<div class="s">${i+1}/${D.length} · ${x.t==="verse"?"معلومة + آية":"معلومة (حديث) بلا سؤال"} · تغطي ${x.lines} سؤالًا</div><div class="st">${esc(stt)}</div>`;
-if(x.t==="verse"){const o=x.opts[0];h+=`<div class="o y">﴿${esc(o.v)}﴾ <span class="r">[${esc(o.r)}]</span></div>`}else{h+=`<div class="w">المصدر المطلوب التحقق منه: ${esc(x.src)}</div>`}
-(x.warn||[]).forEach(w=>h+=`<div class="w">تنبيه: ${esc(w)}</div>`);if(x.note)h+=`<div class="s">ملاحظة: ${esc(x.note)}</div>`;
+let h=`<div class="s">${i+1}/${D.length}</div><div class="st">${esc(stt)}</div>`;
+if(x.t==="verse"){const o=x.opts[0];h+=`<div class="v">﴿${esc(o.v.replace(/[\u06D6-\u06DC]/g,"").replace(/\u065E/g,"\u064C"))}﴾</div><div class="r">[${esc(o.r)}]</div>`}else{h+=`<div class="w">يُتحقق من المصدر على الدرر: ${esc(x.src)}</div>`}
+(x.warn||[]).forEach(w=>h+=`<div class="w">⚠ ${esc(w)}</div>`);
 c.innerHTML=h;
 const b=(t,f,cls)=>{const e=document.createElement("button");e.textContent=t;if(cls)e.className=cls;e.onclick=f;c.appendChild(e)};
 b("اعتمد",()=>{S[i]={t:"ok"};save();draw()},"g");b("احذف البطاقة",()=>{S[i]={t:"no"};save();draw()});
