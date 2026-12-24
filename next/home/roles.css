@@ -1,0 +1,25 @@
+/* طرق الاستخدام: أمّ/معلمة/طفل + جولة اليوم */
+#rlPick{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,40,60,.55);direction:rtl;font-family:inherit}
+#rlPick[hidden]{display:none}
+#rlPick .rl-box{width:100%;max-width:360px;background:#fffdf6;border-radius:26px;padding:20px 16px 16px;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center}
+#rlPick h2{margin:0 0 4px;font-size:21px;color:#1f6b57}
+#rlPick p{margin:0 0 14px;font-size:14px;color:#5b5b52}
+#rlPick button.rl-opt{display:block;width:100%;margin:0 0 10px;padding:13px 14px;border:2px solid #cfe5d8;border-radius:18px;background:#fff;text-align:right;cursor:pointer;font:inherit;color:#22443a;min-height:64px}
+#rlPick button.rl-opt:active{background:#eaf6ef}
+#rlPick .rl-t{display:block;font-size:18px;font-weight:700}
+#rlPick .rl-s{display:block;font-size:13px;color:#6b6b60;margin-top:2px}
+#rlChip{position:fixed;z-index:40;top:224px;left:14px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.55);color:#1f6b57;font-size:16px;line-height:34px;padding:0;cursor:pointer;opacity:.7}
+#rlCard{position:fixed;z-index:40;left:12px;right:12px;top:78px;direction:rtl;background:rgba(255,253,246,.96);border-radius:22px;padding:9px 12px 6px;box-shadow:0 6px 22px rgba(0,0,0,.25);font-family:inherit}
+#rlCard[hidden]{display:none}
+#rlCard .rl-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#rlCard .rl-ttl{font-size:15px;font-weight:700;color:#1f6b57}
+#rlCard .rl-dots{display:flex;gap:5px}
+#rlCard .rl-dots i{width:11px;height:11px;border-radius:50%;background:#d9e6dd;display:block}
+#rlCard .rl-dots i.on{background:#2a9d78}
+#rlCard .rl-dots i.cur{background:#e0891a}
+#rlCard .rl-n{margin:4px 0 7px;font-size:12.5px;line-height:1.5;color:#4d4d44}
+#rlCard .rl-go{width:100%;min-height:42px;border:0;border-radius:16px;background:#2a9d78;color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+#rlCard .rl-x{display:block;margin:3px auto 0;border:0;background:none;color:#8a8a80;font:inherit;font-size:12px;cursor:pointer}
+.rl-next{animation:rlPulse 1.6s ease-in-out infinite;filter:drop-shadow(0 0 10px #ffd36a)}
+@keyframes rlPulse{0%,100%{filter:drop-shadow(0 0 4px #ffd36a)}50%{filter:drop-shadow(0 0 16px #ffc43a)}}
+@media (prefers-reduced-motion:reduce){.rl-next{animation:none}}
