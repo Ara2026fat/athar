@@ -17,7 +17,14 @@ function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+
 function path(){var p=jget(PK());if(p.d!==today())p={d:today(),i:0,go:0};if(typeof p.i!=="number")p.i=0;return p}
 function save(p){lset(PK(),JSON.stringify(p))}
 function role(){return ls(RK)}
-var view,card,chip,pick;
+var view,card,chip,pick,wel;
+function hold(e,ms,fn){var tm=0,on=false;e.style.setProperty("--hd",ms+"ms");
+ function s(ev){if(on)return;on=true;e.classList.add("holding");tm=setTimeout(function(){on=false;e.classList.remove("holding");fn()},ms)}
+ function c(){on=false;clearTimeout(tm);e.classList.remove("holding")}
+ e.addEventListener("pointerdown",s);["pointerup","pointerleave","pointercancel"].forEach(function(n){e.addEventListener(n,c)});
+ e.addEventListener("contextmenu",function(ev){ev.preventDefault()});
+ e.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();fn()}});
+}
 function el(tag,id,cls){var e=D.createElement(tag);if(id)e.id=id;if(cls)e.className=cls;return e}
 function door(k){return D.getElementById("wb-"+k)}
 function clearNext(){var a=D.querySelectorAll(".rl-next");for(var i=0;i<a.length;i++)a[i].classList.remove("rl-next")}
@@ -43,25 +50,29 @@ function render(){
   html='<div class="rl-h"><span class="rl-ttl">جولة اليوم: '+s.t+'</span><span class="rl-dots">'+dots+'</span></div><div class="rl-n">'+s.n+'</div><button type="button" class="rl-go" id="rlGo">'+(p.i?"تابع":"ابدأ")+'</button>';
   clearNext();var d=door(s.k);if(d)d.classList.add("rl-next");
  }
- html+='<button type="button" class="rl-x" id="rlX">تغيير الطريقة</button>';
+ html+='<button type="button" class="rl-x" id="rlX">للكبار: تغيير الطريقة (اضغط مطوّلًا)</button>';
  card.innerHTML=html;card.hidden=false;
  var g=D.getElementById("rlGo");if(g)g.onclick=function(){var s2=STEPS[path().i],pp=path(),d2=door(s2.k);pp.go=Date.now();save(pp);if(d2)d2.click()};
- D.getElementById("rlX").onclick=openPick;
+ hold(D.getElementById("rlX"),1500,openPick);
 }
-function openPick(){pick.hidden=false}
-function choose(r){lset(RK,r);pick.hidden=true;if(r==="teacher")note();render()}
+function openPick(){wel.hidden=true;pick.hidden=false}
+function choose(r){lset(RK,r);pick.hidden=true;wel.hidden=true;if(r==="teacher")note();render()}
 function note(){var n=el("div");n.style.cssText="position:fixed;left:12px;right:12px;bottom:18px;z-index:100001;background:#1f6b57;color:#fff;padding:12px 14px;border-radius:16px;font-size:14px;text-align:center;direction:rtl";n.textContent="وضع المعلمة قيد التجهيز. الأبواب كلها مفتوحة الآن.";D.body.appendChild(n);setTimeout(function(){n.remove()},4200)}
 function build(){
  view=D.getElementById("view-home");if(!view)return false;
  card=el("div","rlCard");card.hidden=true;D.body.appendChild(card);
- chip=el("button","rlChip");chip.type="button";chip.setAttribute("aria-label","طريقة الاستخدام");chip.textContent="☰";chip.onclick=openPick;chip.hidden=true;D.body.appendChild(chip);
+ chip=el("button","rlChip");chip.type="button";chip.setAttribute("aria-label","طريقة الاستخدام");chip.textContent="☰";hold(chip,1500,openPick);chip.hidden=true;D.body.appendChild(chip);
  pick=el("div","rlPick");pick.hidden=true;
  pick.innerHTML='<div class="rl-box" role="dialog" aria-modal="true"><h2>من يستخدم التطبيق؟</h2><p>نرتّب لك التجربة بما يناسبك. وتغيّرها متى شئت.</p>'+
  '<button type="button" class="rl-opt" data-r="mother"><span class="rl-t">مع أمي أو أبي</span><span class="rl-s">جولة يومية قصيرة يقودها أثر</span></button>'+
  '<button type="button" class="rl-opt" data-r="teacher"><span class="rl-t">المعلمة</span><span class="rl-s">للحلقة في الحضانة أو الروضة</span></button>'+
- '<button type="button" class="rl-opt" data-r="child"><span class="rl-t">أنا وحدي</span><span class="rl-s">أختار الباب الذي أريد</span></button></div>';
+ '<button type="button" class="rl-opt" data-r="child"><span class="rl-t">طفل أكبر يستخدمه وحده</span><span class="rl-s">يختار الباب الذي يريد</span></button></div>';
  D.body.appendChild(pick);
- pick.onclick=function(e){var b=e.target.closest&&e.target.closest("[data-r]");if(b)choose(b.getAttribute("data-r"))};
+ wel=el('div','rlWel');wel.hidden=true;
+ wel.innerHTML='<img src="next/home/img/hello.webp" alt="" class="rl-ath"><button type="button" class="rl-play" id="rlPlay" aria-label="ابدأ"><svg viewBox="0 0 64 64" width="56" height="56"><path d="M22 12l32 20-32 20z" fill="#fff"/></svg></button><button type="button" class="rl-adult" id="rlAdult">للوالدين والمعلمات<small>اضغط مطوّلًا لإعداد التطبيق</small></button>';
+ D.body.appendChild(wel);
+ D.getElementById('rlPlay').onclick=function(){choose('child')};hold(D.getElementById('rlAdult'),1800,openPick);
+ pick.onclick=function(e){var b=e.target.closest&&e.target.closest("[data-r]");if(b)choose(b.getAttribute("data-r"));else if(e.target===pick&&role())pick.hidden=true};
  return true;
 }
 function ready(){var w=D.getElementById("homeWorld");return !!(w&&!w.classList.contains("w-first")&&homeOn())}
@@ -70,7 +81,7 @@ function boot(){
  settle();
  var n=0,t=setInterval(function(){
   n++;
-  if(!role()&&ready()&&pick.hidden){pick.hidden=false}
+  if(!role()&&ready()&&pick.hidden&&wel.hidden){wel.hidden=false}
   settle();render();
   if(n>4000)clearInterval(t);
  },900);
