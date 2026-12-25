@@ -63,16 +63,16 @@ function build(){
  card=el("div","rlCard");card.hidden=true;D.body.appendChild(card);
  chip=el("button","rlChip");chip.type="button";chip.setAttribute("aria-label","طريقة الاستخدام");chip.textContent="☰";hold(chip,1500,openPick);chip.hidden=true;D.body.appendChild(chip);
  pick=el("div","rlPick");pick.hidden=true;
- pick.innerHTML='<div class="rl-box" role="dialog" aria-modal="true"><h2>من يستخدم التطبيق؟</h2><p>نرتّب لك التجربة بما يناسبك. وتغيّرها متى شئت.</p>'+
- '<button type="button" class="rl-opt" data-r="mother"><span class="rl-t">مع أمي أو أبي</span><span class="rl-s">جولة يومية قصيرة يقودها أثر</span></button>'+
- '<button type="button" class="rl-opt" data-r="teacher"><span class="rl-t">المعلمة</span><span class="rl-s">للحلقة في الحضانة أو الروضة</span></button>'+
- '<button type="button" class="rl-opt" data-r="child"><span class="rl-t">طفل أكبر يستخدمه وحده</span><span class="rl-s">يختار الباب الذي يريد</span></button></div>';
+ pick.innerHTML='<div class="rl-bar" role="dialog" aria-modal="true" aria-label="طريقة الاستخدام"><div class="rl-q">كيف تستخدمون أثر؟</div><div class="rl-row">'+
+ '<button type="button" class="rl-lan" data-r="mother"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M4 15L16 5l12 10v13H4z" fill="#fff" opacity=".95"/><rect x="13" y="19" width="6" height="9" rx="1.5" fill="#c98a16"/></svg><b>مع أمي وأبي</b></button>'+
+ '<button type="button" class="rl-lan" data-r="teacher"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="3" y="6" width="26" height="17" rx="2.5" fill="#fff" opacity=".95"/><path d="M8 12h10M8 17h14" stroke="#2a9d78" stroke-width="2.2" stroke-linecap="round"/><path d="M9 28h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><b>في الصف</b></button>'+
+ '<button type="button" class="rl-lan" data-r="child"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 3l3.9 8.2 9 1.2-6.6 6.2 1.7 8.9L16 22.9 8 27.5l1.7-8.9L3 12.4l9-1.2z" fill="#fff" opacity=".97"/></svg><b>أنا وحدي</b></button></div><button type="button" class="rl-cl" id="rlCl" aria-label="إغلاق">×</button></div>';
  D.body.appendChild(pick);
  wel=el('div','rlWel');wel.hidden=true;
  wel.innerHTML='<img src="next/home/img/hello.webp" alt="" class="rl-ath"><button type="button" class="rl-play" id="rlPlay" aria-label="ابدأ"><svg viewBox="0 0 64 64" width="56" height="56"><path d="M22 12l32 20-32 20z" fill="#fff"/></svg></button><button type="button" class="rl-adult" id="rlAdult">للوالدين والمعلمات<small>اضغط مطوّلًا لإعداد التطبيق</small></button>';
  D.body.appendChild(wel);
  D.getElementById('rlPlay').onclick=function(){choose('child')};hold(D.getElementById('rlAdult'),1800,openPick);
- pick.onclick=function(e){var b=e.target.closest&&e.target.closest("[data-r]");if(b)choose(b.getAttribute("data-r"));else if(e.target===pick&&role())pick.hidden=true};
+ pick.onclick=function(e){var b=e.target.closest&&e.target.closest('[data-r]');if(b)choose(b.getAttribute('data-r'));else if(e.target.closest&&e.target.closest('#rlCl')&&role())pick.hidden=true};
  return true;
 }
 function ready(){var w=D.getElementById("homeWorld");return !!(w&&!w.classList.contains("w-first")&&homeOn())}
