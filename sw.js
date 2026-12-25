@@ -17,7 +17,7 @@
    من تعديلات.
    ═══════════════════════════════════════════════════════════════ */
 
-const CACHE_VERSION = 'v214';
+const CACHE_VERSION = 'v215';
 const CACHE_NAME = 'athar-quran-u-' + CACHE_VERSION;
 // [موقع موحَّد] /valley/ تطبيق مستقلّ بعامله وذاكرته: لا نعترض أي طلب منه ولا نخزّنه
 const VALLEY_PATH = new URL('valley/', self.registration.scope).pathname;
@@ -36,6 +36,7 @@ const CORE_ASSETS = [
   './apple-touch-icon.png',
   './favicon.ico',
   './packs.json',
+  './001.json',
   './078.json',
   './079.json',
   './080.json',

@@ -1166,7 +1166,7 @@ document.addEventListener('change', function(e){
   var page = parseInt(qs.get('page'), 10) || 0;
   if(qs.get('embed') === '1') document.body.classList.add('embed');
   var sr = parseInt(qs.get('surah'), 10) || 0;
-  if(sr >= 78 && sr <= 114){ _musSurah = sr; _musLo = from; _musHi = to; }
+  if(sr === 1 || (sr >= 78 && sr <= 114)){ _musSurah = sr; _musLo = from; _musHi = to; }
   openMushaf(from, to, page || undefined);
 })();
 </script>
