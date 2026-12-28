@@ -867,7 +867,7 @@ function musSegFit(keep){
   if(!items.length){ page.classList.add('settled'); return; }
   items.forEach(function(e){ e.classList.remove('seg-hide'); });
   var lns = page.getElementsByClassName('ln');
-  var lo = 11, hi = 34, best = 11;
+  var lo = 11, hi = (window.innerWidth > window.innerHeight * 1.25 && window.innerWidth > 560) ? 76 : 34, best = 11;
   for(var i = 0; i < 10; i++){
     var mid = (lo + hi) / 2;
     page.style.setProperty('--mfs', mid + 'px');
