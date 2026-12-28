@@ -315,6 +315,43 @@ body.embed #screen-mushaf{height:100dvh;}
   box-shadow:0 4px 12px rgba(20,48,79,.24), inset 0 1px 0 rgba(255,255,255,.28);
   color:#FFFDF7;font-family:inherit;font-size:12px;font-weight:800;
   padding:7px 14px;cursor:pointer;white-space:nowrap;}
+
+/* ═══ إطار أثر (وضع التضمين فقط): الإطار المزخرف يرسمه التطبيق الأب حول هذه الصفحة ═══ */
+html:has(body.embed), body.embed{background:transparent !important;max-width:none}
+body.embed #screen-mushaf, body.embed #screen-mushaf.tone-warm, body.embed #screen-mushaf.tone-dark{
+  --mpage:transparent;--mink:#2B2620;--mband1:#F6E1B0;--mband2:#EBCB8C;--medge:#A5732F;--mhair:#C9974C;
+  background:transparent;height:100dvh;display:flex;flex-direction:column}
+body.embed .mus-head, body.embed .mus-resume, body.embed .mus-marks, body.embed .mus-wird,
+body.embed .mus-hint, body.embed .mus-edge{display:none !important}
+body.embed #screen-mushaf .mus-sheet{padding:0;align-items:center;overflow:hidden;min-height:0}
+body.embed #screen-mushaf .mus-page, body.embed #screen-mushaf .mus-page.framed, body.embed #screen-mushaf .mus-page.focused{
+  border:0;box-shadow:none;border-radius:0;background:transparent;padding:4px 8px;
+  max-width:none;justify-content:center;height:auto;max-height:100%}
+body.embed #screen-mushaf .mus-frame{display:none}
+body.embed #screen-mushaf .mus-page.framed .ln, body.embed #screen-mushaf .mus-page.focused .ln{
+  max-width:none;margin-inline:0;line-height:1.95}
+body.embed #screen-mushaf .mus-page.focused .ln:not(.mid){justify-content:space-between;gap:0}
+body.embed #screen-mushaf .mus-page .ln{line-height:1.95}
+body.embed #screen-mushaf .mus-page .band{margin:2px 0 6px}
+body.embed #screen-mushaf .band svg rect{stroke:var(--medge);stroke-width:2}
+body.embed #screen-mushaf .band svg path:first-of-type{fill:#FFF7E6}
+body.embed #screen-mushaf .seg-hide{display:none !important}
+.mus-seg{display:none;flex:0 0 auto;align-items:center;justify-content:space-between;gap:8px;padding:2px 10px 6px;height:62px}
+body.embed .mus-seg{display:flex}
+.mus-seg button{width:52px;height:52px;border-radius:50%;border:0;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  background:#C9974C;box-shadow:0 4px 0 #A5732F;-webkit-tap-highlight-color:transparent}
+.mus-seg button i{width:40px;height:40px;border-radius:50%;background:#1E6F5C;display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.18)}
+.mus-seg button svg{width:22px;height:22px}
+.mus-seg button:active{transform:translateY(2px);box-shadow:0 2px 0 #A5732F}
+.mus-seg button.off{background:#E6D5AE;box-shadow:0 3px 0 #D2BE90;pointer-events:none}
+.mus-seg button.off i{background:#F4EAD0;box-shadow:none}
+.mus-seg button.off svg path{stroke:#C9B78C}
+.mus-seg .msg-mid{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.mus-seg .msg-dots{direction:rtl;display:flex;gap:7px;align-items:center;min-height:11px}
+.mus-seg .msg-dots b{width:11px;height:11px;border-radius:50%;background:#E3CFA3;border:1.5px solid #D2B67E}
+.mus-seg .msg-dots b.on{width:30px;border-radius:7px;background:#1E6F5C;border-color:#28522F}
+.mus-seg .msg-txt{font-size:13px;font-weight:800;color:#28522F;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -355,6 +392,11 @@ body.embed #screen-mushaf{height:100dvh;}
       <span class="mus-chev">›</span></button>
     <button class="mus-edge left" type="button" onclick="musTurn(1)" aria-label="التالية">
       <span class="mus-chev">‹</span></button>
+  </div>
+  <div class="mus-seg" id="musSeg">
+    <button type="button" id="musSegPrev" aria-label="السابق" onclick="musSegStep(-1)"><i><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="#FFF7E6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
+    <div class="msg-mid"><div class="msg-dots" id="musSegDots"></div><span class="msg-txt" id="musSegTxt"></span></div>
+    <button type="button" id="musSegNext" aria-label="التالي" onclick="musSegStep(1)"><i><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#FFF7E6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
   </div>
   <div class="mus-hint" id="musHint">المس الصفحة لإظهار الأدوات</div>
   <div class="mus-foot">
@@ -626,6 +668,7 @@ window.mushafHighlightVerse = function(verseKey){
     all[i].classList.toggle('mus-cur-verse', all[i].getAttribute('data-verse') === verseKey);
     all[i].classList.remove('mus-w-read','mus-w-now');
   }
+  musSegReveal('.mus-cur-verse');
 };
 
 /* تظليل كلمة بعينها داخل الآية الحالية (تقريبي، متزامن مع الصوت).
@@ -638,6 +681,7 @@ window.mushafHighlightWord = function(verseKey, idx, total){
     ws[i].classList.toggle('mus-w-now', i === idx);
     ws[i].classList.toggle('mus-w-read', idx >= 0 && i < idx);
   }
+  if(idx >= 0) musSegReveal('.mus-w-now');
   return ws.length;
 };
 /* لعبة «الكلمة الناقصة»: تُعيد كلماتِ الآية (رموز الخطّ) وكلماتِ بقيّة الصفحة
@@ -811,7 +855,94 @@ function musCenterShort(){
     if(sum / box < 0.8) el.classList.add('mid');
   }
 }
+var _musSegs = [], _musSegIdx = 0, _musSegWant = null, _musH = 0;
+function musIsEmbed(){ return document.body.classList.contains('embed'); }
+/* وضع التضمين: حجمُ الخطّ تحدّده عرضُ الصفحة وحدها (فتمتلئ الأسطر بلا مدٍّ بين الكلمات)،
+   ثم تُقسَّم أسطرُ الصفحة الأصلية (بلا تغيير أيّ سطر) إلى أجزاءٍ تتّسع لها الشاشة. */
+function musSegFit(keep){
+  var page = document.getElementById('musPage'), sheet = document.getElementById('musSheet');
+  if(!page || !sheet) return;
+  var items = [].slice.call(page.children).filter(function(e){
+    return e.classList && (e.classList.contains('ln') || e.classList.contains('band')); });
+  if(!items.length){ page.classList.add('settled'); return; }
+  items.forEach(function(e){ e.classList.remove('seg-hide'); });
+  var lns = page.getElementsByClassName('ln');
+  var lo = 11, hi = 34, best = 11;
+  for(var i = 0; i < 10; i++){
+    var mid = (lo + hi) / 2;
+    page.style.setProperty('--mfs', mid + 'px');
+    var over = false;
+    for(var k = 0; k < lns.length; k++){ if(lns[k].scrollWidth > lns[k].clientWidth + 1){ over = true; break; } }
+    if(over) hi = mid; else { best = mid; lo = mid; }
+  }
+  page.style.setProperty('--mfs', best.toFixed(2) + 'px');
+  page.classList.add('settled');
+  musCenterShort();
+  var H = sheet.clientHeight - 12, segs = [], cur = [], h = 0;
+  items.forEach(function(it){
+    var ih = it.getBoundingClientRect().height;
+    if(cur.length && h + ih > H){ segs.push(cur); cur = []; h = 0; }
+    cur.push(it); h += ih;
+  });
+  if(cur.length) segs.push(cur);
+  if(segs.length > 1){
+    var per = Math.ceil(items.length / segs.length), bal = [], ok = true;
+    for(var s = 0; s < segs.length; s++){
+      var g = items.slice(s * per, (s + 1) * per); if(!g.length) continue;
+      var gh = 0; g.forEach(function(x){ gh += x.getBoundingClientRect().height; });
+      if(gh > H) ok = false; bal.push(g);
+    }
+    if(ok) segs = bal;
+  }
+  _musSegs = segs;
+  var idx = keep ? Math.min(_musSegIdx, segs.length - 1) : (_musSegWant === 'last' ? segs.length - 1 : 0);
+  _musSegWant = null;
+  musSegShow(idx);
+}
+function musSegShow(i){
+  _musSegIdx = i;
+  _musSegs.forEach(function(g, s){ g.forEach(function(e){ e.classList.toggle('seg-hide', s !== i); }); });
+  musSegUI();
+}
+function musSegUI(){
+  var n = _musSegs.length, i = _musSegIdx;
+  var page = document.getElementById('musPage');
+  var focused = page && page.classList.contains('focused');
+  var dots = document.getElementById('musSegDots');
+  if(dots){ dots.innerHTML = ''; if(n > 1){ for(var s = 0; s < n; s++){ var b = document.createElement('b'); if(s === i) b.className = 'on'; dots.appendChild(b); } } }
+  var lo = _musSurah && _musLo ? _musLo : 1, hi = _musSurah && _musHi ? _musHi : 604;
+  var first = i === 0 && (focused || _musPage <= lo), last = i === n - 1 && (focused || _musPage >= hi);
+  var pv = document.getElementById('musSegPrev'), nx = document.getElementById('musSegNext');
+  if(pv) pv.classList.toggle('off', first);
+  if(nx) nx.classList.toggle('off', last);
+  var tx = document.getElementById('musSegTxt');
+  if(tx) tx.textContent = focused ? 'آيات مختارة' : ('صفحة ' + arNum(_musPage));
+}
+var _musNoReveal = 0;
+function musSegStep(d){
+  _musNoReveal = Date.now() + 2500;
+  var n = _musSegs.length, i = _musSegIdx + d;
+  if(i >= 0 && i < n){ musSegShow(i); return; }
+  var page = document.getElementById('musPage');
+  if(page && page.classList.contains('focused')) return;
+  var np = _musPage + d;
+  if(_musSurah && _musLo && (np < _musLo || np > _musHi)) return;
+  if(np < 1 || np > 604) return;
+  _musSegWant = d < 0 ? 'last' : 'first';
+  musLoad(np);
+}
+/* يُظهر الجزءَ الذي فيه الآيةُ/الكلمةُ المظلَّلة (أثناء التشغيل الصوتي) */
+function musSegReveal(sel){
+  if(!musIsEmbed() || _musSegs.length < 2 || Date.now() < _musNoReveal) return;
+  var el = document.querySelector('#musPage ' + sel);
+  if(!el || !el.closest) return;
+  var line = el.closest('.ln, .band');
+  for(var s = 0; s < _musSegs.length; s++){
+    if(_musSegs[s].indexOf(line) !== -1){ if(s !== _musSegIdx) musSegShow(s); break; }
+  }
+}
 function musFit(){
+  if(musIsEmbed()){ musSegFit(false); setTimeout(function(){ if(musIsEmbed()) musSegFit(true); }, 320); return; }
   _musW = window.innerWidth;
   var page = document.getElementById('musPage');
   var sheet = document.getElementById('musSheet');
@@ -1142,9 +1273,10 @@ function closeMushaf(){
 
 var _musW = 0;
 addEventListener('resize', function(){
-  var w = window.innerWidth;
-  if(w === _musW) return;
-  _musW = w;
+  var w = window.innerWidth, hh = window.innerHeight;
+  if(w === _musW && hh === _musH) return;
+  _musW = w; _musH = hh;
+  if(musIsEmbed()){ musSegFit(true); return; }
   musFit();
 });
 addEventListener('online', function(){
