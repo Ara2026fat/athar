@@ -46,7 +46,7 @@ details summary{cursor:pointer;color:var(--m)}
 </details>
 <div class="sm" id="est"></div>
 </div>
-<div class="row"><button id="all">ولّد غير المولَّد</button><button id="redo" class="s">أعد توليد الخاطئة</button></div>
+<div class="row"><button id="all">ولّد غير المولَّد (هذا القسم)</button> <button id="allx" style="background:#8F4C24">ولّد الكل (كل الأقسام)</button><button id="redo" class="s">أعد توليد الخاطئة</button></div>
 <div class="row" style="margin-top:8px"><button id="cp" class="s">انسخ تقرير الأخطاء لأرسله لك</button><button id="tg" class="s">اعرض المعتمد</button><button id="tgb" class="s">اعرض الخاطئة</button><button id="tgs" class="s">اعرض المؤجّلة</button></div>
 <div class="card"><div class="bar"><i id="pb"></i></div><div id="big" class="sm" style="margin-top:6px"></div><div id="msg" class="err"></div></div>
 <div class="row"><button id="dl" class="s" disabled>نزّل المعتمد فقط</button><button id="dl1" class="s" disabled>نزّل هذا الكتاب وحده</button><button id="imp" class="s">استرجع من ملف نزّلته</button><input id="impf" type="file" accept=".zip" hidden></div>
@@ -250,6 +250,7 @@ $("cp").onclick=async()=>{
  const txt="تقرير أخطاء كتاب "+BOOKS[curB][0]+" ("+bad.length+" جملة)\n\n"+bad.map(([l,i])=>"["+(i+1)+"] الأصل: "+l.text+"\nالمرسل: "+sentOf(i)+"\nالخطأ: "+(l.note||"(لم يُكتب)")).join("\n\n");
  try{await navigator.clipboard.writeText(txt);$("msg").textContent="";alert("تم النسخ. الصقه لي في المحادثة.")}catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");alert("تم النسخ. الصقه لي في المحادثة.")}catch(x){prompt("انسخ هذا النص:",txt)}ta.remove()}
 };
+$("allx").onclick=()=>runMany(L.map((_,i)=>i).filter(i=>!L[i].blob&&!SK.includes(i)&&L[i].mark!=="ok"));
 $("all").onclick=()=>runMany(L.map((_,i)=>i).filter(i=>inB(i)&&!L[i].blob&&!SK.includes(i)));
 $("redo").onclick=()=>runMany(L.map((_,i)=>i).filter(i=>inB(i)&&L[i].mark==="bad"));
 ["v1","v2","v3","v4","vslot","mo","st","al","rules"].forEach(k=>{$(k).addEventListener("change",()=>{saveSet();est()});});
