@@ -105,7 +105,9 @@ async function load(){if(!DB)return;try{const st=DB.transaction("lines").objectS
  for(let n=0;n<ks.length;n++){const i=ks[n],v=vs[n];if(L[i]&&v&&v.text===L[i].text&&v.blob){L[i].blob=v.blob;L[i].sent=v.sent;L[i].mark=v.mark;L[i].custom=v.custom;L[i].al=v.al;L[i].note=v.note||"";L[i].bytes=new Uint8Array(await v.blob.arrayBuffer())}}}catch(e){window.__loadErr=String(e)}}
 
 /* يتذكر آخر كتاب فتحته، وإلا يفتح أول كتاب فيه جمل غير معتمدة */
-const _load1=load;load=async function(){await _load1();try{const key="athar-tab-"+location.pathname;let s=+localStorage.getItem(key);if(!(s>=0&&s<BOOKS.length)){s=BOOKS.findIndex(b=>L.slice(b[1],b[2]).some(l=>l.mark!=="ok"));if(s<0)s=0}curB=s}catch(e){}};
+/* يستورد ما ولّده المستخدم سابقًا في صفحة 62 (نفس المتصفح) حتى لا يُعاد توليده */
+async function importOld(){try{if(!indexedDB.databases)return;const dbs=await indexedDB.databases();if(!dbs.some(d=>d.name==="athar-gen-libfix62"))return;const OD=await new Promise((res,rej)=>{const r=indexedDB.open("athar-gen-libfix62");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});if(!OD.objectStoreNames.contains("lines")){OD.close();return}const st=OD.transaction("lines").objectStore("lines");const vs=await pq(st.getAll());OD.close();const nz=t=>String(t).replace(/\ufdfa/g,"صلى الله عليه وسلم");const by=new Map();LINES.forEach((t,i)=>by.set(nz(t),i));let n=0;for(const v of vs){if(!v||!v.blob)continue;const i=by.get(nz(v.text));if(i==null||L[i].blob)continue;L[i].blob=v.blob;L[i].sent=v.sent;L[i].mark=v.mark;L[i].custom=v.custom;L[i].al=v.al;L[i].note=v.note||"";L[i].bytes=new Uint8Array(await v.blob.arrayBuffer());await save(i);n++}window.__imported=n}catch(e){window.__impErr=String(e)}}
+const _load1=load;load=async function(){await _load1();await importOld();try{const key="athar-tab-"+location.pathname;let s=+localStorage.getItem(key);if(!(s>=0&&s<BOOKS.length)){s=BOOKS.findIndex(b=>L.slice(b[1],b[2]).some(l=>l.mark!=="ok"));if(s<0)s=0}curB=s}catch(e){}};
 
 /* حماية العمل: تخزين دائم + تذكير بنسخة احتياطية كل ٢٠ جملة معتمدة */
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
